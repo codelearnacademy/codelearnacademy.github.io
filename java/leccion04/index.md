@@ -3,341 +3,418 @@ layout: lesson
 route: java
 lesson_id: leccion04
 lesson_number: "04"
-title: Organización de clases
-search_title: Lección 04 - Organización de clases
-search_description: Organizarás el código en paquetes, clases y responsabilidades claras.
-description: Organizarás clases Java con paquetes, visibilidad y composición.
-lessons:
-  - id: sublecciones
-    title: Sublecciones
-  - id: practica-guiada
-    title: Práctica guiada
-  - id: paquetes
-    title: Paquetes y visibilidad
-  - id: encapsulacion
-    title: Encapsulación
-  - id: composicion
-    title: Composición y reutilización
-  - id: ejercicios
-    title: Ejercicios
+title: "Organización de clases"
+search_title: "Lección 04 - Organización de clases"
+search_description: "Clases, objetos, constructores, getters y setters, toString, equals, herencia simple, paquetes y JAR con la nave de ASTRO PÍXEL."
+description: "Clases, objetos, encapsulación, herencia simple y JAR con la nave de ASTRO PÍXEL."
 permalink: /java/leccion04/
+lessons:
+  - id: que-vas-a-conseguir
+    title: "Qué vas a conseguir"
+  - id: mapa-visual
+    title: "Mapa visual"
+  - id: niveles
+    title: "Niveles"
+  - id: practica-guiada
+    title: "Práctica guiada"
+  - id: mision-para-casa
+    title: "Misión para casa"
+  - id: autoevaluacion
+    title: "Autoevaluación"
+  - id: que-debes-recordar
+    title: "Qué debes recordar"
+  - id: para-el-profesorado
+    title: "Para el profesorado"
 ---
 
-## Objetivo
+<section class="cla-lesson-overview" markdown="0">
+  <div class="cla-lesson-kicker">Lección 04 · Misión ASTRO PÍXEL</div>
+  <h1 id="organizacion-de-clases">Organización de clases</h1>
+  <p class="cla-lesson-intro">Construye la nave de ASTRO PÍXEL, el juego de consola que programamos a lo largo de la ruta. Cada nivel mejora la misma clase: datos privados, constructores, getters y setters, toString y equals, paquetes, composición, herencia y, al final, un JAR.</p>
+  <div class="cla-lesson-stats">
+    <div class="cla-lesson-stat"><strong>6 sesiones</strong><span>de 55 minutos</span></div>
+    <div class="cla-lesson-stat"><strong>9 niveles</strong><span>25–30 min cada uno</span></div>
+    <div class="cla-lesson-stat"><strong>50 min</strong><span>práctica guiada</span></div>
+    <div class="cla-lesson-stat"><strong>60 min</strong><span>misión para casa</span></div>
+  </div>
+</section>
 
-Organizarás clases Java con paquetes, visibilidad y composición.
+## Qué vas a conseguir
+{: #que-vas-a-conseguir }
 
-## Sublecciones
-{: #sublecciones }
+1. Definir clases con datos privados, constructores, getters, setters y los métodos `toString`, `equals` y `hashCode`.
+2. Organizar las clases en paquetes, combinarlas (composición) y crear clases hijas (herencia simple).
+3. Empaquetar tus clases en un JAR y usarlas desde otro proyecto.
+
+<div class="cla-note"><strong>Punto de partida y entregas</strong><p>Necesitas haber terminado la <a href="{{ '/java/leccion03/' | relative_url }}">lección 03</a>: <code>if</code>, bucles, arrays y excepciones. Entregas la práctica guiada <em>Hangar de naves</em> (obligatoria, en clase) y la misión para casa <em>Escuadrón</em>.</p></div>
+
+## Mapa visual
+{: #mapa-visual }
+
+<figure class="cla-diagram cla-diagram--ayuda">
+  <a href="{{ '/assets/images/java/04-mapa-mision.svg' | relative_url }}" aria-label="Ampliar la infografía"><img src="{{ '/assets/images/java/04-mapa-mision.svg' | relative_url }}" alt="Mapa de la lección 04: un camino con nueve niveles en orden, de clases y objetos hasta el JAR, y al final la práctica Hangar." loading="lazy" decoding="async" style="max-width:100%;height:auto"></a>
+  <details class="cla-img-ayuda">
+    <summary>¿Qué muestra la imagen?</summary>
+    <p>Mapa de la lección 04: un camino con nueve niveles en orden, de clases y objetos hasta el JAR, y al final la práctica Hangar.</p>
+  </details>
+</figure>
+
+<details class="cla-comprender">
+<summary>Te ayudo a comprenderlo</summary>
+<ol class="cla-comprender-pasos">
+  <li class="cla-comprender-paso cla-comprender-paso--1"><span aria-hidden="true">1</span><div><strong>Los niveles</strong><p>Nueve niveles en orden, de 25 a 30 minutos cada uno. Todos mejoran la misma nave.</p></div></li>
+  <li class="cla-comprender-paso cla-comprender-paso--2"><span aria-hidden="true">2</span><div><strong>La práctica final</strong><p>Al acabar los niveles llega la práctica Hangar: 50 minutos, obligatoria, y junta todo lo aprendido.</p></div></li>
+  <li class="cla-comprender-paso cla-comprender-paso--3"><span aria-hidden="true">3</span><div><strong>Cómo avanzar</strong><p>En cada nivel: un ejemplo, 3 ejercicios básicos, 2 estándar y un reto opcional. Marca las casillas para ver tu avance.</p></div></li>
+</ol>
+<p class="cla-comprender-resumen"><strong>En resumen:</strong> Avanza nivel a nivel; la práctica Hangar es la prueba final de la lección.</p>
+</details>
+
+### Hoja de ruta
+
+<p class="cla-plan-intro">Así se reparte la misión en clase, en partidas de 55 minutos. Si un día no da tiempo, sigue en la siguiente partida.</p>
+<ol class="cla-plan">
+  <li class="cla-plan-partida"><span class="cla-plan-num">Partida 1</span><strong>Clases y constructores</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion04/29-clases-objetos-y-estado/' | relative_url }}">Nivel 1</a><a class="cla-plan-chip" href="{{ '/java/leccion04/30-constructores-y-metodos/' | relative_url }}">Nivel 2</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:45.5%"></span><span style="--w:45.5%"></span></div><small>25 + 25 = 50 de 55 min</small></li>
+  <li class="cla-plan-partida"><span class="cla-plan-num">Partida 2</span><strong>Proteger y comparar</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion04/31-encapsulacion-y-validacion/' | relative_url }}">Nivel 3</a><a class="cla-plan-chip" href="{{ '/java/leccion04/tostring-equals-y-hashcode/' | relative_url }}">Nivel 4</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:54.5%"></span><span style="--w:45.5%"></span></div><small>30 + 25 = 55 de 55 min</small></li>
+  <li class="cla-plan-partida"><span class="cla-plan-num">Partida 3</span><strong>Organizar</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion04/32-paquetes-visibilidad-e-importaciones/' | relative_url }}">Nivel 5</a><a class="cla-plan-chip" href="{{ '/java/leccion04/33-metodos-estaticos-y-de-instancia/' | relative_url }}">Nivel 6</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:45.5%"></span><span style="--w:45.5%"></span></div><small>25 + 25 = 50 de 55 min</small></li>
+  <li class="cla-plan-partida"><span class="cla-plan-num">Partida 4</span><strong>Combinar y heredar</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion04/34-composicion-entre-objetos/' | relative_url }}">Nivel 7</a><a class="cla-plan-chip" href="{{ '/java/leccion04/herencia-simple/' | relative_url }}">Nivel 8</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:45.5%"></span><span style="--w:54.5%"></span></div><small>25 + 30 = 55 de 55 min</small></li>
+  <li class="cla-plan-partida"><span class="cla-plan-num">Partida 5</span><strong>Empaquetar y empezar el Hangar</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion04/35-crear-y-consumir-un-jar/' | relative_url }}">Nivel 9</a><a class="cla-plan-chip" href="#practica-guiada">Hangar · pasos 1–2</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:45.5%"></span><span style="--w:54.5%"></span></div><small>25 + 30 = 55 de 55 min</small></li>
+  <li class="cla-plan-partida cla-plan-partida--final"><span class="cla-plan-num">Partida 6</span><strong>Jefe final</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="#practica-guiada">Hangar · pasos 3–4</a><a class="cla-plan-chip" href="#autoevaluacion">Autoevaluación</a><a class="cla-plan-chip" href="#que-debes-recordar">Repaso</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:36.4%"></span><span style="--w:27.3%"></span><span style="--w:36.4%"></span></div><small>20 + 15 + 20 = 55 de 55 min</small></li>
+</ol>
+
+**Cómo trabajar cada nivel:** lee la idea en una frase y la infografía, ejecuta el ejemplo, haz los 3 ejercicios básicos y al menos 1 estándar, y marca las casillas de *Qué debes recordar*.
+
+## Niveles
+{: #niveles }
 
 <div class="cla-content-map">
-  <a href="{{ '/java/leccion04/29-clases-objetos-y-estado/' | relative_url }}"><span aria-hidden="true">01</span><strong>Clases, objetos y estado</strong></a>
-  <a href="{{ '/java/leccion04/30-constructores-y-metodos/' | relative_url }}"><span aria-hidden="true">02</span><strong>Constructores y métodos</strong></a>
-  <a href="{{ '/java/leccion04/31-encapsulacion-y-validacion/' | relative_url }}"><span aria-hidden="true">03</span><strong>Encapsulación y validación</strong></a>
-  <a href="{{ '/java/leccion04/32-paquetes-visibilidad-e-importaciones/' | relative_url }}"><span aria-hidden="true">04</span><strong>Paquetes, visibilidad e importaciones</strong></a>
-  <a href="{{ '/java/leccion04/33-metodos-estaticos-y-de-instancia/' | relative_url }}"><span aria-hidden="true">05</span><strong>Métodos estáticos y de instancia</strong></a>
-  <a href="{{ '/java/leccion04/34-composicion-entre-objetos/' | relative_url }}"><span aria-hidden="true">06</span><strong>Composición entre objetos</strong></a>
-  <a href="{{ '/java/leccion04/35-crear-y-consumir-un-jar/' | relative_url }}"><span aria-hidden="true">07</span><strong>Crear y consumir un JAR</strong></a>
-  <a href="#practica-guiada"><span aria-hidden="true">→</span><strong>Práctica guiada</strong></a>
+  <a href="{{ '/java/leccion04/29-clases-objetos-y-estado/' | relative_url }}"><span aria-hidden="true">01</span><strong>Clases, objetos y estado</strong><em>25 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion04/30-constructores-y-metodos/' | relative_url }}"><span aria-hidden="true">02</span><strong>Constructores y métodos</strong><em>25 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion04/31-encapsulacion-y-validacion/' | relative_url }}"><span aria-hidden="true">03</span><strong>Getters, setters y validación</strong><em>30 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion04/tostring-equals-y-hashcode/' | relative_url }}"><span aria-hidden="true">04</span><strong>toString, equals y hashCode</strong><em>25 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion04/32-paquetes-visibilidad-e-importaciones/' | relative_url }}"><span aria-hidden="true">05</span><strong>Paquetes, visibilidad e importaciones</strong><em>25 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion04/33-metodos-estaticos-y-de-instancia/' | relative_url }}"><span aria-hidden="true">06</span><strong>Métodos estáticos y de instancia</strong><em>25 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion04/34-composicion-entre-objetos/' | relative_url }}"><span aria-hidden="true">07</span><strong>Composición entre objetos</strong><em>25 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion04/herencia-simple/' | relative_url }}"><span aria-hidden="true">08</span><strong>Herencia simple</strong><em>30 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion04/35-crear-y-consumir-un-jar/' | relative_url }}"><span aria-hidden="true">09</span><strong>Crear y consumir un JAR</strong><em>25 min · imprescindible</em></a>
+  <a href="#practica-guiada"><span aria-hidden="true">→</span><strong>Práctica guiada · Hangar de naves</strong><em>50 min · obligatoria</em></a>
 </div>
 
-## Práctica guiada · Biblioteca de inventario
+## Práctica guiada · Hangar de naves
 {: #practica-guiada }
 
-**Práctica obligatoria.** Utiliza los demás ejercicios como refuerzo o ampliación.
+<div class="cla-badges"><span class="cla-badge cla-badge--strong">Obligatoria</span><span class="cla-badge">50 min en clase</span><span class="cla-badge">Niveles 1 a 9</span></div>
 
-<div class="cla-lesson-nav"><a href="{{ '/assets/proyectos/java/04-biblioteca.zip' | relative_url }}">Descargar Biblioteca y cliente</a></div>
+Termina la clase `Nave`, empaquétala en un JAR y úsala desde otro proyecto. Un programa comprobador te dice qué partes funcionan. La clase `Arma` ya está hecha: úsala como modelo, porque tiene todo lo que has aprendido, Javadoc incluido.
 
+<figure class="cla-diagram cla-diagram--ayuda">
+  <a href="{{ '/assets/images/java/04-hangar.svg' | relative_url }}" aria-label="Ampliar la infografía"><img src="{{ '/assets/images/java/04-hangar.svg' | relative_url }}" alt="Esquema de la práctica Hangar: tu biblioteca arcade-modelo se empaqueta en arcade-modelo.jar, que usan el cliente y el comprobador." loading="lazy" decoding="async" style="max-width:100%;height:auto"></a>
+  <details class="cla-img-ayuda">
+    <summary>¿Qué muestra la imagen?</summary>
+    <p>Esquema de la práctica Hangar: tu biblioteca arcade-modelo se empaqueta en arcade-modelo.jar, que usan el cliente y el comprobador.</p>
+  </details>
+</figure>
 
+<details class="cla-comprender">
+<summary>Te ayudo a comprenderlo</summary>
+<ol class="cla-comprender-pasos">
+  <li class="cla-comprender-paso cla-comprender-paso--1"><span aria-hidden="true">1</span><div><strong>Tu biblioteca</strong><p>Completas los 6 TODO de <code>Nave.java</code>. <code>Arma.java</code> ya está hecha y te sirve de modelo.</p></div></li>
+  <li class="cla-comprender-paso cla-comprender-paso--2"><span aria-hidden="true">2</span><div><strong>El JAR</strong><p>Empaquetas tus clases en el archivo <code>arcade-modelo.jar</code>.</p></div></li>
+  <li class="cla-comprender-paso cla-comprender-paso--3"><span aria-hidden="true">3</span><div><strong>Comprobar y ejecutar</strong><p>El comprobador te dice qué TODO funciona. Cuando veas 6 / 6, ejecutas el cliente.</p></div></li>
+</ol>
+<p class="cla-comprender-resumen"><strong>En resumen:</strong> Corrige un TODO, crea el JAR y comprueba. Repite hasta llegar a 6 / 6.</p>
+</details>
 
+<div class="cla-lesson-nav"><a href="{{ '/assets/proyectos/java/04-hangar.zip' | relative_url }}">Descargar el proyecto Hangar (04-hangar.zip)</a></div>
 
-1. **Punto de partida.** Crea un proyecto biblioteca y otro cliente, con paquetes distintos.
-2. **Pasos.** Define Material y Movimiento con campos privados y constructores. Añade un método estático de validación. Empaqueta las clases en inventario.jar con jar --create --file inventario.jar -C out . Añade el JAR al cliente en el IDE e importa sus clases.
-3. **Resultado esperado.** El cliente crea un material de 5 unidades y registra una salida de 1, obteniendo 4.
-4. **Caso de fallo.** Intenta crear un material con cantidad negativa y verifica el rechazo.
+<div class="cla-unit-block" markdown="1">
+<span class="cla-unit-label">Paso 1 · 5 min</span>
 
-**Evidencia de entrega.** JAR, fuentes en ambos proyectos y prueba del contrato público.
+### Prepara el proyecto
 
-### Rúbrica de la práctica
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l04-p1-1" data-grupo="l04-p1"><span>Descomprime <code>04-hangar.zip</code>.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l04-p1-2" data-grupo="l04-p1"><span>Abre una terminal en la carpeta <code>04-hangar</code>.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l04-p1-3" data-grupo="l04-p1"><span>Abre <code>arcade-modelo/src/arcade/modelo/Nave.java</code> y <code>Arma.java</code> en tu editor.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l04-p1" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-| Indicador | Puntos |
-|---|---:|
-| Mantiene campos privados y valida estados. | 1 |
-| Genera un JAR y lo utiliza desde el cliente. | 1 |
-| Comprueba una operación correcta y una retirada inválida. | 1 |
+</div>
 
-Cada indicador vale 1 si la evidencia es suficiente, 0,5 si es parcial y 0 si falta.
+<div class="cla-unit-block" markdown="1">
+<span class="cla-unit-label">Paso 2 · 25 min</span>
 
+### Completa los TODO de Nave
 
-## Paquetes y visibilidad
+Hazlos **de uno en uno**. Después de cada uno, haz el paso 3 para comprobarlo.
 
-Los paquetes agrupan clases relacionadas y evitan colisiones de nombres. La estructura de carpetas debe reflejar el `package`:
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l04-p2-1" data-grupo="l04-p2"><span><strong>TODO 1.</strong> El constructor rechaza vidas no válidas con <code>IllegalArgumentException</code>. Nivel 3.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l04-p2-2" data-grupo="l04-p2"><span><strong>TODO 2.</strong> <code>vidasValidas</code> (estático) devuelve <code>true</code> solo entre 1 y <code>MAX_VIDAS</code>. Nivel 6.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l04-p2-3" data-grupo="l04-p2"><span><strong>TODO 3.</strong> <code>recibirImpacto</code> nunca deja las vidas por debajo de 0.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l04-p2-4" data-grupo="l04-p2"><span><strong>TODO 4.</strong> <code>isDestruida</code> devuelve <code>true</code> cuando no quedan vidas. Nivel 2.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l04-p2-5" data-grupo="l04-p2"><span><strong>TODO 5.</strong> <code>disparar</code> delega en el arma y, si la nave está destruida, lanza <code>IllegalStateException</code>. Nivel 7.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l04-p2-6" data-grupo="l04-p2"><span><strong>TODO 6.</strong> <code>toString</code> devuelve nombre, vidas y arma. Nivel 4.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l04-p2" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-```java
-package es.codelearn.pedidos;
+</div>
 
-public class Pedido {
-  private final String identificador;
+<div class="cla-unit-block" markdown="1">
+<span class="cla-unit-label">Paso 3 · 10 min</span>
 
-  public Pedido(String identificador) {
-    this.identificador = identificador;
-  }
-}
+### Empaqueta y comprueba
+
+```text
+javac -d arcade-modelo/out arcade-modelo/src/arcade/modelo/*.java
+jar --create --file arcade-modelo.jar -C arcade-modelo/out .
+javac -cp arcade-modelo.jar -d comprobar/out comprobar/src/ComprobarHangar.java
+java -cp arcade-modelo.jar:comprobar/out ComprobarHangar
 ```
 
-`public` expone un tipo o miembro; `private` lo limita a su clase; `protected` permite acceso a subclases y al paquete; sin modificador se limita al paquete.
+En Windows, la última línea es `java -cp "arcade-modelo.jar;comprobar/out" ComprobarHangar`. Cuando todo esté bien, verás:
 
-### Ejercicios de práctica · Paquetes y visibilidad
-
-Realiza estos ejercicios antes de pasar al siguiente concepto. En todos los casos conserva el código y anota brevemente qué has comprobado.
-
-**1. Aplicación directa.** Crea un ejemplo mínimo que te obligue a organizar código y controlar acceso. Debes utilizar explícitamente paquetes, imports, `public`, `protected`, package-private y `private`. Al final, muestra o documenta el resultado esperado y compáralo con el obtenido. **Entrega:** código fuente, salida obtenida y una tabla con al menos tres casos de prueba.
-
-**2. Variación controlada.** Parte del ejemplo anterior y cambia al menos dos datos, reglas o entradas. Explica qué partes del código necesitan modificarse y cuáles permanecen iguales gracias al concepto **Paquetes y visibilidad**. **Entrega:** versión inicial y versión modificada, más una lista de los cambios realizados y su efecto.
-
-**3. Diagnóstico de errores.** Construye o recibe un ejemplo que falle por imports ambiguos y miembros demasiado expuestos. Localiza el problema, copia el mensaje o comportamiento observado, corrígelo y escribe una explicación breve de la causa. **Entrega:** código que falla, mensaje o comportamiento observado, código corregido y explicación de la causa.
-
-**4. Comparación de alternativas.** Resuelve el mismo problema de dos formas posibles dentro de **Paquetes y visibilidad**. Compara legibilidad, seguridad y facilidad de mantenimiento, e indica cuál elegirías para un proyecto de clase. **Entrega:** las dos soluciones funcionando y una comparación escrita de al menos tres criterios.
-
-**5. Mini integración.** Desarrolla un ejercicio pequeño basado en organizar una aplicación por capas. Debe incluir entrada o datos de prueba, procesamiento, salida verificable y al menos tres casos que demuestren que la solución funciona. **Entrega:** solución completa, datos usados, salida esperada/real y una breve conclusión.
-
-## Encapsulación
-
-
-Una clase debe proteger sus invariantes y ofrecer operaciones significativas. Es preferible `pedido.cancelar()` a exponer un campo que cualquiera pueda cambiar.
-
-```java
-public void cancelar() {
-  if (estado == Estado.ENVIADO) throw new IllegalStateException("Pedido enviado");
-  estado = Estado.CANCELADO;
-}
+```text
+PRUEBAS SUPERADAS: 6 / 6
+NIVEL COMPLETADO. Ya puedes ejecutar el cliente.
 ```
 
-### Ejercicios de práctica · Encapsulación
+<div class="cla-note cla-note--warning"><strong>Si sale [FALLO]</strong><p>Lee qué TODO indica, corrige solo ese método y repite <strong>todo</strong> el paso 3. El comprobador usa el JAR: si no lo vuelves a crear, no verá tus cambios.</p></div>
 
-Realiza estos ejercicios antes de pasar al siguiente concepto. En todos los casos conserva el código y anota brevemente qué has comprobado.
+</div>
 
-**1. Aplicación directa.** Crea un ejemplo mínimo que te obligue a proteger invariantes del objeto. Debes utilizar explícitamente campos privados, constructores y métodos de intención. Al final, muestra o documenta el resultado esperado y compáralo con el obtenido. **Entrega:** código fuente, salida obtenida y una tabla con al menos tres casos de prueba.
+<div class="cla-unit-block" markdown="1">
+<span class="cla-unit-label">Paso 4 · 10 min</span>
 
-**2. Variación controlada.** Parte del ejemplo anterior y cambia al menos dos datos, reglas o entradas. Explica qué partes del código necesitan modificarse y cuáles permanecen iguales gracias al concepto **Encapsulación**. **Entrega:** versión inicial y versión modificada, más una lista de los cambios realizados y su efecto.
+### Ejecuta el cliente
 
-**3. Diagnóstico de errores.** Construye o recibe un ejemplo que falle por setters que permiten estados inválidos. Localiza el problema, copia el mensaje o comportamiento observado, corrígelo y escribe una explicación breve de la causa. **Entrega:** código que falla, mensaje o comportamiento observado, código corregido y explicación de la causa.
-
-**4. Comparación de alternativas.** Resuelve el mismo problema de dos formas posibles dentro de **Encapsulación**. Compara legibilidad, seguridad y facilidad de mantenimiento, e indica cuál elegirías para un proyecto de clase. **Entrega:** las dos soluciones funcionando y una comparación escrita de al menos tres criterios.
-
-**5. Mini integración.** Desarrolla un ejercicio pequeño basado en una cuenta, reserva o producto consistente. Debe incluir entrada o datos de prueba, procesamiento, salida verificable y al menos tres casos que demuestren que la solución funciona. **Entrega:** solución completa, datos usados, salida esperada/real y una breve conclusión.
-
-## Composición y reutilización
-
-
-La composición modela relaciones “tiene un”. Permite cambiar una pieza sin crear jerarquías artificiales.
-
-```java
-public class Coche {
-  private final Motor motor;
-
-  public Coche(Motor motor) {
-    this.motor = motor;
-  }
-
-  public void arrancar() { motor.encender(); }
-}
+```text
+javac -cp arcade-modelo.jar -d arcade-app/out arcade-app/src/arcade/app/MisionMarte.java
+java -cp arcade-modelo.jar:arcade-app/out arcade.app.MisionMarte
 ```
 
-Organiza cada clase alrededor de una responsabilidad y separa dominio, entrada/salida y presentación. Esta decisión facilita las pruebas y la evolución del proyecto.
+En Windows: `java -cp "arcade-modelo.jar;arcade-app/out" arcade.app.MisionMarte`. Resultado esperado:
 
-### Ejercicios de práctica · Composición y reutilización
+```text
+Rayo dispara: LASER (10 de impacto)
+Rayo | vidas: 2 | arma: LASER (10 de impacto)
+Rayo dispara: MISIL (25 de impacto)
+```
 
-Realiza estos ejercicios antes de pasar al siguiente concepto. En todos los casos conserva el código y anota brevemente qué has comprobado.
+**Caso de fallo.** En `MisionMarte.java` del cliente, cambia el `3` de `new Nave("Rayo", 3, ...)` por `0`. Debe aparecer `IllegalArgumentException: una nave necesita entre 1 y 9 vidas`. Después, vuelve a poner el `3`.
 
-**1. Aplicación directa.** Crea un ejemplo mínimo que te obligue a combinar objetos sin herencia innecesaria. Debes utilizar explícitamente delegación, colaboradores y composición. Al final, muestra o documenta el resultado esperado y compáralo con el obtenido. **Entrega:** código fuente, salida obtenida y una tabla con al menos tres casos de prueba.
+</div>
 
-**2. Variación controlada.** Parte del ejemplo anterior y cambia al menos dos datos, reglas o entradas. Explica qué partes del código necesitan modificarse y cuáles permanecen iguales gracias al concepto **Composición y reutilización**. **Entrega:** versión inicial y versión modificada, más una lista de los cambios realizados y su efecto.
+### Qué entregas
 
-**3. Diagnóstico de errores.** Construye o recibe un ejemplo que falle por acoplamiento y jerarquías artificiales. Localiza el problema, copia el mensaje o comportamiento observado, corrígelo y escribe una explicación breve de la causa. **Entrega:** código que falla, mensaje o comportamiento observado, código corregido y explicación de la causa.
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l04-entrega-1" data-grupo="l04-entrega"><span>Tu archivo <code>Nave.java</code>, con Javadoc en los métodos que has completado.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l04-entrega-2" data-grupo="l04-entrega"><span>La salida <code>PRUEBAS SUPERADAS: 6 / 6</code> (captura o copia).</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l04-entrega-3" data-grupo="l04-entrega"><span>La salida del cliente (captura o copia).</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l04-entrega" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-**4. Comparación de alternativas.** Resuelve el mismo problema de dos formas posibles dentro de **Composición y reutilización**. Compara legibilidad, seguridad y facilidad de mantenimiento, e indica cuál elegirías para un proyecto de clase. **Entrega:** las dos soluciones funcionando y una comparación escrita de al menos tres criterios.
+### Cómo se evalúa
 
-**5. Mini integración.** Desarrolla un ejercicio pequeño basado en pedido-líneas o servicio-estrategia. Debe incluir entrada o datos de prueba, procesamiento, salida verificable y al menos tres casos que demuestren que la solución funciona. **Entrega:** solución completa, datos usados, salida esperada/real y una breve conclusión.
+Cada criterio vale 2 puntos: 2 si está conseguido, 1 si está en proceso y 0 si todavía no.
 
-## Ejercicios
+| Criterio (CE) | Conseguido (2) | En proceso (1) | Todavía no (0) |
+|---|---|---|---|
+| Constructores que validan (RA4.d) | Pasa el TODO 1 | El constructor valida, pero con otro mensaje o excepción | No valida |
+| Métodos de la clase (RA4.c) | Pasan los TODO 3 y 4 | Pasa uno de los dos | No pasa ninguno |
+| Método estático (RA4.h) | Pasa el TODO 2 | Funciona, pero no usa `MAX_VIDAS` | No pasa |
+| Composición y toString (RA4.e) | Pasan los TODO 5 y 6 | Pasa uno de los dos | No pasa ninguno |
+| Biblioteca, JAR y documentación (RA4.i, RA3.g) | El cliente funciona con el JAR y hay Javadoc | Funciona, pero falta Javadoc | No se crea el JAR |
 
-1. Crea paquetes `domain`, `service` y `app` para una agenda.
-2. Protege los datos de `Contacto` con visibilidad privada.
-3. Implementa una clase `Motor` y úsala mediante composición en `Coche`.
-4. Mueve una clase a otro paquete y corrige imports y visibilidad.
-5. Revisa una clase grande y divídela por responsabilidades.
+## Misión para casa · Escuadrón
+{: #mision-para-casa }
 
-## Refuerzo práctico
+<div class="cla-badges"><span class="cla-badge cla-badge--strong">Entregable</span><span class="cla-badge">60 min en casa</span><span class="cla-badge">Práctica guiada terminada</span></div>
 
-### Ejemplo guiado
+Amplía la biblioteca `arcade-modelo` con un marcador y un escuadrón de naves.
 
-Construye `Producto` empezando con atributos, añade constructor, encapsula el estado y crea dos instancias.
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l04-casa-1" data-grupo="l04-casa"><span>Crea <code>Marcador</code> en <code>arcade.modelo</code>: <code>sumar(int)</code> (rechaza negativos), <code>getPuntos()</code>, el método estático <code>formatear(int)</code> y <code>toString()</code>.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l04-casa-2" data-grupo="l04-casa"><span>Crea <code>Escuadron</code>: tiene un array de 3 naves (ninguna nula) y un marcador.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l04-casa-3" data-grupo="l04-casa"><span>Añade a <code>Escuadron</code> el método <code>dispararTodas()</code>: cada nave dispara y el marcador suma 10 puntos por disparo, usando una constante.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l04-casa-4" data-grupo="l04-casa"><span>Añade a <code>Escuadron</code> un <code>toString()</code> con el número de naves y la puntuación.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l04-casa-5" data-grupo="l04-casa"><span>Vuelve a crear el JAR, escribe en el cliente un <code>main</code> que lo pruebe y completa el README.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l04-casa" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-### Ejercicio propuesto
+Resultado esperado con tres naves (LASER 10, MISIL 25 y RAYO DOBLE 40):
 
-Diseña `Libro`, `Autor` y `Biblioteca` utilizando encapsulación y composición.
+```text
+Rayo dispara: LASER (10 de impacto)
+Cometa dispara: MISIL (25 de impacto)
+Nova dispara: RAYO DOBLE (40 de impacto)
+Escuadron de 3 naves | puntos: 000030
+```
 
-## Tarea para casa
+<details markdown="1">
+<summary>Plantilla del README</summary>
 
-Diseña una biblioteca con `Libro`, `Autor` y `Biblioteca`. Encapsula el estado, utiliza composición y añade una pequeña clase `Main` de demostración.
+```markdown
+# Escuadrón · ASTRO PÍXEL
 
-### Entrega mínima
+## Cómo se ejecuta
+(Copia aquí los comandos que has usado.)
 
-- Código fuente compilable.
-- Un `README.md` breve con instrucciones de ejecución.
-- Tres casos de prueba manuales y el resultado esperado.
+## Qué clases hay y qué hace cada una
+- Nave:
+- Arma:
+- Marcador:
+- Escuadron:
+
+## Pruebas que he hecho
+| Qué pruebo | Qué espero | Qué sale |
+|---|---|---|
+| Disparan las 3 naves | 3 disparos y 000030 | |
+```
+
+</details>
+
+**Entrega mínima:** el código, el README y la salida del programa.
 
 ## Autoevaluación
+{: #autoevaluacion }
 
-Responde antes de desplegar la solución.
+Responde antes de abrir la respuesta. No hay límite de tiempo.
 
-### 1. ¿Qué diseño permite impedir existencias negativas después de construir Material?
+### 1. ¿Qué diseño impide que una nave acabe con vidas negativas?
 
-- A) Campo público y validación solo en el constructor
-- B) Campo privado y operaciones que validan cada cambio
-- C) Campo protegido y un getter público
-- D) Campo privado y un setter sin validación
+- A) Campo public y validación solo en el constructor
+- B) Campo private, sin setVidas, y métodos de acción que respetan los límites
+- C) Campo private y un setVidas que acepta cualquier valor
+- D) Campo static compartido por todas las naves
 
-<details>
+<details markdown="1">
 <summary>Ver respuesta</summary>
 
-<p><strong>Respuesta correcta: B.</strong> La invariante debe protegerse también después de construir el objeto.</p>
+**Respuesta correcta: B.** Las vidas solo cambian con acciones que comprueban los límites. A deja el campo abierto; C no comprueba nada; D mezclaría las vidas de todas las naves.
 
 </details>
 
-### 2. ¿Qué relación expresa normalmente composición?
+### 2. Dos armas tienen los mismos datos. ¿Qué devuelve a == b?
 
-- A) Es-un
-- B) Ejecuta-en
-- C) Compila-a
-- D) Tiene-un
+- A) true, porque tienen los mismos datos
+- B) false, porque son dos objetos distintos
+- C) Depende de toString
+- D) Da un error de compilación
 
-<details>
+<details markdown="1">
 <summary>Ver respuesta</summary>
 
-<p><strong>Respuesta correcta: D.</strong> La composición modela que un objeto contiene/usa otros como partes.</p>
+**Respuesta correcta: B.** == compara si es el mismo objeto. Para comparar datos se usa equals, sobrescrito en la clase.
 
 </details>
 
-### 3. ¿Para qué sirven los paquetes?
+### 3. ¿Cuál es el nombre correcto, según la convención de Java, para el getter del campo boolean destruida?
 
-- A) Organizar tipos y controlar nombres/visibilidad
-- B) Crear SQL
-- C) Guardar imágenes únicamente
-- D) Sustituir métodos
+- A) getDestruida()
+- B) destruida()
+- C) isDestruida()
+- D) setDestruida()
 
-<details>
+<details markdown="1">
 <summary>Ver respuesta</summary>
 
-<p><strong>Respuesta correcta: A.</strong> Los paquetes estructuran el código y sus espacios de nombres.</p>
+**Respuesta correcta: C.** Los getters de tipo boolean empiezan por is. Lo usan muchas librerías, como Jackson o JPA, que verás más adelante.
 
 </details>
 
-### 4. ¿Qué ventaja aporta un constructor?
+### 4. En el constructor de una clase hija, ¿qué debe ir en la primera línea si la madre no tiene constructor sin parámetros?
 
-- A) Ejecutar SQL siempre
-- B) Crear variables globales
-- C) Inicializar un objeto en un estado válido
-- D) Sustituir la JVM
+- A) this.blindaje = blindaje;
+- B) super(...) con los parámetros de la madre
+- C) @Override
+- D) Nada especial
 
-<details>
+<details markdown="1">
 <summary>Ver respuesta</summary>
 
-<p><strong>Respuesta correcta: C.</strong> El constructor prepara el estado inicial.</p>
+**Respuesta correcta: B.** Java necesita construir primero la parte de la madre, así que super(...) va antes que cualquier otra instrucción.
 
 </details>
 
-### 5. ¿Qué elemento debería proteger una clase?
+### 5. Has cambiado Nave.java, pero el cliente se comporta igual. ¿Qué falta?
 
-- A) Sus invariantes
-- B) El nombre del fichero
-- C) Solo sus comentarios
-- D) La versión del IDE
+- A) Reiniciar el ordenador
+- B) Cambiar el nombre del cliente
+- C) Compilar la biblioteca y volver a crear el JAR
+- D) Borrar el classpath
 
-<details>
+<details markdown="1">
 <summary>Ver respuesta</summary>
 
-<p><strong>Respuesta correcta: A.</strong> Una buena clase evita estados inválidos mediante su API.</p>
+**Respuesta correcta: C.** El cliente usa las clases del JAR. Si no lo regeneras, sigue usando la versión antigua.
 
 </details>
 
-## Ejercicios propuestos
+## Qué debes recordar
+{: #que-debes-recordar }
 
-1. Diseña `CuentaBancaria` manteniendo el saldo privado e impidiendo operaciones inválidas.
-2. Modela `Biblioteca`, `Libro` y `Autor` usando composición donde corresponda.
-3. Organiza las clases en paquetes `model`, `service` y `app` y justifica las dependencias.
+<div class="cla-project-box" markdown="1">
 
-## Ejercicios de repaso de la lección
+1. Los campos son **`private`**. Se leen con **getters** (`getVidas`, `isDestruida`) y cambian con **setters que validan** o con métodos de acción.
+2. El **constructor** deja el objeto listo y válido. Con `this(...)`, un constructor reutiliza otro.
+3. **`toString`**, **`equals`** y **`hashCode`** se sobrescriben con `@Override`; `equals` y `hashCode`, siempre juntos.
+4. **`static`** pertenece a la clase; lo demás, a cada objeto. Las constantes son `static final`.
+5. **Composición** («tiene un») y **herencia** («es un», con `extends` y `super`) reutilizan código. Los **paquetes** y el **JAR** lo organizan.
 
-Realiza estos retos después de completar los ejercicios de práctica. Cada concepto de la lección dispone de cinco ejercicios de repaso más autónomos.
+</div>
 
-### Paquetes y visibilidad
+<div class="cla-glosario">
+  <span class="cla-glosario-icono" aria-hidden="true">Aa</span>
+  <div>
+    <strong>¿Te atasca alguna palabra?</strong>
+    <p>El glosario la explica en una frase, con un ejemplo del juego. Estas son las palabras clave de la lección:</p>
+    <div class="cla-glosario-chips"><a href="{{ '/java/glosario/' | relative_url }}#clase">clase</a><a href="{{ '/java/glosario/' | relative_url }}#objeto">objeto</a><a href="{{ '/java/glosario/' | relative_url }}#constructor">constructor</a><a href="{{ '/java/glosario/' | relative_url }}#getter">getter</a><a href="{{ '/java/glosario/' | relative_url }}#setter">setter</a><a href="{{ '/java/glosario/' | relative_url }}#encapsulacion">encapsulación</a><a href="{{ '/java/glosario/' | relative_url }}#atributo-final">atributo final</a><a href="{{ '/java/glosario/' | relative_url }}#tostring">toString</a><a href="{{ '/java/glosario/' | relative_url }}#equals">equals</a><a href="{{ '/java/glosario/' | relative_url }}#override">@Override</a><a href="{{ '/java/glosario/' | relative_url }}#paquete">paquete</a><a href="{{ '/java/glosario/' | relative_url }}#protected">protected</a><a href="{{ '/java/glosario/' | relative_url }}#static">static</a><a href="{{ '/java/glosario/' | relative_url }}#composicion">composición</a><a href="{{ '/java/glosario/' | relative_url }}#herencia">herencia</a><a href="{{ '/java/glosario/' | relative_url }}#jar">JAR</a></div>
+    <a class="cla-glosario-boton" href="{{ '/java/glosario/' | relative_url }}">Abrir el glosario completo →</a>
+  </div>
+</div>
 
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible organizar código y controlar acceso. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
+**Antes de la lección 05:**
 
-**2. Cambio de dominio.** Aplica **Paquetes y visibilidad** a un contexto distinto del explicado en clase, por ejemplo organizar una aplicación por capas. Usa paquetes, imports, `public`, `protected`, package-private y `private` y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l04-final-1" data-grupo="l04-final"><span>He completado los 9 niveles.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l04-final-2" data-grupo="l04-final"><span>He terminado la práctica guiada con 6 de 6 pruebas superadas.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l04-final-3" data-grupo="l04-final"><span>He entregado la misión para casa.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l04-final-4" data-grupo="l04-final"><span>He hecho la autoevaluación.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l04-final" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-**3. Integración con contenidos anteriores.** Combina **Paquetes y visibilidad** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
+<details markdown="1">
+<summary>Ampliación opcional: retos para quien termine antes</summary>
 
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con imports ambiguos y miembros demasiado expuestos. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
+1. **Enemigos en la biblioteca.** Añade a `arcade.modelo` la jerarquía `Enemigo` y `EnemigoBlindado` del nivel 8, con Javadoc.
+2. **Combate por turnos.** En el cliente, haz que la nave dispare a un enemigo hasta derrotarlo y muestra cada turno.
+3. **Records.** Convierte `Arma` en un `record` y comprueba que la práctica sigue pasando el comprobador. ¿Qué tienes que añadir para que `toString` siga igual?
 
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Paquetes y visibilidad**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
+</details>
 
-### Encapsulación
+## Para el profesorado
+{: #para-el-profesorado }
 
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible proteger invariantes del objeto. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
+<details markdown="1">
+<summary>Criterios de evaluación de la programación que cubre la lección</summary>
 
-**2. Cambio de dominio.** Aplica **Encapsulación** a un contexto distinto del explicado en clase, por ejemplo una cuenta, reserva o producto consistente. Usa campos privados, constructores y métodos de intención y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
+| Parte | Criterios | Evidencia |
+|---|---|---|
+| Nivel 1 · Clases, objetos y estado | RA4.a, RA4.b, RA4.e | Ejercicios básicos y estándar |
+| Nivel 2 · Constructores y métodos | RA4.c, RA4.d, RA2.h | Ejercicios básicos y estándar |
+| Nivel 3 · Getters, setters y validación | RA4.c, RA4.f | Ejercicios básicos y estándar |
+| Nivel 4 · toString, equals y hashCode | RA4.c | Ejercicios básicos y estándar |
+| Nivel 5 · Paquetes, visibilidad e importaciones | RA4.f, RA4.i, RA2.g | Ejercicios básicos y estándar |
+| Nivel 6 · Métodos estáticos y de instancia | RA4.h, RA2.e | Ejercicios básicos y estándar |
+| Nivel 7 · Composición entre objetos | RA4.e, RA4.c | Ejercicios básicos y estándar |
+| Nivel 8 · Herencia simple | RA4.g | Ejercicios básicos y estándar |
+| Nivel 9 · Crear y consumir un JAR | RA4.i, RA2.g | Ejercicios básicos y estándar |
+| Práctica guiada · Hangar | RA4.b, c, d, e, f, h, i · RA3.g | Comprobador 6/6, salida del cliente y Javadoc |
+| Misión para casa · Escuadrón | RA4.b, c, e, h, i | Código, README y salida |
 
-**3. Integración con contenidos anteriores.** Combina **Encapsulación** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
+La lección cubre todos los CE del RA4 (2.ª evaluación). La herencia avanzada (`abstract`, `final`, interfaces, polimorfismo) queda para la lección 07 y el RA7.
+Las soluciones de la práctica, la misión y los ejercicios estándar están en la carpeta `docente/`, que no debe publicarse.
 
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con setters que permiten estados inválidos. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
+</details>
 
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Encapsulación**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
-
-### Composición y reutilización
-
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible combinar objetos sin herencia innecesaria. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
-
-**2. Cambio de dominio.** Aplica **Composición y reutilización** a un contexto distinto del explicado en clase, por ejemplo pedido-líneas o servicio-estrategia. Usa delegación, colaboradores y composición y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
-
-**3. Integración con contenidos anteriores.** Combina **Composición y reutilización** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
-
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con acoplamiento y jerarquías artificiales. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
-
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Composición y reutilización**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
-
-## Actividades principales de la lección
-
-### Actividad 1 · Refactorizar `Producto`
-
-**Modalidad:** clase · **Tiempo orientativo:** 40–50 minutos
-
-**Objetivo:** transformar código monolítico en una clase con responsabilidades claras.
-
-Parte de un programa que guarda `id`, `nombre` y `precio` en variables de `main`. Extrae esos datos a una clase `Producto`, encapsula su estado y crea un constructor que garantice un objeto válido.
-
-**Comprobación:** desde `main`, crea al menos dos productos y muestra sus datos sin acceder directamente a campos privados.
-
-### Actividad 2 · Cliente y Dirección
-
-**Modalidad:** clase · **Tiempo orientativo:** 40–50 minutos
-
-**Objetivo:** practicar composición entre objetos.
-
-Crea `Direccion` con calle, ciudad y código postal. Después crea `Cliente`, que debe contener una `Direccion`. Añade un método que genere una descripción completa del cliente.
-
-**Comprobación:** modifica la dirección de un cliente sin duplicar los datos de dirección dentro de `Cliente`.
-
-### Actividad 3 · Biblioteca
-
-**Modalidad:** casa · **Tiempo orientativo:** 75–90 minutos
-
-**Objetivo:** diseñar varias clases relacionadas mediante encapsulación y composición.
-
-Modela `Autor`, `Libro` y `Biblioteca`. La biblioteca debe permitir añadir libros, mostrarlos y buscar por título. Organiza las clases en paquetes coherentes.
-
-**Entrega:** código, diagrama textual sencillo de las relaciones y `README.md` con ejemplos de uso.
-
-<div class="cla-lesson-nav"><a href="/java/leccion03/">← 03 · Estructuras de control</a><a href="/java/leccion05/">05 · Entrada y salida →</a></div>
+<div class="cla-lesson-nav"><a href="{{ '/java/leccion03/' | relative_url }}">← 03 · Estructuras de control</a><a href="{{ '/java/leccion05/' | relative_url }}">05 · Entrada y salida →</a></div>

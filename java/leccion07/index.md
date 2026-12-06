@@ -3,336 +3,409 @@ layout: lesson
 route: java
 lesson_id: leccion07
 lesson_number: "07"
-title: Herencia e interfaces
-search_title: Lección 07 - Herencia e interfaces
-search_description: Aplicarás herencia, interfaces y polimorfismo para diseñar soluciones extensibles.
-description: Aplicarás herencia, interfaces, polimorfismo y composición.
-lessons:
-  - id: sublecciones
-    title: Sublecciones
-  - id: practica-guiada
-    title: Práctica guiada
-  - id: herencia
-    title: Herencia y sobrescritura
-  - id: interfaces
-    title: Interfaces y polimorfismo
-  - id: composicion
-    title: Composición y diseño
-  - id: ejercicios
-    title: Ejercicios
+title: "Herencia e interfaces"
+search_title: "Lección 07 - Herencia e interfaces"
+search_description: "Superclase, subclases, constructores y super, sobrescritura, polimorfismo, abstract, final, sealed, interfaces, default, patrones con switch, composición, JUnit y Javadoc con ASTRO PÍXEL."
+description: "Jerarquías, polimorfismo, abstract, final, sealed, interfaces, patrones y composición con ASTRO PÍXEL."
 permalink: /java/leccion07/
+lessons:
+  - id: que-vas-a-conseguir
+    title: "Qué vas a conseguir"
+  - id: mapa-visual
+    title: "Mapa visual"
+  - id: niveles
+    title: "Niveles"
+  - id: practica-guiada
+    title: "Práctica guiada"
+  - id: mision-para-casa
+    title: "Misión para casa"
+  - id: autoevaluacion
+    title: "Autoevaluación"
+  - id: que-debes-recordar
+    title: "Qué debes recordar"
+  - id: para-el-profesorado
+    title: "Para el profesorado"
 ---
 
-## Objetivo
+<section class="cla-lesson-overview" markdown="0">
+  <div class="cla-lesson-kicker">Lección 07 · Misión ASTRO PÍXEL</div>
+  <h1 id="herencia-e-interfaces">Herencia e interfaces</h1>
+  <p class="cla-lesson-intro">Diseña la flota enemiga de ASTRO PÍXEL: drones, tanques blindados y jefes, con sus armas y sus premios. Aprenderás a construir jerarquías de clases, a aprovechar el polimorfismo, a controlar quién puede heredar, a usar interfaces y patrones, y a decidir cuándo componer en lugar de heredar.</p>
+  <div class="cla-lesson-stats">
+    <div class="cla-lesson-stat"><strong>5 sesiones</strong><span>de 55 minutos</span></div>
+    <div class="cla-lesson-stat"><strong>8 niveles</strong><span>25–30 min cada uno</span></div>
+    <div class="cla-lesson-stat"><strong>35 min</strong><span>práctica guiada</span></div>
+    <div class="cla-lesson-stat"><strong>60 min</strong><span>misión para casa</span></div>
+  </div>
+</section>
 
-Aplicarás herencia, interfaces, polimorfismo y composición.
+## Qué vas a conseguir
+{: #que-vas-a-conseguir }
 
-## Sublecciones
-{: #sublecciones }
+1. Diseñar jerarquías de clases con superclases, subclases, constructores y métodos sobrescritos.
+2. Controlar la herencia con `abstract`, `final` y `sealed`, y usar interfaces y patrones de Java 21.
+3. Elegir entre herencia y composición, y probar y documentar una jerarquía.
+
+<div class="cla-note"><strong>Punto de partida y entregas</strong><p>Necesitas haber terminado la <a href="{{ '/java/leccion04/' | relative_url }}">lección 04</a> (clases, herencia simple) y la <a href="{{ '/java/leccion06/' | relative_url }}">lección 06</a> (records y lambdas). Entregas la práctica guiada <em>Flota de enemigos</em> (obligatoria, en clase) y la misión para casa <em>Arsenal con pruebas</em>.</p></div>
+
+## Mapa visual
+{: #mapa-visual }
+
+<figure class="cla-diagram cla-diagram--ayuda">
+  <a href="{{ '/assets/images/java/07-mapa-mision.svg' | relative_url }}" aria-label="Ampliar la infografía"><img src="{{ '/assets/images/java/07-mapa-mision.svg' | relative_url }}" alt="Mapa de la lección 07: un camino con ocho niveles en orden, desde las jerarquías hasta las pruebas, y al final la práctica Flota de enemigos." loading="lazy" decoding="async" style="max-width:100%;height:auto"></a>
+  <details class="cla-img-ayuda">
+    <summary>¿Qué muestra la imagen?</summary>
+    <p>Mapa de la lección 07: un camino con ocho niveles en orden, desde las jerarquías hasta las pruebas, y al final la práctica Flota de enemigos.</p>
+  </details>
+</figure>
+
+<details class="cla-comprender">
+<summary>Te ayudo a comprenderlo</summary>
+<ol class="cla-comprender-pasos">
+  <li class="cla-comprender-paso cla-comprender-paso--1"><span aria-hidden="true">1</span><div><strong>Los niveles</strong><p>Ocho niveles en orden, de 25 a 30 minutos: de las jerarquías a las pruebas.</p></div></li>
+  <li class="cla-comprender-paso cla-comprender-paso--2"><span aria-hidden="true">2</span><div><strong>La práctica final</strong><p>Al acabar llega la práctica Flota de enemigos: 35 minutos, obligatoria.</p></div></li>
+  <li class="cla-comprender-paso cla-comprender-paso--3"><span aria-hidden="true">3</span><div><strong>Cómo avanzar</strong><p>En cada nivel: un ejemplo, 3 ejercicios básicos, 2 estándar y un reto opcional. Marca las casillas para ver tu avance.</p></div></li>
+</ol>
+<p class="cla-comprender-resumen"><strong>En resumen:</strong> Avanza nivel a nivel; la práctica final junta todo lo aprendido.</p>
+</details>
+
+### Hoja de ruta
+
+<p class="cla-plan-intro">Así se reparte la misión en clase, en partidas de 55 minutos. Si un día no da tiempo, sigue en la siguiente partida.</p>
+<ol class="cla-plan">
+  <li class="cla-plan-partida"><span class="cla-plan-num">Partida 1</span><strong>Jerarquías</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion07/52-superclase-y-subclases/' | relative_url }}">Nivel 1</a><a class="cla-plan-chip" href="{{ '/java/leccion07/53-constructores-y-super/' | relative_url }}">Nivel 2</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:45.5%"></span><span style="--w:45.5%"></span></div><small>25 + 25 = 50 de 55 min</small></li>
+  <li class="cla-plan-partida"><span class="cla-plan-num">Partida 2</span><strong>Polimorfismo</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion07/54-sobrescritura-y-polimorfismo/' | relative_url }}">Nivel 3</a><a class="cla-plan-chip" href="{{ '/java/leccion07/55-abstract-final-y-sealed/' | relative_url }}">Nivel 4 · inicio</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:54.5%"></span><span style="--w:45.5%"></span></div><small>30 + 25 = 55 de 55 min</small></li>
+  <li class="cla-plan-partida"><span class="cla-plan-num">Partida 3</span><strong>Contratos</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion07/55-abstract-final-y-sealed/' | relative_url }}">Nivel 4 · fin</a><a class="cla-plan-chip" href="{{ '/java/leccion07/56-interfaces-como-contratos/' | relative_url }}">Nivel 5</a><a class="cla-plan-chip" href="{{ '/java/leccion07/57-patrones-con-switch-e-instanceof/' | relative_url }}">Nivel 6 · inicio</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:9.1%"></span><span style="--w:54.5%"></span><span style="--w:36.4%"></span></div><small>5 + 30 + 20 = 55 de 55 min</small></li>
+  <li class="cla-plan-partida"><span class="cla-plan-num">Partida 4</span><strong>Diseñar y probar</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion07/57-patrones-con-switch-e-instanceof/' | relative_url }}">Nivel 6 · fin</a><a class="cla-plan-chip" href="{{ '/java/leccion07/58-herencia-o-composicion/' | relative_url }}">Nivel 7</a><a class="cla-plan-chip" href="{{ '/java/leccion07/59-probar-y-documentar-una-jerarquia/' | relative_url }}">Nivel 8 · inicio</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:9.1%"></span><span style="--w:45.5%"></span><span style="--w:45.5%"></span></div><small>5 + 25 + 25 = 55 de 55 min</small></li>
+  <li class="cla-plan-partida cla-plan-partida--final"><span class="cla-plan-num">Partida 5</span><strong>Jefe final</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion07/59-probar-y-documentar-una-jerarquia/' | relative_url }}">Nivel 8 · fin</a><a class="cla-plan-chip" href="#practica-guiada">Práctica guiada</a><a class="cla-plan-chip" href="#autoevaluacion">Autoevaluación</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:9.1%"></span><span style="--w:63.6%"></span><span style="--w:27.3%"></span></div><small>5 + 35 + 15 = 55 de 55 min</small></li>
+</ol>
+
+**Cómo trabajar cada nivel:** lee la idea en una frase y la infografía, ejecuta el ejemplo, haz los 3 ejercicios básicos y al menos 1 estándar, y marca las casillas de *Qué debes recordar*.
+
+## Niveles
+{: #niveles }
 
 <div class="cla-content-map">
-  <a href="{{ '/java/leccion07/50-superclase-y-subclases/' | relative_url }}"><span aria-hidden="true">01</span><strong>Superclase y subclases</strong></a>
-  <a href="{{ '/java/leccion07/51-constructores-y-super/' | relative_url }}"><span aria-hidden="true">02</span><strong>Constructores y super</strong></a>
-  <a href="{{ '/java/leccion07/52-sobrescritura-y-polimorfismo/' | relative_url }}"><span aria-hidden="true">03</span><strong>Sobrescritura y polimorfismo</strong></a>
-  <a href="{{ '/java/leccion07/53-abstract-y-final/' | relative_url }}"><span aria-hidden="true">04</span><strong>Abstract y final</strong></a>
-  <a href="{{ '/java/leccion07/54-interfaces-como-contratos/' | relative_url }}"><span aria-hidden="true">05</span><strong>Interfaces como contratos</strong></a>
-  <a href="{{ '/java/leccion07/55-composicion-y-delegacion/' | relative_url }}"><span aria-hidden="true">06</span><strong>Composición y delegación</strong></a>
-  <a href="{{ '/java/leccion07/56-probar-y-documentar-una-jerarquia/' | relative_url }}"><span aria-hidden="true">07</span><strong>Probar y documentar una jerarquía</strong></a>
-  <a href="#practica-guiada"><span aria-hidden="true">→</span><strong>Práctica guiada</strong></a>
+  <a href="{{ '/java/leccion07/52-superclase-y-subclases/' | relative_url }}"><span aria-hidden="true">01</span><strong>Jerarquías: superclase y subclases</strong><em>25 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion07/53-constructores-y-super/' | relative_url }}"><span aria-hidden="true">02</span><strong>Constructores en la herencia</strong><em>25 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion07/54-sobrescritura-y-polimorfismo/' | relative_url }}"><span aria-hidden="true">03</span><strong>Sobrescritura y polimorfismo</strong><em>30 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion07/55-abstract-final-y-sealed/' | relative_url }}"><span aria-hidden="true">04</span><strong>abstract, final y sealed</strong><em>30 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion07/56-interfaces-como-contratos/' | relative_url }}"><span aria-hidden="true">05</span><strong>Interfaces como contratos</strong><em>30 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion07/57-patrones-con-switch-e-instanceof/' | relative_url }}"><span aria-hidden="true">06</span><strong>Patrones con switch e instanceof</strong><em>25 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion07/58-herencia-o-composicion/' | relative_url }}"><span aria-hidden="true">07</span><strong>Herencia o composición</strong><em>25 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion07/59-probar-y-documentar-una-jerarquia/' | relative_url }}"><span aria-hidden="true">08</span><strong>Probar y documentar una jerarquía</strong><em>30 min · imprescindible</em></a>
+  <a href="#practica-guiada"><span aria-hidden="true">→</span><strong>Práctica guiada · Flota de enemigos</strong><em>35 min · obligatoria</em></a>
 </div>
 
-## Práctica guiada · Políticas de préstamo
+## Práctica guiada · Flota de enemigos
 {: #practica-guiada }
 
-**Práctica obligatoria.** Utiliza los demás ejercicios como refuerzo o ampliación.
+<div class="cla-badges"><span class="cla-badge cla-badge--strong">Obligatoria</span><span class="cla-badge">35 min en clase</span><span class="cla-badge">Niveles 1 a 8</span></div>
 
+Completa la flota enemiga: cada tipo de enemigo con sus puntos y su forma de recibir disparos, un jefe que dispara y dos métodos que tratan la flota con polimorfismo y patrones. Un comprobador prueba cada clase.
 
+<figure class="cla-diagram cla-diagram--ayuda">
+  <a href="{{ '/assets/images/java/07-practica.svg' | relative_url }}" aria-label="Ampliar la infografía"><img src="{{ '/assets/images/java/07-practica.svg' | relative_url }}" alt="Esquema de la práctica Flota de enemigos: completas los 6 TODO de Flota.java, el comprobador crea los enemigos y prueba cada clase y, con 6 de 6, ejecutas la batalla." loading="lazy" decoding="async" style="max-width:100%;height:auto"></a>
+  <details class="cla-img-ayuda">
+    <summary>¿Qué muestra la imagen?</summary>
+    <p>Esquema de la práctica Flota de enemigos: completas los 6 TODO de Flota.java, el comprobador crea los enemigos y prueba cada clase y, con 6 de 6, ejecutas la batalla.</p>
+  </details>
+</figure>
 
+<details class="cla-comprender">
+<summary>Te ayudo a comprenderlo</summary>
+<ol class="cla-comprender-pasos">
+  <li class="cla-comprender-paso cla-comprender-paso--1"><span aria-hidden="true">1</span><div><strong>Tu programa</strong><p>Completas las clases <code>Dron</code>, <code>Blindado</code> y <code>Jefe</code> y dos métodos de <code>src/Flota.java</code>.</p></div></li>
+  <li class="cla-comprender-paso cla-comprender-paso--2"><span aria-hidden="true">2</span><div><strong>El comprobador</strong><p><code>java comprobar/ComprobarFlota.java</code> crea los enemigos y prueba cada clase y cada método.</p></div></li>
+  <li class="cla-comprender-paso cla-comprender-paso--3"><span aria-hidden="true">3</span><div><strong>Tu flota</strong><p>Con 6 / 6, ejecutas la batalla y ves los puntos ganados.</p></div></li>
+</ol>
+<p class="cla-comprender-resumen"><strong>En resumen:</strong> Completa un TODO, comprueba y repite hasta llegar a 6 / 6.</p>
+</details>
 
-1. **Punto de partida.** Parte de Material y prepara dos tipos de material con plazos distintos.
-2. **Pasos.** Define una clase base abstracta, usa super y sobrescribe plazoDias() en dos subclases. Usa final para bloquear una extensión indebida. Invoca ambos objetos a través del tipo base y compara con una interfaz PoliticaPrestamo delegada por composición.
-3. **Resultado esperado.** Una lista de materiales produce los plazos 3 y 7 con el mismo método.
-4. **Caso de fallo.** Inyecta temporalmente un plazo incorrecto y localízalo con el depurador.
+<div class="cla-lesson-nav"><a href="{{ '/assets/proyectos/java/07-flota.zip' | relative_url }}">Descargar el proyecto (07-flota.zip)</a></div>
 
-**Evidencia de entrega.** Pruebas, traza breve, Javadoc del contrato y decisión razonada sobre herencia, interfaz y composición.
+<div class="cla-unit-block" markdown="1">
+<span class="cla-unit-label">Paso 1 · 3 min</span>
 
-### Rúbrica de la práctica
+### Prepara el proyecto
 
-| Indicador | Puntos |
-|---|---:|
-| Usa una jerarquía con sobrescritura y llamadas polimórficas. | 1 |
-| Prueba ambos tipos y documenta un fallo depurado. | 1 |
-| Justifica herencia o composición y documenta el contrato público. | 1 |
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l07-p1-1" data-grupo="l07-p1"><span>Descomprime <code>07-flota.zip</code>.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l07-p1-2" data-grupo="l07-p1"><span>Abre la carpeta <code>07-flota</code> en tu IDE y abre <code>src/Flota.java</code>.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l07-p1-3" data-grupo="l07-p1"><span>Lee la interfaz <code>Disparable</code> y la clase <code>Enemigo</code>: ya están hechas.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l07-p1" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-Cada indicador vale 1 si la evidencia es suficiente, 0,5 si es parcial y 0 si falta.
+</div>
 
+<div class="cla-unit-block" markdown="1">
+<span class="cla-unit-label">Paso 2 · 22 min</span>
 
-## Herencia y sobrescritura
+### Completa los TODO
 
+Hazlos **de uno en uno** y comprueba después de cada uno.
 
-La herencia expresa una especialización. La subclase recibe miembros accesibles de la superclase y puede sobrescribir comportamiento con `@Override`.
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l07-p2-1" data-grupo="l07-p2"><span><strong>TODO 1.</strong> <code>Dron.puntos()</code> devuelve 50. Nivel 4.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l07-p2-2" data-grupo="l07-p2"><span><strong>TODO 2.</strong> El constructor de <code>Blindado</code> valida y guarda el blindaje. Nivel 2.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l07-p2-3" data-grupo="l07-p2"><span><strong>TODO 3.</strong> <code>Blindado</code> sobrescribe <code>recibirDisparo</code> con <code>super</code>. Nivel 3.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l07-p2-4" data-grupo="l07-p2"><span><strong>TODO 4.</strong> <code>Jefe</code> da 500 puntos y cumple <code>Disparable</code> con potencia 30. Nivel 5.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l07-p2-5" data-grupo="l07-p2"><span><strong>TODO 5.</strong> <code>puntosGanados</code> suma con polimorfismo. Nivel 3.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l07-p2-6" data-grupo="l07-p2"><span><strong>TODO 6.</strong> <code>describir</code> con un <code>switch</code> de patrones, sin <code>default</code>. Nivel 6.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l07-p2" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-```java
-public class Empleado {
-  protected final String nombre;
-  public Empleado(String nombre) { this.nombre = nombre; }
-  public double coste() { return 0; }
-}
+</div>
 
-public class Desarrollador extends Empleado {
-  private final double salario;
-  public Desarrollador(String nombre, double salario) {
-    super(nombre);
-    this.salario = salario;
-  }
-  @Override public double coste() { return salario; }
-}
+<div class="cla-unit-block" markdown="1">
+<span class="cla-unit-label">Paso 3 · 5 min</span>
+
+### Comprueba
+
+```text
+java comprobar/ComprobarFlota.java
 ```
 
-Usa `final` para impedir extensiones o sobrescrituras cuando el diseño lo requiera. Una jerarquía debe tener una relación “es un” clara.
+Cuando todo esté bien, verás `PRUEBAS SUPERADAS: 6 / 6`.
 
-### Ejercicios de práctica · Herencia y sobrescritura
+<div class="cla-note cla-note--warning"><strong>Si sale [FALLO]</strong><p>El comprobador prueba los casos límite: un blindaje negativo y un disparo más débil que el blindaje. Si tu <code>switch</code> no compila, revisa que trata los tres tipos.</p></div>
 
-Realiza estos ejercicios antes de pasar al siguiente concepto. En todos los casos conserva el código y anota brevemente qué has comprobado.
+</div>
 
-**1. Aplicación directa.** Crea un ejemplo mínimo que te obligue a modelar especialización. Debes utilizar explícitamente `extends`, `super`, `@Override`, abstract y final. Al final, muestra o documenta el resultado esperado y compáralo con el obtenido. **Entrega:** código fuente, salida obtenida y una tabla con al menos tres casos de prueba.
+<div class="cla-unit-block" markdown="1">
+<span class="cla-unit-label">Paso 4 · 5 min</span>
 
-**2. Variación controlada.** Parte del ejemplo anterior y cambia al menos dos datos, reglas o entradas. Explica qué partes del código necesitan modificarse y cuáles permanecen iguales gracias al concepto **Herencia y sobrescritura**. **Entrega:** versión inicial y versión modificada, más una lista de los cambios realizados y su efecto.
+### Ejecuta la batalla
 
-**3. Diagnóstico de errores.** Construye o recibe un ejemplo que falle por jerarquías que no cumplen relación es-un. Localiza el problema, copia el mensaje o comportamiento observado, corrígelo y escribe una explicación breve de la causa. **Entrega:** código que falla, mensaje o comportamiento observado, código corregido y explicación de la causa.
-
-**4. Comparación de alternativas.** Resuelve el mismo problema de dos formas posibles dentro de **Herencia y sobrescritura**. Compara legibilidad, seguridad y facilidad de mantenimiento, e indica cuál elegirías para un proyecto de clase. **Entrega:** las dos soluciones funcionando y una comparación escrita de al menos tres criterios.
-
-**5. Mini integración.** Desarrolla un ejercicio pequeño basado en vehículos, empleados o figuras. Debe incluir entrada o datos de prueba, procesamiento, salida verificable y al menos tres casos que demuestren que la solución funciona. **Entrega:** solución completa, datos usados, salida esperada/real y una breve conclusión.
-
-## Interfaces y polimorfismo
-
-Una interfaz define un contrato que distintas clases pueden implementar:
-
-```java
-public interface Exportable { String exportar(); }
-
-public class Informe implements Exportable {
-  @Override public String exportar() { return "informe"; }
-}
-
-Exportable documento = new Informe();
-System.out.println(documento.exportar());
+```text
+java src/Flota.java
 ```
 
-El código cliente depende del contrato y no de la implementación concreta. Una clase puede implementar varias interfaces, lo que evita la limitación de herencia única.
+Resultado esperado:
 
-### Ejercicios de práctica · Interfaces y polimorfismo
+```text
+Dron D-1
+Blindado T-9 con blindaje 5
+Jefe Coloso dispara con potencia 30
+D-1: energia 0
+T-9: energia 20
+Coloso: energia 75
+Puntos ganados: 50
+```
 
-Realiza estos ejercicios antes de pasar al siguiente concepto. En todos los casos conserva el código y anota brevemente qué has comprobado.
+**Caso de fallo.** Añade `static final class Tanque extends Enemigo` sin tocar `permits`. Copia el error, explica qué protege `sealed` y quita la clase.
 
-**1. Aplicación directa.** Crea un ejemplo mínimo que te obligue a programar contra contratos. Debes utilizar explícitamente `interface`, `implements`, múltiples implementaciones y sustitución. Al final, muestra o documenta el resultado esperado y compáralo con el obtenido. **Entrega:** código fuente, salida obtenida y una tabla con al menos tres casos de prueba.
+</div>
 
-**2. Variación controlada.** Parte del ejemplo anterior y cambia al menos dos datos, reglas o entradas. Explica qué partes del código necesitan modificarse y cuáles permanecen iguales gracias al concepto **Interfaces y polimorfismo**. **Entrega:** versión inicial y versión modificada, más una lista de los cambios realizados y su efecto.
+### Qué entregas
 
-**3. Diagnóstico de errores.** Construye o recibe un ejemplo que falle por acoplamiento a clases concretas e `instanceof` innecesario. Localiza el problema, copia el mensaje o comportamiento observado, corrígelo y escribe una explicación breve de la causa. **Entrega:** código que falla, mensaje o comportamiento observado, código corregido y explicación de la causa.
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l07-entrega-1" data-grupo="l07-entrega"><span>Tu archivo <code>Flota.java</code>.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l07-entrega-2" data-grupo="l07-entrega"><span>La salida <code>PRUEBAS SUPERADAS: 6 / 6</code> (captura o copia).</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l07-entrega-3" data-grupo="l07-entrega"><span>La salida de la batalla.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l07-entrega-4" data-grupo="l07-entrega"><span>El error del caso de fallo y tu explicación.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l07-entrega" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-**4. Comparación de alternativas.** Resuelve el mismo problema de dos formas posibles dentro de **Interfaces y polimorfismo**. Compara legibilidad, seguridad y facilidad de mantenimiento, e indica cuál elegirías para un proyecto de clase. **Entrega:** las dos soluciones funcionando y una comparación escrita de al menos tres criterios.
+### Cómo se evalúa
 
-**5. Mini integración.** Desarrolla un ejercicio pequeño basado en pagos, notificaciones o exportadores. Debe incluir entrada o datos de prueba, procesamiento, salida verificable y al menos tres casos que demuestren que la solución funciona. **Entrega:** solución completa, datos usados, salida esperada/real y una breve conclusión.
+Cada criterio vale 2 puntos: 2 si está conseguido, 1 si está en proceso y 0 si todavía no.
 
-## Composición y diseño
+| Criterio (CE) | Conseguido (2) | En proceso (1) | Todavía no (0) |
+|---|---|---|---|
+| Herencia y constructores (RA7.a, c) | Pasan los TODO 1 y 2 | Pasa uno de los dos | No pasa ninguno |
+| Sobrescritura (RA7.d) | Pasa el TODO 3 usando `super` | Funciona, pero sin `super` | No pasa |
+| Interfaces (RA7.i) | Pasa el TODO 4 | Da los puntos, pero no la potencia | No pasa |
+| Polimorfismo y jerarquías (RA7.e, g) | Pasan los TODO 5 y 6 | Pasa uno de los dos | No pasa ninguno |
+| Modificadores de herencia (RA7.b) | Explica el error de `sealed` | Lo reproduce, pero no lo explica | No lo reproduce |
 
+## Misión para casa · Arsenal con pruebas
+{: #mision-para-casa }
 
-Prefiere composición cuando un objeto utiliza a otro sin ser una especialización. `Pedido` puede tener un `CalculadorDePrecios`; no necesita heredar de él. Esta decisión reduce acoplamiento y facilita sustituir colaboraciones en pruebas.
+<div class="cla-badges"><span class="cla-badge cla-badge--strong">Entregable</span><span class="cla-badge">60 min en casa</span><span class="cla-badge">Práctica guiada terminada</span></div>
 
-### Ejercicios de práctica · Composición y diseño
+Diseña el arsenal de la nave con una interfaz y composición, y demuestra con pruebas JUnit que funciona.
 
-Realiza estos ejercicios antes de pasar al siguiente concepto. En todos los casos conserva el código y anota brevemente qué has comprobado.
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l07-casa-1" data-grupo="l07-casa"><span>Crea <code>Arsenal.java</code> con la interfaz <code>Arma</code> (<code>dano()</code> y <code>nombre()</code>) documentada con Javadoc.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l07-casa-2" data-grupo="l07-casa"><span>Implementa <code>Laser</code> (10 de daño) y <code>Misil(int cabezas)</code> (25 por cabeza; rechaza menos de 1 cabeza) como records.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l07-casa-3" data-grupo="l07-casa"><span>Crea la clase <code>Nave</code>, que <strong>tiene un</strong> <code>Arma</code> (nunca nula), puede cambiarla y acumula el daño total de sus disparos.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l07-casa-4" data-grupo="l07-casa"><span>Escribe <code>ArsenalTest</code> con al menos 5 pruebas: cada arma, un caso límite y la nave cambiando de arma.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l07-casa-5" data-grupo="l07-casa"><span>Explica en el README por qué has usado composición y no herencia.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l07-casa" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-**1. Aplicación directa.** Crea un ejemplo mínimo que te obligue a preferir colaboración cuando corresponde. Debes utilizar explícitamente inyección por constructor, delegación y estrategias. Al final, muestra o documenta el resultado esperado y compáralo con el obtenido. **Entrega:** código fuente, salida obtenida y una tabla con al menos tres casos de prueba.
+Resultado esperado:
 
-**2. Variación controlada.** Parte del ejemplo anterior y cambia al menos dos datos, reglas o entradas. Explica qué partes del código necesitan modificarse y cuáles permanecen iguales gracias al concepto **Composición y diseño**. **Entrega:** versión inicial y versión modificada, más una lista de los cambios realizados y su efecto.
+```text
+Rayo dispara LASER (10)
+Rayo dispara MISIL x2 (50)
+Dano total: 60
+```
 
-**3. Diagnóstico de errores.** Construye o recibe un ejemplo que falle por herencia usada solo para reutilizar código. Localiza el problema, copia el mensaje o comportamiento observado, corrígelo y escribe una explicación breve de la causa. **Entrega:** código que falla, mensaje o comportamiento observado, código corregido y explicación de la causa.
+<details markdown="1">
+<summary>Plantilla del README</summary>
 
-**4. Comparación de alternativas.** Resuelve el mismo problema de dos formas posibles dentro de **Composición y diseño**. Compara legibilidad, seguridad y facilidad de mantenimiento, e indica cuál elegirías para un proyecto de clase. **Entrega:** las dos soluciones funcionando y una comparación escrita de al menos tres criterios.
+```markdown
+# Arsenal con pruebas · ASTRO PÍXEL
 
-**5. Mini integración.** Desarrolla un ejercicio pequeño basado en checkout, descuentos o servicios configurables. Debe incluir entrada o datos de prueba, procesamiento, salida verificable y al menos tres casos que demuestren que la solución funciona. **Entrega:** solución completa, datos usados, salida esperada/real y una breve conclusión.
+## Cómo se ejecuta
+(Comandos para el programa y para las pruebas.)
 
-## Ejercicios
+## Diseño
+- ¿Por qué Arma es una interfaz?
+- ¿Por qué la nave tiene un arma en lugar de heredar de ella?
 
-1. Crea una jerarquía `Vehiculo`, `Coche` y `Moto`.
-2. Implementa `Notificable` para correo y consola.
-3. Compara una solución con herencia y otra con composición.
-4. Diseña un sistema de formas que calcule áreas mediante polimorfismo.
-5. Documenta por qué una clase debe ser `abstract`, `final` o una interfaz.
+## Pruebas
+| Prueba | Qué comprueba | Resultado |
+|---|---|---|
+| elLaserHaceDiez | El daño del láser | |
+```
 
-## Refuerzo práctico
+</details>
 
-### Ejemplo guiado
-
-Define `IPago`, implementa tarjeta y transferencia y haz que el cliente dependa solo de la interfaz.
-
-### Ejercicio propuesto
-
-Añade una tercera forma de pago sin modificar el código cliente y explica por qué funciona.
-
-## Tarea para casa
-
-Implementa un sistema de pagos con `IPago` y al menos tres implementaciones. El código cliente solo debe depender de la interfaz.
-
-### Entrega mínima
-
-- Código fuente compilable.
-- Un `README.md` breve con instrucciones de ejecución.
-- Tres casos de prueba manuales y el resultado esperado.
+**Entrega mínima:** `Arsenal.java`, `ArsenalTest.java`, la salida de las pruebas y el README.
 
 ## Autoevaluación
+{: #autoevaluacion }
 
-Responde antes de desplegar la solución.
+Responde antes de abrir la respuesta. No hay límite de tiempo.
 
-### 1. Si una variable de tipo Material contiene una subclase que sobrescribe plazoDias(), ¿qué implementación se invoca?
+### 1. ¿Qué se ejecuta primero al crear un objeto de una subclase?
 
-- A) La de Material por el tipo declarado
-- B) La del constructor de la subclase
-- C) La de la subclase concreta
-- D) La de Material salvo que se use un cast
+- A) El constructor de la subclase
+- B) El constructor de la superclase
+- C) Los métodos sobrescritos
+- D) Depende del orden de las clases
 
-<details>
+<details markdown="1">
 <summary>Ver respuesta</summary>
 
-<p><strong>Respuesta correcta: C.</strong> La JVM selecciona la implementación del método de instancia según el tipo real del objeto.</p>
+**Respuesta correcta: B.** El constructor de la hija llama primero a super(...), así que la parte de la madre se construye antes.
 
 </details>
 
-### 2. ¿Qué palabra se usa para heredar de una clase?
+### 2. Enemigo e = new Dron("D"); e.atacar(); ¿Qué método atacar se ejecuta si Dron lo sobrescribe?
 
-- A) implements siempre
-- B) superclass
-- C) extends
-- D) inherits
+- A) El de Enemigo
+- B) El de Dron
+- C) Los dos
+- D) Ninguno: no compila
 
-<details>
+<details markdown="1">
 <summary>Ver respuesta</summary>
 
-<p><strong>Respuesta correcta: C.</strong> extends declara la superclase.</p>
+**Respuesta correcta: B.** Polimorfismo: se ejecuta el método del objeto real, no el del tipo de la variable.
 
 </details>
 
-### 3. ¿Qué palabra se usa para implementar una interfaz?
+### 3. ¿Qué consigues con sealed class Enemigo permits Dron, Jefe?
 
-- A) implements
-- B) interfaceOf
-- C) with
-- D) extends siempre
+- A) Que Enemigo no se pueda instanciar
+- B) Que solo Dron y Jefe puedan heredar de Enemigo
+- C) Que Dron y Jefe no se puedan modificar
+- D) Que Enemigo sea una interfaz
 
-<details>
+<details markdown="1">
 <summary>Ver respuesta</summary>
 
-<p><strong>Respuesta correcta: A.</strong> Una clase implementa contratos con implements.</p>
+**Respuesta correcta: B.** sealed limita quién puede heredar. Para impedir instancias se usa abstract.
 
 </details>
 
-### 4. ¿Qué permite el polimorfismo?
+### 4. Una Torreta y una Nave no tienen madre común, pero las dos disparan. ¿Qué usas para tratarlas igual?
 
-- A) Evitar métodos
-- B) Eliminar todos los tipos
-- C) Compilar sin JVM
-- D) Usar una referencia de un tipo común con implementaciones distintas
+- A) Una superclase común
+- B) Una interfaz Disparable
+- C) Un método static
+- D) Un enum
 
-<details>
+<details markdown="1">
 <summary>Ver respuesta</summary>
 
-<p><strong>Respuesta correcta: D.</strong> El código cliente puede trabajar contra una abstracción común.</p>
+**Respuesta correcta: B.** Una interfaz expresa lo que sabe hacer un objeto, sin obligar a compartir madre. Una clase puede implementar varias.
 
 </details>
 
-### 5. ¿Cuándo suele ser preferible composición a herencia?
+### 5. Una nave puede cambiar de arma durante la partida. ¿Qué diseño es mejor?
 
-- A) Nunca
-- B) Cuando queremos combinar comportamiento sin una relación es-un natural
-- C) Solo con Strings
-- D) Solo con bases de datos
+- A) NaveLaser y NaveMisil heredan de Nave
+- B) Nave tiene un atributo de tipo Arma (composición)
+- C) Nave hereda de Arma
+- D) Un if por cada arma dentro de Nave
 
-<details>
+<details markdown="1">
 <summary>Ver respuesta</summary>
 
-<p><strong>Respuesta correcta: B.</strong> La composición suele reducir acoplamiento cuando la jerarquía no es una relación de sustitución clara.</p>
+**Respuesta correcta: B.** La composición permite cambiar la pieza en tiempo de ejecución y combinar sin crear una subclase por combinación.
 
 </details>
 
-## Ejercicios propuestos
+## Qué debes recordar
+{: #que-debes-recordar }
 
-1. Implementa `IPago` con `PagoTarjeta` y `PagoTransferencia` y usa solo `IPago` en el cliente.
-2. Crea una jerarquía `Vehiculo`, `Coche`, `Moto` y demuestra polimorfismo en una lista.
-3. Reformula un ejemplo de herencia como composición y compara ambas soluciones.
+<div class="cla-project-box" markdown="1">
 
-## Ejercicios de repaso de la lección
+1. Una **subclase** hereda de una **superclase** con `extends`; todo hereda de `Object`. Lo `private` sigue siendo privado; para las hijas, métodos `protected`.
+2. Los constructores se ejecutan **de la madre a la hija**: `super(...)` va siempre en la primera línea.
+3. **Sobrescribir** con `@Override` y **polimorfismo**: se ejecuta el método del objeto real. `abstract` obliga a heredar, `final` lo impide y `sealed ... permits` dice quién puede.
+4. Una **interfaz** es un contrato (`implements`), con métodos `default` y `static`. Con jerarquías selladas, el `switch` de **patrones** comprueba que no falte ningún caso.
+5. «Es un» → herencia; «tiene un» → **composición**, que es más flexible. Cada clase de la jerarquía se **prueba** y se **documenta** (`{@inheritDoc}`, `@see`).
 
-Realiza estos retos después de completar los ejercicios de práctica. Cada concepto de la lección dispone de cinco ejercicios de repaso más autónomos.
+</div>
 
-### Herencia y sobrescritura
+<div class="cla-glosario">
+  <span class="cla-glosario-icono" aria-hidden="true">Aa</span>
+  <div>
+    <strong>¿Te atasca alguna palabra?</strong>
+    <p>El glosario la explica en una frase, con un ejemplo del juego. Estas son las palabras clave de la lección:</p>
+    <div class="cla-glosario-chips"><a href="{{ '/java/glosario/' | relative_url }}#jerarquia">jerarquía</a><a href="{{ '/java/glosario/' | relative_url }}#superclase">superclase</a><a href="{{ '/java/glosario/' | relative_url }}#subclase">subclase</a><a href="{{ '/java/glosario/' | relative_url }}#super">super</a><a href="{{ '/java/glosario/' | relative_url }}#sobrescritura">sobrescritura</a><a href="{{ '/java/glosario/' | relative_url }}#polimorfismo">polimorfismo</a><a href="{{ '/java/glosario/' | relative_url }}#abstract">abstract</a><a href="{{ '/java/glosario/' | relative_url }}#final">final</a><a href="{{ '/java/glosario/' | relative_url }}#sealed">sealed</a><a href="{{ '/java/glosario/' | relative_url }}#interfaz">interfaz</a><a href="{{ '/java/glosario/' | relative_url }}#implements">implements</a><a href="{{ '/java/glosario/' | relative_url }}#patron">patrón</a><a href="{{ '/java/glosario/' | relative_url }}#composicion">composición</a><a href="{{ '/java/glosario/' | relative_url }}#inheritdoc">{@inheritDoc}</a></div>
+    <a class="cla-glosario-boton" href="{{ '/java/glosario/' | relative_url }}">Abrir el glosario completo →</a>
+  </div>
+</div>
 
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible modelar especialización. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
+**Antes de la lección 08:**
 
-**2. Cambio de dominio.** Aplica **Herencia y sobrescritura** a un contexto distinto del explicado en clase, por ejemplo vehículos, empleados o figuras. Usa `extends`, `super`, `@Override`, abstract y final y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l07-final-1" data-grupo="l07-final"><span>He completado los 8 niveles.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l07-final-2" data-grupo="l07-final"><span>He terminado la práctica guiada con 6 de 6 pruebas superadas.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l07-final-3" data-grupo="l07-final"><span>He entregado la misión para casa.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l07-final-4" data-grupo="l07-final"><span>He hecho la autoevaluación.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l07-final" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-**3. Integración con contenidos anteriores.** Combina **Herencia y sobrescritura** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
+<details markdown="1">
+<summary>Ampliación opcional: retos para quien termine antes</summary>
 
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con jerarquías que no cumplen relación es-un. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
+1. **Oleadas.** Crea una clase `Oleada` que tenga una `List<Enemigo>` y genere enemigos al azar con un `switch` sobre un número aleatorio.
+2. **Premios en la flota.** Al derrotar a un enemigo, devuelve un `Premio` (nivel 6) distinto según su tipo.
+3. **Diagrama.** Dibuja el diagrama de clases UML de la flota con herramientas como PlantUML o el diagrama de tu IDE.
 
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Herencia y sobrescritura**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
+</details>
 
-### Interfaces y polimorfismo
+## Para el profesorado
+{: #para-el-profesorado }
 
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible programar contra contratos. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
+<details markdown="1">
+<summary>Criterios de evaluación de la programación que cubre la lección</summary>
 
-**2. Cambio de dominio.** Aplica **Interfaces y polimorfismo** a un contexto distinto del explicado en clase, por ejemplo pagos, notificaciones o exportadores. Usa `interface`, `implements`, múltiples implementaciones y sustitución y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
+| Parte | Criterios | Evidencia |
+|---|---|---|
+| Nivel 1 · Jerarquías: superclase y subclases | RA7.a, RA7.e | Ejercicios básicos y estándar |
+| Nivel 2 · Constructores en la herencia | RA7.c | Ejercicios básicos y estándar |
+| Nivel 3 · Sobrescritura y polimorfismo | RA7.d, RA7.g | Ejercicios básicos y estándar |
+| Nivel 4 · abstract, final y sealed | RA7.b | Ejercicios básicos y estándar |
+| Nivel 5 · Interfaces como contratos | RA7.i | Ejercicios básicos y estándar |
+| Nivel 6 · Patrones con switch e instanceof | RA7.e, RA7.g | Ejercicios básicos y estándar |
+| Nivel 7 · Herencia o composición | RA7.j | Ejercicios básicos y estándar |
+| Nivel 8 · Probar y documentar una jerarquía | RA7.f, RA7.h | Ejercicios básicos y estándar |
+| Práctica guiada · Flota de enemigos | RA7.a, b, c, d, e, g, i | Comprobador 6/6, salida y caso de fallo explicado |
+| Misión para casa · Arsenal con pruebas | RA7.f, h, i, j | Código, pruebas JUnit y README con el diseño |
 
-**3. Integración con contenidos anteriores.** Combina **Interfaces y polimorfismo** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
+La lección cubre los 10 CE del RA7 (3.ª evaluación, aunque puede empezarse en la 2.ª). Retoma la herencia simple de la lección 04 (RA4.g) y la composición (RA4.e).
+Las pruebas JUnit no se han podido ejecutar con la librería real al preparar el material, porque no había conexión para descargarla. Se han compilado y ejecutado con un sustituto mínimo de la API de JUnit 5, y todas pasan. Pruébalas en el aula con `mvn test`.
+Las soluciones de la práctica y de la misión están en la carpeta `docente/`, que no debe publicarse.
 
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con acoplamiento a clases concretas e `instanceof` innecesario. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
+</details>
 
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Interfaces y polimorfismo**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
-
-### Composición y diseño
-
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible preferir colaboración cuando corresponde. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
-
-**2. Cambio de dominio.** Aplica **Composición y diseño** a un contexto distinto del explicado en clase, por ejemplo checkout, descuentos o servicios configurables. Usa inyección por constructor, delegación y estrategias y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
-
-**3. Integración con contenidos anteriores.** Combina **Composición y diseño** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
-
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con herencia usada solo para reutilizar código. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
-
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Composición y diseño**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
-
-## Actividades principales de la lección
-
-### Actividad 1 · Vehículos polimórficos
-
-**Modalidad:** clase · **Tiempo orientativo:** 40–50 minutos
-
-**Objetivo:** observar herencia, sobrescritura y polimorfismo.
-
-Crea `Vehiculo`, `Coche` y `Moto`. Define `mover()` en el tipo base y sobrescríbelo. Guarda distintos objetos en una `List<Vehiculo>` y recórrela invocando `mover()`.
-
-**Comprobación:** explica por qué una referencia de tipo `Vehiculo` puede ejecutar implementaciones diferentes.
-
-### Actividad 2 · Formas de pago
-
-**Modalidad:** clase · **Tiempo orientativo:** 45–55 minutos
-
-**Objetivo:** diseñar contra una interfaz.
-
-Define `IPago` e implementa `PagoTarjeta` y `PagoTransferencia`. Crea un servicio que dependa únicamente de `IPago`, no de las clases concretas.
-
-**Comprobación:** añade `PagoEfectivo` sin modificar la lógica principal del servicio.
-
-### Actividad 3 · Sistema de notificaciones
-
-**Modalidad:** casa · **Tiempo orientativo:** 60–75 minutos
-
-**Objetivo:** consolidar interfaces, polimorfismo y bajo acoplamiento.
-
-Diseña `INotificacion` con implementaciones para correo electrónico, SMS y un tercer canal elegido por ti. El cliente debe trabajar solo con la interfaz.
-
-**Entrega:** código, pequeño diagrama de tipos y explicación de cómo añadirías una cuarta implementación.
-
-<div class="cla-lesson-nav"><a href="/java/leccion06/">← 06 · Colecciones y tipos avanzados</a><a href="/java/leccion08/">08 · Persistencia en Base de Datos →</a></div>
+<div class="cla-lesson-nav"><a href="{{ '/java/leccion06/' | relative_url }}">← 06 · Colecciones y tipos avanzados</a><a href="{{ '/java/leccion08/' | relative_url }}">08 · Persistencia en Base de Datos →</a></div>

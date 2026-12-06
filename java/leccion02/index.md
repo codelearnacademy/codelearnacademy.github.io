@@ -3,548 +3,409 @@ layout: lesson
 route: java
 lesson_id: leccion02
 lesson_number: "02"
-title: Fundamentos de Java
-description: Aprenderás la sintaxis básica, el flujo de control y los primeros elementos del lenguaje Java.
+title: "Fundamentos de Java"
+search_title: "Lección 02 - Fundamentos de Java"
+search_description: "Variables, tipos primitivos, literales, constantes, var, operadores, conversiones, Scanner, String, Math, Random, LocalDate y métodos con ASTRO PÍXEL."
+description: "Variables, operadores, objetos de la biblioteca y métodos propios con ASTRO PÍXEL."
 permalink: /java/leccion02/
 lessons:
-  - id: sublecciones
-    title: Sublecciones
+  - id: que-vas-a-conseguir
+    title: "Qué vas a conseguir"
+  - id: mapa-visual
+    title: "Mapa visual"
+  - id: niveles
+    title: "Niveles"
   - id: practica-guiada
-    title: Práctica guiada
-  - id: primeros-pasos
-    title: Primeros pasos
-  - id: estructura-programa
-    title: Estructura del programa
-  - id: variables-y-tipos
-    title: Variables y tipos
-  - id: operadores-y-expresiones
-    title: Operadores y expresiones
-  - id: entrada-y-salida
-    title: Entrada y salida
-  - id: condicionales
-    title: Condicionales
-  - id: bucles
-    title: Bucles
-  - id: metodos
-    title: Métodos
-  - id: resumen
-    title: Resumen
-  - id: algoritmos
-    title: Algoritmos guiados
-  - id: practica-final
-    title: Práctica final
+    title: "Práctica guiada"
+  - id: mision-para-casa
+    title: "Misión para casa"
+  - id: autoevaluacion
+    title: "Autoevaluación"
+  - id: que-debes-recordar
+    title: "Qué debes recordar"
+  - id: para-el-profesorado
+    title: "Para el profesorado"
 ---
 
-<section class="cla-lesson-overview">
-	<div class="cla-lesson-kicker">Ruta Java · Fundamentos</div>
-	<h1>Lección 02 · Fundamentos de Java</h1>
-	<p class="cla-lesson-intro">Escribe, compila y ejecuta tus primeros programas Java con confianza: variables, decisiones, bucles y métodos.</p>
-	<div class="cla-lesson-stats" aria-label="Resumen de la lección">
-		<div class="cla-lesson-stat"><strong>11</strong><span>apartados</span></div>
-		<div class="cla-lesson-stat"><strong>Java 21</strong><span>versión objetivo</span></div>
-		<div class="cla-lesson-stat"><strong>Inicial</strong><span>nivel</span></div>
-	</div>
+<section class="cla-lesson-overview" markdown="0">
+  <div class="cla-lesson-kicker">Lección 02 · Misión ASTRO PÍXEL</div>
+  <h1 id="fundamentos-de-java">Fundamentos de Java</h1>
+  <p class="cla-lesson-intro">Dale datos a ASTRO PÍXEL: vidas, puntos, combustible y el nombre del piloto. Aprenderás a guardarlos en variables, calcular con operadores, leer lo que escribe el jugador, usar objetos de la biblioteca de Java y escribir tus propios métodos.</p>
+  <div class="cla-lesson-stats">
+    <div class="cla-lesson-stat"><strong>5 sesiones</strong><span>de 55 minutos</span></div>
+    <div class="cla-lesson-stat"><strong>8 niveles</strong><span>25–30 min cada uno</span></div>
+    <div class="cla-lesson-stat"><strong>40 min</strong><span>práctica guiada</span></div>
+    <div class="cla-lesson-stat"><strong>45 min</strong><span>misión para casa</span></div>
+  </div>
 </section>
 
-## Objetivos
+## Qué vas a conseguir
+{: #que-vas-a-conseguir }
 
-- Comprender la estructura de un programa Java.
-- Declarar variables y elegir el tipo correcto.
-- Usar operadores y expresiones de forma segura.
-- Leer y escribir datos por consola.
-- Tomar decisiones con condicionales.
-- Repetir tareas con bucles.
-- Organizar la lógica en métodos simples.
+1. Declarar variables y constantes de cada tipo, y calcular con operadores y conversiones.
+2. Leer datos del teclado y usar objetos de la biblioteca: `Scanner`, `String`, `StringBuilder`, `Math`, `Random` y `LocalDate`.
+3. Escribir métodos propios con parámetros y valor de retorno.
 
-## Sublecciones
-{: #sublecciones }
+<div class="cla-note"><strong>Punto de partida y entregas</strong><p>Necesitas haber terminado la <a href="{{ '/java/leccion01/' | relative_url }}">lección 01</a>: escribir, compilar y ejecutar un programa. Entregas la práctica guiada <em>Hoja de piloto</em> (obligatoria, en clase) y la misión para casa <em>Calculadora de combustible</em>.</p></div>
 
-<div class="cla-content-map">
-  <a href="{{ '/java/leccion02/07-estructura-y-comentarios/' | relative_url }}"><span aria-hidden="true">01</span><strong>Estructura y comentarios</strong></a>
-  <a href="{{ '/java/leccion02/08-variables-literales-y-constantes/' | relative_url }}"><span aria-hidden="true">02</span><strong>Variables, literales y constantes</strong></a>
-  <a href="{{ '/java/leccion02/09-operadores-y-expresiones/' | relative_url }}"><span aria-hidden="true">03</span><strong>Operadores y expresiones</strong></a>
-  <a href="{{ '/java/leccion02/10-conversiones-de-tipos/' | relative_url }}"><span aria-hidden="true">04</span><strong>Conversiones de tipos</strong></a>
-  <a href="{{ '/java/leccion02/11-entrada-y-salida-con-scanner/' | relative_url }}"><span aria-hidden="true">05</span><strong>Entrada y salida con Scanner</strong></a>
-  <a href="{{ '/java/leccion02/12-primeras-decisiones-con-if/' | relative_url }}"><span aria-hidden="true">06</span><strong>Primeras decisiones con if</strong></a>
-  <a href="{{ '/java/leccion02/13-primeras-repeticiones-con-for/' | relative_url }}"><span aria-hidden="true">07</span><strong>Primeras repeticiones con for</strong></a>
-  <a href="{{ '/java/leccion02/14-metodos-parametros-y-retorno/' | relative_url }}"><span aria-hidden="true">08</span><strong>Métodos, parámetros y retorno</strong></a>
-</div>
+## Mapa visual
+{: #mapa-visual }
 
-### Fichas de consulta
+<figure class="cla-diagram cla-diagram--ayuda">
+  <a href="{{ '/assets/images/java/02-mapa-mision.svg' | relative_url }}" aria-label="Ampliar la infografía"><img src="{{ '/assets/images/java/02-mapa-mision.svg' | relative_url }}" alt="Mapa de la lección 02: un camino con ocho niveles en orden, desde las variables hasta los métodos, y al final la práctica Hoja de piloto." loading="lazy" decoding="async" style="max-width:100%;height:auto"></a>
+  <details class="cla-img-ayuda">
+    <summary>¿Qué muestra la imagen?</summary>
+    <p>Mapa de la lección 02: un camino con ocho niveles en orden, desde las variables hasta los métodos, y al final la práctica Hoja de piloto.</p>
+  </details>
+</figure>
 
-<div class="cla-content-map">
-  <a href="{{ '/java/leccion02/15-clases-envolventes/' | relative_url }}"><span aria-hidden="true">09</span><strong>Clases envolventes</strong></a>
-  <a href="{{ '/java/leccion02/16-string-indices-y-subcadenas/' | relative_url }}"><span aria-hidden="true">10</span><strong>String: índices y subcadenas</strong></a>
-  <a href="{{ '/java/leccion02/17-integer-del-texto-al-numero/' | relative_url }}"><span aria-hidden="true">11</span><strong>Integer: del texto al número</strong></a>
-  <a href="{{ '/java/leccion02/18-math-redondeo/' | relative_url }}"><span aria-hidden="true">12</span><strong>Math: redondeo</strong></a>
-  <a href="{{ '/java/leccion02/19-fechas-con-localdate/' | relative_url }}"><span aria-hidden="true">13</span><strong>Fechas con LocalDate</strong></a>
-  <a href="{{ '/java/leccion02/20-expresiones-regulares/' | relative_url }}"><span aria-hidden="true">14</span><strong>Expresiones regulares</strong></a>
-  <a href="#practica-guiada"><span aria-hidden="true">→</span><strong>Práctica guiada</strong></a>
-</div>
+<details class="cla-comprender">
+<summary>Te ayudo a comprenderlo</summary>
+<ol class="cla-comprender-pasos">
+  <li class="cla-comprender-paso cla-comprender-paso--1"><span aria-hidden="true">1</span><div><strong>Los niveles</strong><p>Ocho niveles en orden, de 25 a 30 minutos: de las variables a tus propios métodos.</p></div></li>
+  <li class="cla-comprender-paso cla-comprender-paso--2"><span aria-hidden="true">2</span><div><strong>La práctica final</strong><p>Al acabar llega la práctica Hoja de piloto: 40 minutos, obligatoria.</p></div></li>
+  <li class="cla-comprender-paso cla-comprender-paso--3"><span aria-hidden="true">3</span><div><strong>Cómo avanzar</strong><p>En cada nivel: un ejemplo, 3 ejercicios básicos, 2 estándar y un reto opcional. Marca las casillas para ver tu avance.</p></div></li>
+</ol>
+<p class="cla-comprender-resumen"><strong>En resumen:</strong> Avanza nivel a nivel; la práctica final junta todo lo aprendido.</p>
+</details>
 
-## Referencias y apartados originales
+### Hoja de ruta
 
-<div class="cla-content-map">
-	<a href="01-primeros-pasos/"><span>01</span><strong>Primeros pasos</strong><em>Compila y ejecuta</em></a>
-	<a href="02-estructura-programa/"><span>02</span><strong>Estructura del programa</strong><em>class, main y sentencias</em></a>
-	<a href="03-variables-y-tipos/"><span>03</span><strong>Variables y tipos</strong><em>Datos básicos</em></a>
-	<a href="04-operadores-y-expresiones/"><span>04</span><strong>Operadores</strong><em>Expresiones y cálculo</em></a>
-	<a href="05-entrada-y-salida/"><span>05</span><strong>Entrada y salida</strong><em>Scanner y consola</em></a>
-	<a href="06-condicionales/"><span>06</span><strong>Condicionales</strong><em>if, else y switch</em></a>
-	<a href="07-bucles/"><span>07</span><strong>Bucles</strong><em>for, while y do while</em></a>
-	<a href="08-metodos-y-parametros/"><span>08</span><strong>Métodos</strong><em>Reutilización y modularidad</em></a>
-	<a href="09-resumen/"><span>09</span><strong>Resumen</strong><em>Lo esencial</em></a>
-	<a href="11-algoritmos/"><span>11</span><strong>Algoritmos guiados</strong><em>20 ejercicios de progresión</em></a>
-	<a href="10-practica-final/"><span>10</span><strong>Práctica adicional de sintaxis</strong><em>Guía para el alumno</em></a>
-</div>
+<p class="cla-plan-intro">Así se reparte la misión en clase, en partidas de 55 minutos. Si un día no da tiempo, sigue en la siguiente partida.</p>
+<ol class="cla-plan">
+  <li class="cla-plan-partida"><span class="cla-plan-num">Partida 1</span><strong>Datos y tipos</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion02/09-variables-y-tipos-primitivos/' | relative_url }}">Nivel 1</a><a class="cla-plan-chip" href="{{ '/java/leccion02/10-literales-constantes-y-var/' | relative_url }}">Nivel 2</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:45.5%"></span><span style="--w:45.5%"></span></div><small>25 + 25 = 50 de 55 min</small></li>
+  <li class="cla-plan-partida"><span class="cla-plan-num">Partida 2</span><strong>Calcular y convertir</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion02/11-operadores-y-expresiones/' | relative_url }}">Nivel 3</a><a class="cla-plan-chip" href="{{ '/java/leccion02/12-conversiones-de-tipo/' | relative_url }}">Nivel 4</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:54.5%"></span><span style="--w:45.5%"></span></div><small>30 + 25 = 55 de 55 min</small></li>
+  <li class="cla-plan-partida"><span class="cla-plan-num">Partida 3</span><strong>Primeros objetos</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion02/13-leer-datos-con-scanner/' | relative_url }}">Nivel 5</a><a class="cla-plan-chip" href="{{ '/java/leccion02/14-textos-string-y-stringbuilder/' | relative_url }}">Nivel 6</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:45.5%"></span><span style="--w:54.5%"></span></div><small>25 + 30 = 55 de 55 min</small></li>
+  <li class="cla-plan-partida"><span class="cla-plan-num">Partida 4</span><strong>Biblioteca y métodos</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion02/15-clases-de-la-biblioteca/' | relative_url }}">Nivel 7</a><a class="cla-plan-chip" href="{{ '/java/leccion02/16-metodos-parametros-y-retorno/' | relative_url }}">Nivel 8</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:45.5%"></span><span style="--w:54.5%"></span></div><small>25 + 30 = 55 de 55 min</small></li>
+  <li class="cla-plan-partida cla-plan-partida--final"><span class="cla-plan-num">Partida 5</span><strong>Jefe final</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="#practica-guiada">Práctica guiada</a><a class="cla-plan-chip" href="#autoevaluacion">Autoevaluación</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:72.7%"></span><span style="--w:27.3%"></span></div><small>40 + 15 = 55 de 55 min</small></li>
+</ol>
 
-## Fichas de consulta
+**Cómo trabajar cada nivel:** lee la idea en una frase y la infografía, ejecuta el ejemplo, haz los 3 ejercicios básicos y al menos 1 estándar, y marca las casillas de *Qué debes recordar*.
+
+## Niveles
+{: #niveles }
 
 <div class="cla-content-map">
-  <a href="12-clases-envolventes/"><span>12</span><strong>Clases envolventes</strong><em>Wrapper classes, boxing y unboxing</em></a>
-  <a href="13-string/"><span>13</span><strong>Clase String</strong><em>Cadenas de caracteres y métodos principales</em></a>
-  <a href="14-integer/"><span>14</span><strong>Clase Integer</strong><em>Conversión, constantes y métodos principales</em></a>
-  <a href="15-math/"><span>15</span><strong>Clase Math</strong><em>Operaciones matemáticas y utilidades de la API</em></a>
-  <a href="16-fechas/"><span>16</span><strong>Fechas y horas</strong><em>API de fechas y horas en Java</em></a>
-  <a href="17-expreg/"><span>17</span><strong>Expresiones regulares</strong><em>API de expresiones regulares en Java</em></a>
-
+  <a href="{{ '/java/leccion02/09-variables-y-tipos-primitivos/' | relative_url }}"><span aria-hidden="true">01</span><strong>Variables y tipos primitivos</strong><em>25 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion02/10-literales-constantes-y-var/' | relative_url }}"><span aria-hidden="true">02</span><strong>Literales, constantes y var</strong><em>25 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion02/11-operadores-y-expresiones/' | relative_url }}"><span aria-hidden="true">03</span><strong>Operadores y expresiones</strong><em>30 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion02/12-conversiones-de-tipo/' | relative_url }}"><span aria-hidden="true">04</span><strong>Conversiones de tipo</strong><em>25 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion02/13-leer-datos-con-scanner/' | relative_url }}"><span aria-hidden="true">05</span><strong>Leer datos con Scanner</strong><em>25 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion02/14-textos-string-y-stringbuilder/' | relative_url }}"><span aria-hidden="true">06</span><strong>Textos: String y StringBuilder</strong><em>30 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion02/15-clases-de-la-biblioteca/' | relative_url }}"><span aria-hidden="true">07</span><strong>Clases de la biblioteca: Math, Random y LocalDate</strong><em>25 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion02/16-metodos-parametros-y-retorno/' | relative_url }}"><span aria-hidden="true">08</span><strong>Métodos: parámetros y retorno</strong><em>30 min · imprescindible</em></a>
+  <a href="#practica-guiada"><span aria-hidden="true">→</span><strong>Práctica guiada · Hoja de piloto</strong><em>40 min · obligatoria</em></a>
 </div>
 
-## Referencias reutilizables
-
-{% for reference in site.data.references.java %}
-- [{{ reference.title }}]({{ reference.url | relative_url }}): {{ reference.description }}
-{% endfor %}
-- <a href="https://retosdeprogramacion.com/ejercicios/" target="_blank">Retos de programación</a>
-
-## Práctica guiada · Valor del inventario
+## Práctica guiada · Hoja de piloto
 {: #practica-guiada }
 
-**Práctica obligatoria.** Utiliza los demás ejercicios como refuerzo o ampliación.
+<div class="cla-badges"><span class="cla-badge cla-badge--strong">Obligatoria</span><span class="cla-badge">40 min en clase</span><span class="cla-badge">Niveles 1 a 8</span></div>
 
+Programa la hoja que ASTRO PÍXEL muestra al terminar una partida: puntos, medalla y combustible. Un comprobador prueba cada método con datos y te dice cuáles funcionan.
 
+<figure class="cla-diagram cla-diagram--ayuda">
+  <a href="{{ '/assets/images/java/02-practica.svg' | relative_url }}" aria-label="Ampliar la infografía"><img src="{{ '/assets/images/java/02-practica.svg' | relative_url }}" alt="Esquema de la práctica Hoja de piloto: completas los 6 TODO de HojaPiloto.java, el comprobador prueba cada método y, con 6 de 6, ejecutas el programa con tus datos." loading="lazy" decoding="async" style="max-width:100%;height:auto"></a>
+  <details class="cla-img-ayuda">
+    <summary>¿Qué muestra la imagen?</summary>
+    <p>Esquema de la práctica Hoja de piloto: completas los 6 TODO de HojaPiloto.java, el comprobador prueba cada método y, con 6 de 6, ejecutas el programa con tus datos.</p>
+  </details>
+</figure>
 
-<a href="{{ '/java/proyectos/inventario/Main.java' | relative_url }}">Descargar Main.java</a>
+<details class="cla-comprender">
+<summary>Te ayudo a comprenderlo</summary>
+<ol class="cla-comprender-pasos">
+  <li class="cla-comprender-paso cla-comprender-paso--1"><span aria-hidden="true">1</span><div><strong>Tu programa</strong><p>Completas los 6 TODO de <code>src/HojaPiloto.java</code>: una constante, cuatro métodos y el <code>main</code>.</p></div></li>
+  <li class="cla-comprender-paso cla-comprender-paso--2"><span aria-hidden="true">2</span><div><strong>El comprobador</strong><p><code>java comprobar/ComprobarHoja.java</code> llama a cada método con datos de prueba y revisa el resultado.</p></div></li>
+  <li class="cla-comprender-paso cla-comprender-paso--3"><span aria-hidden="true">3</span><div><strong>Tu hoja</strong><p>Con 6 / 6, ejecutas el programa, escribes tus datos y ves tu hoja de piloto.</p></div></li>
+</ol>
+<p class="cla-comprender-resumen"><strong>En resumen:</strong> Completa un TODO, comprueba y repite hasta llegar a 6 / 6.</p>
+</details>
 
+<div class="cla-lesson-nav"><a href="{{ '/assets/proyectos/java/02-hoja-piloto.zip' | relative_url }}">Descargar el proyecto (02-hoja-piloto.zip)</a></div>
 
-1. **Punto de partida.** Parte de un proyecto de consola Java 21. El precio fijo es 250 céntimos.
-2. **Pasos.** Lee una cantidad entera. Separa lectura, cálculo en un método y salida con dos decimales. Compara total / 100 con total / 100.0 y explica las conversiones.
-3. **Resultado esperado.** Con 5 unidades, total de 12,50 €; con 0, 0,00 €.
-4. **Caso de fallo.** Una cantidad negativa se rechaza sin calcular el total.
+<div class="cla-unit-block" markdown="1">
+<span class="cla-unit-label">Paso 1 · 5 min</span>
 
-**Evidencia de entrega.** Código comentado, método de cálculo y tabla de resultados esperados y observados.
+### Prepara el proyecto
 
-### Rúbrica de la práctica
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l02-p1-1" data-grupo="l02-p1"><span>Descomprime <code>02-hoja-piloto.zip</code>.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l02-p1-2" data-grupo="l02-p1"><span>Abre la carpeta <code>02-hoja-piloto</code> en tu IDE y abre <code>src/HojaPiloto.java</code>.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l02-p1-3" data-grupo="l02-p1"><span>Abre una terminal en esa carpeta.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l02-p1" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-| Indicador | Puntos |
-|---|---:|
-| Separa lectura, cálculo y salida. | 1 |
-| Demuestra el total con 5 unidades y con cero. | 1 |
-| Explica la división entera y prueba una cantidad negativa. | 1 |
-
-Cada indicador vale 1 si la evidencia es suficiente, 0,5 si es parcial y 0 si falta.
-
-
-<div class="cla-lesson-nav">
-  <a href="{{ '/java/leccion03/' | relative_url }}">Continúa con la depuración →</a>
 </div>
 
-# Ejercicios de ampliación
+<div class="cla-unit-block" markdown="1">
+<span class="cla-unit-label">Paso 2 · 25 min</span>
 
-Estos ejercicios se realizan después de estudiar todos los apartados. Hay cinco retos de repaso por cada concepto trabajado en la lección 2.
+### Completa los TODO
 
-## Primeros pasos con Java
+Hazlos **de uno en uno** y comprueba después de cada uno.
 
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible compilar y ejecutar desde terminal. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l02-p2-1" data-grupo="l02-p2"><span><strong>TODO 1.</strong> La constante <code>PUNTOS_POR_ENEMIGO</code>, con valor 50. Nivel 2.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l02-p2-2" data-grupo="l02-p2"><span><strong>TODO 2.</strong> <code>calcularPuntos</code> devuelve <code>enemigos * PUNTOS_POR_ENEMIGO + bonus</code>. Niveles 3 y 8.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l02-p2-3" data-grupo="l02-p2"><span><strong>TODO 3.</strong> <code>litrosEnteros</code> quita los decimales con un cast. Nivel 4.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l02-p2-4" data-grupo="l02-p2"><span><strong>TODO 4.</strong> <code>medalla</code> devuelve ORO, PLATA o BRONCE con el operador ternario. Nivel 3.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l02-p2-5" data-grupo="l02-p2"><span><strong>TODO 5.</strong> <code>formatearNombre</code> quita los espacios y pone la primera letra en mayúscula. Nivel 6.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l02-p2-6" data-grupo="l02-p2"><span><strong>TODO 6.</strong> <code>main</code> lee los datos con <code>Scanner</code> y muestra la hoja. Nivel 5.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l02-p2" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-**2. Cambio de dominio.** Aplica **Primeros pasos con Java** a un contexto distinto del explicado en clase, por ejemplo una pequeña aplicación con dos clases. Usa `javac`, `java`, archivos `.java` y `.class` y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
+</div>
 
-**3. Integración con contenidos anteriores.** Combina **Primeros pasos con Java** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
+<div class="cla-unit-block" markdown="1">
+<span class="cla-unit-label">Paso 3 · 5 min</span>
 
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con errores de sintaxis y cambios sin recompilar. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
-
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Primeros pasos con Java**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
-
-## Estructura de un programa
-
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible organizar clase, `main`, bloques y sentencias. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
-
-**2. Cambio de dominio.** Aplica **Estructura de un programa** a un contexto distinto del explicado en clase, por ejemplo refactorizar un `main` largo en métodos. Usa llaves, punto y coma, métodos y convenciones y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
-
-**3. Integración con contenidos anteriores.** Combina **Estructura de un programa** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
-
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con llaves desequilibradas, `main` incorrecto y nombre de clase. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
-
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Estructura de un programa**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
-
-## Variables y tipos
-
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible declarar datos adecuados para un dominio. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
-
-**2. Cambio de dominio.** Aplica **Variables y tipos** a un contexto distinto del explicado en clase, por ejemplo modelar un producto o vehículo. Usa primitivos, `String`, `final` y casting y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
-
-**3. Integración con contenidos anteriores.** Combina **Variables y tipos** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
-
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con rangos, pérdida de precisión y tipos incompatibles. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
-
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Variables y tipos**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
-
-## Operadores y expresiones
-
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible construir cálculos y condiciones. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
-
-**2. Cambio de dominio.** Aplica **Operadores y expresiones** a un contexto distinto del explicado en clase, por ejemplo calcular una factura o presupuesto. Usa aritméticos, relacionales, lógicos, módulo y asignación y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
-
-**3. Integración con contenidos anteriores.** Combina **Operadores y expresiones** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
-
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con precedencia, división entera y expresiones ambiguas. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
-
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Operadores y expresiones**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
-
-## Entrada y salida
-
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible leer datos con `Scanner` y mostrar resultados. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
-
-**2. Cambio de dominio.** Aplica **Entrada y salida** a un contexto distinto del explicado en clase, por ejemplo crear un formulario de consola. Usa `nextLine`, `nextInt`, `nextDouble`, `print` y `println` y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
-
-**3. Integración con contenidos anteriores.** Combina **Entrada y salida** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
-
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con salto pendiente, valores vacíos y tipos incorrectos. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
-
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Entrada y salida**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
-
-## Condicionales
-
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible seleccionar acciones según reglas. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
-
-**2. Cambio de dominio.** Aplica **Condicionales** a un contexto distinto del explicado en clase, por ejemplo clasificar notas, edades o permisos. Usa `if`, `else if`, `else`, `switch` y operadores lógicos y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
-
-**3. Integración con contenidos anteriores.** Combina **Condicionales** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
-
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con límites, condiciones solapadas y `default`. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
-
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Condicionales**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
-
-## Bucles
-
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible repetir procesos y acumular resultados. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
-
-**2. Cambio de dominio.** Aplica **Bucles** a un contexto distinto del explicado en clase, por ejemplo estadísticas, menús repetitivos o patrones. Usa `for`, `while`, `do while`, `break`, `continue` y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
-
-**3. Integración con contenidos anteriores.** Combina **Bucles** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
-
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con bucle infinito, límites e inicialización. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
-
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Bucles**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
-
-## Métodos y parámetros
-
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible separar y reutilizar comportamiento. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
-
-**2. Cambio de dominio.** Aplica **Métodos y parámetros** a un contexto distinto del explicado en clase, por ejemplo refactorizar una calculadora monolítica. Usa parámetros, argumentos, `return`, `void`, ámbito y sobrecarga y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
-
-**3. Integración con contenidos anteriores.** Combina **Métodos y parámetros** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
-
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con retornos ausentes, ámbito y firmas ambiguas. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
-
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Métodos y parámetros**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
-
-## Clases envolventes
-
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible convertir y manejar valores objeto. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
-
-**2. Cambio de dominio.** Aplica **Clases envolventes** a un contexto distinto del explicado en clase, por ejemplo procesar un formulario recibido como texto. Usa autoboxing, unboxing, parseo, `equals` y constantes y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
-
-**3. Integración con contenidos anteriores.** Combina **Clases envolventes** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
-
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con `null`, `NumberFormatException` y comparación con `==`. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
-
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Clases envolventes**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
-
-## String
-
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible analizar y transformar cadenas. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
-
-**2. Cambio de dominio.** Aplica **String** a un contexto distinto del explicado en clase, por ejemplo normalizar nombres, correos o identificadores. Usa índices, `substring`, búsqueda, normalización y comparación y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
-
-**3. Integración con contenidos anteriores.** Combina **String** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
-
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con índices inválidos, inmutabilidad y `==` frente a `equals`. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
-
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **String**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
-
-## Integer
-
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible convertir y comparar enteros. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
-
-**2. Cambio de dominio.** Aplica **Integer** a un contexto distinto del explicado en clase, por ejemplo validar configuración numérica. Usa `parseInt`, `valueOf`, `compare`, `MIN_VALUE`, `MAX_VALUE` y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
-
-**3. Integración con contenidos anteriores.** Combina **Integer** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
-
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con texto inválido, overflow y `null`. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
-
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Integer**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
-
-## Math
-
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible realizar cálculos matemáticos. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
-
-**2. Cambio de dominio.** Aplica **Math** a un contexto distinto del explicado en clase, por ejemplo simular dados o resolver un problema geométrico. Usa `abs`, `sqrt`, `pow`, `min`, `max`, `round`, `ceil`, `floor`, `random` y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
-
-**3. Integración con contenidos anteriores.** Combina **Math** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
-
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con redondeos, rangos aleatorios y valores negativos. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
-
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Math**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
-
-## Fechas y horas
-
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible trabajar con calendario y tiempo. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
-
-**2. Cambio de dominio.** Aplica **Fechas y horas** a un contexto distinto del explicado en clase, por ejemplo agenda, cumpleaños o plazos. Usa `LocalDate`, `LocalTime`, `LocalDateTime`, `Period`, `Duration`, formatter y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
-
-**3. Integración con contenidos anteriores.** Combina **Fechas y horas** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
-
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con fechas inválidas, límites de mes y comparación. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
-
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Fechas y horas**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
-
-## Expresiones regulares
-
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible validar y buscar patrones de texto. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
-
-**2. Cambio de dominio.** Aplica **Expresiones regulares** a un contexto distinto del explicado en clase, por ejemplo validar matrículas, usuarios o códigos. Usa metacaracteres, cuantificadores, anclas, grupos, `Pattern`, `Matcher` y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
-
-**3. Integración con contenidos anteriores.** Combina **Expresiones regulares** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
-
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con patrones demasiado permisivos y diferencia `matches`/`find`. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
-
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Expresiones regulares**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
-
-## Ejercicio de repaso integrador · Presupuesto de pintura
-
-**Modalidad:** repaso individual o por parejas · **Tiempo orientativo:** 35–50 minutos
-
-**Objetivo:** consolidar lectura de datos con `Scanner`, variables, tipos numéricos, operadores aritméticos, cálculo de áreas y presentación de resultados mediante un problema cercano a una situación real.
-
-### Enunciado
-
-Una empresa de pintura necesita una pequeña aplicación de consola para calcular el presupuesto de pintar una pared rectangular.
-
-El programa debe solicitar al usuario:
-
-- nombre del cliente;
-- ancho de la pared en metros;
-- alto de la pared en metros;
-- precio de la pintura por metro cuadrado.
-
-A partir de esos datos debe calcular:
+### Comprueba
 
 ```text
-superficie = ancho × alto
-coste = superficie × precioPorMetro
+java comprobar/ComprobarHoja.java
 ```
 
-El resultado debe mostrar, como mínimo:
-
-- nombre del cliente;
-- superficie total en metros cuadrados;
-- precio por metro cuadrado;
-- coste total del trabajo.
-
-### Ejemplo de ejecución
+Cuando todo esté bien, verás:
 
 ```text
-Nombre del cliente: Ana
-Ancho de la pared: 5
-Alto de la pared: 2.5
-Precio por metro cuadrado: 8
-
-Cliente: Ana
-Superficie: 12.5 m²
-Precio por m²: 8.0 €
-Coste total: 100.0 €
+PRUEBAS SUPERADAS: 6 / 6
+NIVEL COMPLETADO. Ya puedes ejecutar tu programa con java src/HojaPiloto.java
 ```
 
-### Requisitos mínimos
+<div class="cla-note cla-note--warning"><strong>Si sale [FALLO]</strong><p>Lee qué TODO indica, corrige solo ese método y vuelve a comprobar. Si aparece un error entre paréntesis, es la excepción que ha lanzado tu método.</p></div>
 
-El programa debe:
+</div>
 
-1. contener una clase con método `main`;
-2. utilizar `Scanner` para leer todos los datos;
-3. usar `String` para el nombre del cliente;
-4. usar `double` para medidas, superficies y precios;
-5. emplear nombres de variables descriptivos;
-6. realizar los cálculos mediante operadores aritméticos;
-7. mostrar el resultado de forma clara con `System.out.println()` o `printf()`;
-8. cerrar el `Scanner` al finalizar.
+<div class="cla-unit-block" markdown="1">
+<span class="cla-unit-label">Paso 4 · 5 min</span>
 
-### Antes de programar
-
-Completa primero este análisis:
+### Juega con tu hoja
 
 ```text
-ENTRADA
-- nombre
-- ancho
-- alto
-- precioMetro
-
-PROCESO
-- calcular superficie
-- calcular coste
-
-SALIDA
-- cliente
-- superficie
-- precio por m²
-- coste total
+java src/HojaPiloto.java
 ```
 
-Después transforma ese análisis en código Java. No empieces escribiendo directamente la solución completa.
-
-### Comprobación
-
-Prueba como mínimo estos casos:
-
-| Caso | Ancho | Alto | Precio/m² | Superficie esperada | Coste esperado |
-|---|---:|---:|---:|---:|---:|
-| 1 | 5 | 2.5 | 8 | 12.5 m² | 100 € |
-| 2 | 3 | 3 | 10 | 9 m² | 90 € |
-| 3 | 7.5 | 2 | 6.5 | 15 m² | 97.5 € |
-
-Añade un cuarto caso elegido por ti y anota el resultado esperado antes de ejecutar el programa.
-
-### Ampliación 1 · Dos paredes
-
-Modifica el programa para calcular el presupuesto de dos paredes:
+Ejemplo, escribiendo `  rayo `, `3` y `75.9`:
 
 ```text
-superficiePared1 = ancho1 × alto1
-superficiePared2 = ancho2 × alto2
-superficieTotal = superficiePared1 + superficiePared2
+Nombre:   rayo 
+Enemigos derribados: 3
+Combustible: 75.9
+Piloto: Rayo | Puntos: 150 | Medalla: PLATA | Combustible: 75 litros
 ```
 
-El presupuesto debe calcularse sobre la superficie total.
+**Caso de fallo.** Escribe `tres` en los enemigos. Copia el error, explica qué método lo lanza y por qué (nivel 4).
 
-### Ampliación 2 · IVA
+</div>
 
-Añade un IVA del 21 % y muestra por separado:
+### Qué entregas
+
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l02-entrega-1" data-grupo="l02-entrega"><span>Tu archivo <code>HojaPiloto.java</code>.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l02-entrega-2" data-grupo="l02-entrega"><span>La salida <code>PRUEBAS SUPERADAS: 6 / 6</code> (captura o copia).</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l02-entrega-3" data-grupo="l02-entrega"><span>Dos ejecuciones con datos distintos (captura o copia).</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l02-entrega-4" data-grupo="l02-entrega"><span>El error del caso de fallo y tu explicación.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l02-entrega" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
+
+### Cómo se evalúa
+
+Cada criterio vale 2 puntos: 2 si está conseguido, 1 si está en proceso y 0 si todavía no.
+
+| Criterio (CE) | Conseguido (2) | En proceso (1) | Todavía no (0) |
+|---|---|---|---|
+| Variables, constantes y literales (RA1.d, e, f) | Pasa el TODO 1 y los tipos son adecuados | La constante existe, pero no es `static final` | No hay constante |
+| Operadores y expresiones (RA1.g) | Pasan los TODO 2 y 4 | Pasa uno de los dos | No pasa ninguno |
+| Conversiones de tipo (RA1.h) | Pasa el TODO 3 y `main` convierte los textos | Solo una de las dos | Ninguna |
+| Objetos de la biblioteca (RA2.c, d) | Pasan los TODO 5 y 6 | Pasa uno de los dos | No pasa ninguno |
+| Métodos y parámetros (RA2.f) y caso de fallo | Usa los métodos desde `main` y explica el error | Usa los métodos, pero no explica el error | No usa los métodos |
+
+## Misión para casa · Calculadora de combustible
+{: #mision-para-casa }
+
+<div class="cla-badges"><span class="cla-badge cla-badge--strong">Entregable</span><span class="cla-badge">45 min en casa</span><span class="cla-badge">Práctica guiada terminada</span></div>
+
+ASTRO PÍXEL necesita saber cuánto combustible gasta cada viaje. Escribe una calculadora que lea la distancia y diga si hay que repostar.
+
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l02-casa-1" data-grupo="l02-casa"><span>Crea <code>Combustible.java</code> con las constantes <code>LITROS_POR_KM</code> (0.25) y <code>CAPACIDAD_DEPOSITO</code> (400).</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l02-casa-2" data-grupo="l02-casa"><span>Escribe el método <code>litrosNecesarios(double km)</code>, que devuelve los litros.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l02-casa-3" data-grupo="l02-casa"><span>En <code>main</code>, lee la distancia con <code>Scanner</code> y <code>Double.parseDouble</code>.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l02-casa-4" data-grupo="l02-casa"><span>Muestra los litros, los depósitos necesarios (con <code>Math.ceil</code> y un cast) y el estado con el ternario: <code>REPOSTAR</code> si superan la capacidad; si no, <code>OK</code>.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l02-casa-5" data-grupo="l02-casa"><span>Añade Javadoc y completa el README con dos pruebas.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l02-casa" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
+
+Resultado esperado:
 
 ```text
-subtotal
-IVA
-TOTAL
+Distancia en km: 2000
+Litros necesarios: 500.0
+Depositos: 2
+Estado: REPOSTAR
 ```
 
-El cálculo debe realizarse mediante variables, no escribiendo directamente el resultado esperado.
-
-### Ampliación 3 · Descuento
-
-Si ya se han estudiado los condicionales, añade esta regla:
-
-> Si el coste antes de IVA supera los 500 €, se aplica un descuento del 10 %.
-
-La salida debe indicar:
-
-- coste inicial;
-- descuento aplicado;
-- subtotal después del descuento;
-- IVA;
-- total final.
-
-### Entrega
-
-Entrega:
-
-```text
-PresupuestoPintura.java
-README.md
-```
-
-El `README.md` debe contener:
+<details markdown="1">
+<summary>Plantilla del README</summary>
 
 ```markdown
-# Presupuesto de pintura
+# Calculadora de combustible · ASTRO PÍXEL
 
-## Datos de entrada
+## Cómo se ejecuta
+(Comandos que has usado.)
 
-Describe los datos que solicita el programa.
-
-## Cálculos realizados
-
-Explica las fórmulas utilizadas.
-
-## Casos de prueba
-
-Incluye al menos cuatro ejecuciones y sus resultados.
+## Pruebas
+| Distancia | Qué espero | Qué sale |
+|---|---|---|
+| 2000 | 500.0 litros, 2 depósitos, REPOSTAR | |
+| 800 | 200.0 litros, 1 depósito, OK | |
 ```
 
-### Criterios de revisión
+</details>
 
-Se comprobará que:
+**Entrega mínima:** `Combustible.java`, el README y la salida de las dos pruebas.
 
-- el programa compila y se ejecuta;
-- los datos se leen desde teclado;
-- los tipos elegidos son adecuados;
-- el cálculo del área es correcto;
-- el coste se obtiene a partir de los datos introducidos;
-- la salida es comprensible;
-- se han realizado y documentado los casos de prueba;
-- el código utiliza nombres de variables claros.
+## Autoevaluación
+{: #autoevaluacion }
 
-## Actividades principales de la lección
+Responde antes de abrir la respuesta. No hay límite de tiempo.
 
-### Actividad 1 · Ficha de alumno
+### 1. ¿Qué tipo es el adecuado para guardar 2 500 000 000 puntos?
 
-**Modalidad:** clase · **Tiempo orientativo:** 35–45 minutos
+- A) int
+- B) long
+- C) double
+- D) char
 
-**Objetivo:** integrar variables, tipos, `Scanner`, operadores y condicionales.
+<details markdown="1">
+<summary>Ver respuesta</summary>
 
-Crea un programa que solicite nombre, edad y nota de un alumno. Después debe mostrar una ficha y determinar si está aprobado.
+**Respuesta correcta: B.** No cabe en un int, cuyo máximo es 2 147 483 647. long es el tipo entero grande; double guardaría decimales que no necesitas.
 
-**Requisitos:**
+</details>
 
-- utilizar tipos adecuados;
-- leer los datos con `Scanner`;
-- validar que la nota esté entre 0 y 10;
-- usar un condicional para indicar `APROBADO` o `SUSPENSO`;
-- mostrar una salida clara y legible.
+### 2. ¿Qué muestra System.out.println("Total: " + 2 + 3)?
 
-**Comprobación:** prueba una nota suspensa, una aprobada y una entrada límite como `0` o `10`.
+- A) Total: 5
+- B) Total: 23
+- C) Un error
+- D) Total: 2 + 3
 
-### Actividad 2 · Calculadora modular
+<details markdown="1">
+<summary>Ver respuesta</summary>
 
-**Modalidad:** clase · **Tiempo orientativo:** 50–60 minutos
+**Respuesta correcta: B.** Se evalúa de izquierda a derecha: primero se une "Total: " con 2 y después con 3. Para sumar, usa paréntesis.
 
-**Objetivo:** practicar bucles, `switch`, métodos y validación.
+</details>
 
-Construye una calculadora con menú repetitivo que permita sumar, restar, multiplicar y dividir. Cada operación debe estar implementada en un método diferente.
+### 3. ¿Qué vale (int) 9.99?
 
-**Requisitos mínimos:**
+- A) 10
+- B) 9
+- C) 9.99
+- D) Un error
 
-- menú dentro de un bucle;
-- opción para salir;
-- métodos `sumar`, `restar`, `multiplicar` y `dividir`;
-- impedir la división entre cero;
-- informar de opciones de menú incorrectas.
+<details markdown="1">
+<summary>Ver respuesta</summary>
 
-**Comprobación:** realiza al menos un caso de prueba por operación y uno de división entre cero.
+**Respuesta correcta: B.** El cast a int corta los decimales; no redondea. Para redondear, Math.round.
 
-### Actividad 3 · Gestor de notas
+</details>
 
-**Modalidad:** casa · **Tiempo orientativo:** 60–90 minutos
+### 4. ¿Cómo compruebas si el texto escrito es igual a "START"?
 
-**Objetivo:** integrar bucles, métodos, condicionales y acumuladores.
+- A) escrito == "START"
+- B) escrito.equals("START")
+- C) escrito = "START"
+- D) escrito.length("START")
 
-El programa debe solicitar varias notas y calcular:
+<details markdown="1">
+<summary>Ver respuesta</summary>
 
-- media;
-- nota máxima;
-- nota mínima;
-- número de aprobados;
-- número de suspensos.
+**Respuesta correcta: B.** equals compara el contenido. == solo dice si son el mismo objeto, y lo que lee un Scanner es un objeto nuevo.
 
-Separa las operaciones principales en métodos y documenta al menos cinco casos de prueba en un `README.md`.
+</details>
 
-<div class="cla-lesson-nav"><a href="/java/leccion01/">← 01 · Introducción a Java</a><a href="/java/leccion03/">03 · Estructuras de control →</a></div>
+### 5. Un método recibe vidas y le resta 1. ¿Qué pasa con la variable vidas de main?
+
+- A) También baja
+- B) No cambia
+- C) Pasa a 0
+- D) Da un error
+
+<details markdown="1">
+<summary>Ver respuesta</summary>
+
+**Respuesta correcta: B.** Java pasa una copia del valor. Para cambiarla, el método debe devolver el nuevo valor y main debe guardarlo.
+
+</details>
+
+## Qué debes recordar
+{: #que-debes-recordar }
+
+<div class="cla-project-box" markdown="1">
+
+1. Una **variable** tiene tipo, nombre y valor. `int` para contar, `double` para medir, `boolean` para sí o no, `String` para textos.
+2. Las **constantes** son `static final` y van en mayúsculas. `var` deduce el tipo de una variable local por su valor.
+3. Cuidado con la **división entera** (`7 / 2` es 3) y con unir textos y números: usa paréntesis.
+4. Reducir un tipo necesita **cast** y puede perder datos. Un texto se convierte en número con `Integer.parseInt` o `Double.parseDouble`.
+5. Los **objetos** se crean con `new` y se usan con sus métodos. Los textos se comparan con **`equals`**. Los métodos reciben **parámetros** y devuelven con **`return`**.
+
+</div>
+
+<div class="cla-glosario">
+  <span class="cla-glosario-icono" aria-hidden="true">Aa</span>
+  <div>
+    <strong>¿Te atasca alguna palabra?</strong>
+    <p>El glosario la explica en una frase, con un ejemplo del juego. Estas son las palabras clave de la lección:</p>
+    <div class="cla-glosario-chips"><a href="{{ '/java/glosario/' | relative_url }}#variable">variable</a><a href="{{ '/java/glosario/' | relative_url }}#tipo">tipo</a><a href="{{ '/java/glosario/' | relative_url }}#literal">literal</a><a href="{{ '/java/glosario/' | relative_url }}#constante">constante</a><a href="{{ '/java/glosario/' | relative_url }}#var">var</a><a href="{{ '/java/glosario/' | relative_url }}#operador">operador</a><a href="{{ '/java/glosario/' | relative_url }}#expresion">expresión</a><a href="{{ '/java/glosario/' | relative_url }}#precedencia">precedencia</a><a href="{{ '/java/glosario/' | relative_url }}#conversion-explicita">cast</a><a href="{{ '/java/glosario/' | relative_url }}#objeto">objeto</a><a href="{{ '/java/glosario/' | relative_url }}#metodo">método</a><a href="{{ '/java/glosario/' | relative_url }}#inmutable">inmutable</a><a href="{{ '/java/glosario/' | relative_url }}#biblioteca">biblioteca</a><a href="{{ '/java/glosario/' | relative_url }}#static">static</a><a href="{{ '/java/glosario/' | relative_url }}#parametro">parámetro</a><a href="{{ '/java/glosario/' | relative_url }}#return">return</a></div>
+    <a class="cla-glosario-boton" href="{{ '/java/glosario/' | relative_url }}">Abrir el glosario completo →</a>
+  </div>
+</div>
+
+**Antes de la lección 03:**
+
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l02-final-1" data-grupo="l02-final"><span>He completado los 8 niveles.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l02-final-2" data-grupo="l02-final"><span>He terminado la práctica guiada con 6 de 6 pruebas superadas.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l02-final-3" data-grupo="l02-final"><span>He entregado la misión para casa.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l02-final-4" data-grupo="l02-final"><span>He hecho la autoevaluación.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l02-final" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
+
+<details markdown="1">
+<summary>Ampliación opcional: retos para quien termine antes</summary>
+
+1. **Ficha completa.** Añade a la hoja de piloto la fecha de la partida con `LocalDate.now()`.
+2. **Dado trucado.** Crea un método que devuelva una tirada de dos dados con `Random` y muestra 3 tiradas.
+3. **Formato.** Investiga `String.format("%06d", puntos)` y muestra los puntos con 6 cifras, como en las recreativas.
+
+</details>
+
+## Para el profesorado
+{: #para-el-profesorado }
+
+<details markdown="1">
+<summary>Criterios de evaluación de la programación que cubre la lección</summary>
+
+| Parte | Criterios | Evidencia |
+|---|---|---|
+| Nivel 1 · Variables y tipos primitivos | RA1.d, RA1.e | Ejercicios básicos y estándar |
+| Nivel 2 · Literales, constantes y var | RA1.f, RA1.e | Ejercicios básicos y estándar |
+| Nivel 3 · Operadores y expresiones | RA1.g | Ejercicios básicos y estándar |
+| Nivel 4 · Conversiones de tipo | RA1.h | Ejercicios básicos y estándar |
+| Nivel 5 · Leer datos con Scanner | RA2.c, RA2.d, RA5.a | Ejercicios básicos y estándar |
+| Nivel 6 · Textos: String y StringBuilder | RA2.a, RA2.c, RA2.d, RA2.h | Ejercicios básicos y estándar |
+| Nivel 7 · Clases de la biblioteca: Math, Random y LocalDate | RA2.e, RA2.g | Ejercicios básicos y estándar |
+| Nivel 8 · Métodos: parámetros y retorno | RA2.f, RA2.b | Ejercicios básicos y estándar |
+| Práctica guiada · Hoja de piloto | RA1.d, e, f, g, h · RA2.c, d, f | Comprobador 6/6, ejecuciones y caso de fallo explicado |
+| Misión para casa · Calculadora de combustible | RA1.f, g, h · RA2.e, f · RA5.a | Código, README y salida |
+
+La lección completa RA1 (d–h) y RA2 (a–h); RA1.a–c, i y RA2.b, i se trabajaron en la lección 01. Las clases propias, los constructores escritos por el alumnado y los métodos de instancia se amplían en la lección 04 (RA4).
+`Scanner` introduce la entrada por consola (RA5.a), que se completa en la lección 05.
+Las soluciones de la práctica y de la misión están en la carpeta `docente/`, que no debe publicarse.
+
+</details>
+
+<div class="cla-lesson-nav"><a href="{{ '/java/leccion01/' | relative_url }}">← 01 · Introducción a Java</a><a href="{{ '/java/leccion03/' | relative_url }}">03 · Estructuras de control →</a></div>

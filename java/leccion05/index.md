@@ -3,507 +3,397 @@ layout: lesson
 route: java
 lesson_id: leccion05
 lesson_number: "05"
-title: Entrada y salida
-search_title: Lección 05 - Entrada y salida
-search_description: Trabajarás con entrada y salida de datos en aplicaciones de consola.
-description: Leerás y escribirás información con consola, ficheros y formatos.
-lessons:
-  - id: sublecciones
-    title: Sublecciones
-  - id: practica-guiada
-    title: Práctica guiada
-  - id: consola
-    title: Consola y streams
-  - id: ficheros
-    title: Ficheros
-  - id: formatos
-    title: CSV, XML y JSON
-  - id: ejercicios
-    title: Ejercicios
+title: "Entrada y salida"
+search_title: "Lección 05 - Entrada y salida"
+search_description: "printf, Path, Files, BufferedReader, ficheros binarios, RandomAccessFile, serialización, JavaFX, Scene Builder y eventos con ASTRO PÍXEL."
+description: "Consola con formato, ficheros de texto y binarios, serialización e interfaces JavaFX con ASTRO PÍXEL."
 permalink: /java/leccion05/
+lessons:
+  - id: que-vas-a-conseguir
+    title: "Qué vas a conseguir"
+  - id: mapa-visual
+    title: "Mapa visual"
+  - id: niveles
+    title: "Niveles"
+  - id: practica-guiada
+    title: "Práctica guiada"
+  - id: mision-para-casa
+    title: "Misión para casa"
+  - id: autoevaluacion
+    title: "Autoevaluación"
+  - id: que-debes-recordar
+    title: "Qué debes recordar"
+  - id: para-el-profesorado
+    title: "Para el profesorado"
 ---
 
-<div class="cla-note"><strong>Qué se pretende</strong><p>Dominar la entrada y salida de información desde una aplicación Java, pasando de la consola a ficheros, formatos de intercambio e interfaces gráficas.</p></div>
+<section class="cla-lesson-overview" markdown="0">
+  <div class="cla-lesson-kicker">Lección 05 · Misión ASTRO PÍXEL</div>
+  <h1 id="entrada-y-salida">Entrada y salida</h1>
+  <p class="cla-lesson-intro">Haz que ASTRO PÍXEL recuerde: récords, partidas guardadas y naves del hangar. Aprenderás a mostrar datos con formato, guardarlos en ficheros de texto y binarios, acceder directamente a un registro, guardar objetos enteros y crear tus primeras ventanas.</p>
+  <div class="cla-lesson-stats">
+    <div class="cla-lesson-stat"><strong>5 sesiones</strong><span>de 55 minutos</span></div>
+    <div class="cla-lesson-stat"><strong>8 niveles</strong><span>25–30 min cada uno</span></div>
+    <div class="cla-lesson-stat"><strong>35 min</strong><span>práctica guiada</span></div>
+    <div class="cla-lesson-stat"><strong>60 min</strong><span>misión para casa</span></div>
+  </div>
+</section>
 
-<div class="cla-note"><strong>Qué se consigue</strong><p>Al finalizar, podrás leer datos de forma validada, gestionar recursos, guardar información y construir una interfaz JavaFX básica con eventos y FXML.</p></div>
+## Qué vas a conseguir
+{: #que-vas-a-conseguir }
 
-## Sublecciones
-{: #sublecciones }
+1. Mostrar información con formato en la consola.
+2. Guardar y recuperar datos en ficheros de texto y binarios, con acceso secuencial y aleatorio, y serializar objetos.
+3. Crear interfaces gráficas sencillas con JavaFX y Scene Builder, y programar sus eventos.
+
+<div class="cla-note"><strong>Punto de partida y entregas</strong><p>Necesitas haber terminado la <a href="{{ '/java/leccion04/' | relative_url }}">lección 04</a>: clases, objetos, <code>toString</code> y herencia simple. Entregas la práctica guiada <em>Tabla de récords</em> (obligatoria, en clase) y la misión para casa <em>Ventana de récords</em>.</p></div>
+
+## Mapa visual
+{: #mapa-visual }
+
+<figure class="cla-diagram cla-diagram--ayuda">
+  <a href="{{ '/assets/images/java/05-mapa-mision.svg' | relative_url }}" aria-label="Ampliar la infografía"><img src="{{ '/assets/images/java/05-mapa-mision.svg' | relative_url }}" alt="Mapa de la lección 05: un camino con ocho niveles en orden, desde printf hasta los eventos de JavaFX, y al final la práctica Tabla de récords." loading="lazy" decoding="async" style="max-width:100%;height:auto"></a>
+  <details class="cla-img-ayuda">
+    <summary>¿Qué muestra la imagen?</summary>
+    <p>Mapa de la lección 05: un camino con ocho niveles en orden, desde printf hasta los eventos de JavaFX, y al final la práctica Tabla de récords.</p>
+  </details>
+</figure>
+
+<details class="cla-comprender">
+<summary>Te ayudo a comprenderlo</summary>
+<ol class="cla-comprender-pasos">
+  <li class="cla-comprender-paso cla-comprender-paso--1"><span aria-hidden="true">1</span><div><strong>Los niveles</strong><p>Ocho niveles en orden, de 25 a 30 minutos: consola, ficheros de texto y binarios, objetos y ventanas.</p></div></li>
+  <li class="cla-comprender-paso cla-comprender-paso--2"><span aria-hidden="true">2</span><div><strong>La práctica final</strong><p>Al acabar llega la práctica Tabla de récords: 40 minutos, obligatoria.</p></div></li>
+  <li class="cla-comprender-paso cla-comprender-paso--3"><span aria-hidden="true">3</span><div><strong>Cómo avanzar</strong><p>En cada nivel: un ejemplo, 3 ejercicios básicos, 2 estándar y un reto opcional. Marca las casillas para ver tu avance.</p></div></li>
+</ol>
+<p class="cla-comprender-resumen"><strong>En resumen:</strong> Avanza nivel a nivel; la práctica final junta todo lo aprendido.</p>
+</details>
+
+### Hoja de ruta
+
+<p class="cla-plan-intro">Así se reparte la misión en clase, en partidas de 55 minutos. Si un día no da tiempo, sigue en la siguiente partida.</p>
+<ol class="cla-plan">
+  <li class="cla-plan-partida"><span class="cla-plan-num">Partida 1</span><strong>Consola y texto</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion05/36-consola-con-formato/' | relative_url }}">Nivel 1</a><a class="cla-plan-chip" href="{{ '/java/leccion05/37-ficheros-con-path-y-files/' | relative_url }}">Nivel 2</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:45.5%"></span><span style="--w:45.5%"></span></div><small>25 + 25 = 50 de 55 min</small></li>
+  <li class="cla-plan-partida"><span class="cla-plan-num">Partida 2</span><strong>Línea a línea y binario</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion05/38-leer-y-escribir-linea-a-linea/' | relative_url }}">Nivel 3</a><a class="cla-plan-chip" href="{{ '/java/leccion05/39-ficheros-binarios/' | relative_url }}">Nivel 4</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:54.5%"></span><span style="--w:45.5%"></span></div><small>30 + 25 = 55 de 55 min</small></li>
+  <li class="cla-plan-partida"><span class="cla-plan-num">Partida 3</span><strong>Saltos y objetos</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion05/40-acceso-aleatorio/' | relative_url }}">Nivel 5</a><a class="cla-plan-chip" href="{{ '/java/leccion05/41-serializar-objetos/' | relative_url }}">Nivel 6</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:45.5%"></span><span style="--w:45.5%"></span></div><small>25 + 25 = 50 de 55 min</small></li>
+  <li class="cla-plan-partida"><span class="cla-plan-num">Partida 4</span><strong>Ventanas</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion05/42-crear-una-ventana-javafx/' | relative_url }}">Nivel 7</a><a class="cla-plan-chip" href="{{ '/java/leccion05/43-controladores-de-eventos/' | relative_url }}">Nivel 8 · inicio</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:54.5%"></span><span style="--w:45.5%"></span></div><small>30 + 25 = 55 de 55 min</small></li>
+  <li class="cla-plan-partida cla-plan-partida--final"><span class="cla-plan-num">Partida 5</span><strong>Jefe final</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion05/43-controladores-de-eventos/' | relative_url }}">Nivel 8 · fin</a><a class="cla-plan-chip" href="#practica-guiada">Práctica guiada</a><a class="cla-plan-chip" href="#autoevaluacion">Autoevaluación</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:9.1%"></span><span style="--w:63.6%"></span><span style="--w:27.3%"></span></div><small>5 + 35 + 15 = 55 de 55 min</small></li>
+</ol>
+
+**Cómo trabajar cada nivel:** lee la idea en una frase y la infografía, ejecuta el ejemplo, haz los 3 ejercicios básicos y al menos 1 estándar, y marca las casillas de *Qué debes recordar*.
+
+## Niveles
+{: #niveles }
 
 <div class="cla-content-map">
-  <a href="{{ '/java/leccion05/36-entrada-y-salida-estandar/' | relative_url }}"><span aria-hidden="true">01</span><strong>Entrada y salida estándar</strong></a>
-  <a href="{{ '/java/leccion05/37-leer-y-escribir-con-path-y-files/' | relative_url }}"><span aria-hidden="true">02</span><strong>Leer y escribir con Path y Files</strong></a>
-  <a href="{{ '/java/leccion05/38-procesar-un-fichero-linea-a-linea/' | relative_url }}"><span aria-hidden="true">03</span><strong>Procesar un fichero línea a línea</strong></a>
-  <a href="{{ '/java/leccion05/39-csv-json-y-xml/' | relative_url }}"><span aria-hidden="true">04</span><strong>CSV, JSON y XML</strong></a>
-  <a href="{{ '/java/leccion05/40-crear-una-vista-javafx/' | relative_url }}"><span aria-hidden="true">05</span><strong>Crear una vista JavaFX</strong></a>
-  <a href="{{ '/java/leccion05/41-controlar-eventos-y-validar/' | relative_url }}"><span aria-hidden="true">06</span><strong>Controlar eventos y validar</strong></a>
-  <a href="#practica-guiada"><span aria-hidden="true">→</span><strong>Práctica guiada</strong></a>
+  <a href="{{ '/java/leccion05/36-consola-con-formato/' | relative_url }}"><span aria-hidden="true">01</span><strong>La consola con formato: printf</strong><em>25 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion05/37-ficheros-con-path-y-files/' | relative_url }}"><span aria-hidden="true">02</span><strong>Ficheros de texto con Path y Files</strong><em>25 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion05/38-leer-y-escribir-linea-a-linea/' | relative_url }}"><span aria-hidden="true">03</span><strong>Leer y escribir línea a línea</strong><em>30 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion05/39-ficheros-binarios/' | relative_url }}"><span aria-hidden="true">04</span><strong>Ficheros binarios</strong><em>25 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion05/40-acceso-aleatorio/' | relative_url }}"><span aria-hidden="true">05</span><strong>Acceso aleatorio con RandomAccessFile</strong><em>25 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion05/41-serializar-objetos/' | relative_url }}"><span aria-hidden="true">06</span><strong>Guardar objetos: serialización</strong><em>25 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion05/42-crear-una-ventana-javafx/' | relative_url }}"><span aria-hidden="true">07</span><strong>Crear una ventana con JavaFX y Scene Builder</strong><em>30 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion05/43-controladores-de-eventos/' | relative_url }}"><span aria-hidden="true">08</span><strong>Controladores de eventos</strong><em>30 min · imprescindible</em></a>
+  <a href="#practica-guiada"><span aria-hidden="true">→</span><strong>Práctica guiada · Tabla de récords</strong><em>35 min · obligatoria</em></a>
 </div>
 
-## Práctica guiada · Editor de existencias
+## Práctica guiada · Tabla de récords
 {: #practica-guiada }
 
-**Práctica obligatoria.** Utiliza los demás ejercicios como refuerzo o ampliación.
+<div class="cla-badges"><span class="cla-badge cla-badge--strong">Obligatoria</span><span class="cla-badge">35 min en clase</span><span class="cla-badge">Niveles 1 a 8</span></div>
 
-<div class="cla-lesson-nav"><a href="{{ '/assets/proyectos/java/05-javafx.zip' | relative_url }}">Descargar Editor JavaFX</a></div>
+Guarda los récords de ASTRO PÍXEL en un fichero de texto y las puntuaciones en un fichero binario. Un comprobador prueba cada método con ficheros temporales.
 
+<figure class="cla-diagram cla-diagram--ayuda">
+  <a href="{{ '/assets/images/java/05-practica.svg' | relative_url }}" aria-label="Ampliar la infografía"><img src="{{ '/assets/images/java/05-practica.svg' | relative_url }}" alt="Esquema de la práctica Tabla de récords: completas los 6 TODO de Records.java, el comprobador los prueba con ficheros temporales y, con 6 de 6, el programa crea records.txt y puntos.dat." loading="lazy" decoding="async" style="max-width:100%;height:auto"></a>
+  <details class="cla-img-ayuda">
+    <summary>¿Qué muestra la imagen?</summary>
+    <p>Esquema de la práctica Tabla de récords: completas los 6 TODO de Records.java, el comprobador los prueba con ficheros temporales y, con 6 de 6, el programa crea records.txt y puntos.dat.</p>
+  </details>
+</figure>
 
+<details class="cla-comprender">
+<summary>Te ayudo a comprenderlo</summary>
+<ol class="cla-comprender-pasos">
+  <li class="cla-comprender-paso cla-comprender-paso--1"><span aria-hidden="true">1</span><div><strong>Tu programa</strong><p>Completas los 6 métodos de <code>src/Records.java</code>: formato, texto línea a línea y binario.</p></div></li>
+  <li class="cla-comprender-paso cla-comprender-paso--2"><span aria-hidden="true">2</span><div><strong>El comprobador</strong><p><code>java comprobar/ComprobarRecords.java</code> prueba cada método con ficheros temporales.</p></div></li>
+  <li class="cla-comprender-paso cla-comprender-paso--3"><span aria-hidden="true">3</span><div><strong>Tus ficheros</strong><p>Con 6 / 6, ejecutas el programa y se crean <code>records.txt</code> y <code>puntos.dat</code>.</p></div></li>
+</ol>
+<p class="cla-comprender-resumen"><strong>En resumen:</strong> Completa un TODO, comprueba y repite hasta llegar a 6 / 6.</p>
+</details>
 
+<div class="cla-lesson-nav"><a href="{{ '/assets/proyectos/java/05-records.zip' | relative_url }}">Descargar el proyecto (05-records.zip)</a></div>
 
-1. **Punto de partida.** Crea un proyecto JavaFX en el IDE con un fichero UTF-8 que contiene MAT-01,5.
-2. **Pasos.** Lee el fichero con Files.readString y compara con Files.lines para varias filas. Crea una vista con campo de cantidad, botón y etiqueta. Vincula el evento a un controlador y guarda con Files.writeString tras validar.
-3. **Resultado esperado.** Cambiar 5 a 4 actualiza el fichero y vuelve a mostrar 4 al abrir.
-4. **Caso de fallo.** Una cantidad negativa o no numérica muestra un mensaje y conserva el fichero anterior.
+<div class="cla-unit-block" markdown="1">
+<span class="cla-unit-label">Paso 1 · 3 min</span>
 
-**Evidencia de entrega.** Vista, controlador, fichero antes/después y prueba de entrada, escritura y lectura.
+### Prepara el proyecto
 
-### Rúbrica de la práctica
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l05-p1-1" data-grupo="l05-p1"><span>Descomprime <code>05-records.zip</code>.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l05-p1-2" data-grupo="l05-p1"><span>Abre la carpeta <code>05-records</code> en tu IDE y abre <code>src/Records.java</code>.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l05-p1-3" data-grupo="l05-p1"><span>Abre una terminal en esa carpeta.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l05-p1" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-| Indicador | Puntos |
-|---|---:|
-| Asocia el evento al controlador del formulario. | 1 |
-| Guarda y recupera el valor tras reabrir. | 1 |
-| Rechaza una entrada inválida y conserva el fichero. | 1 |
+</div>
 
-Cada indicador vale 1 si la evidencia es suficiente, 0,5 si es parcial y 0 si falta.
+<div class="cla-unit-block" markdown="1">
+<span class="cla-unit-label">Paso 2 · 22 min</span>
 
+### Completa los TODO
 
+Hazlos **de uno en uno** y comprueba después de cada uno.
 
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l05-p2-1" data-grupo="l05-p2"><span><strong>TODO 1.</strong> <code>formatear</code> con <code>String.format</code>. Nivel 1.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l05-p2-2" data-grupo="l05-p2"><span><strong>TODO 2.</strong> <code>anadir</code> con <code>Files.writeString</code> y <code>APPEND</code>. Nivel 2.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l05-p2-3" data-grupo="l05-p2"><span><strong>TODO 3.</strong> <code>contar</code> con <code>Files.exists</code> y <code>Files.readAllLines</code>. Nivel 2.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l05-p2-4" data-grupo="l05-p2"><span><strong>TODO 4.</strong> <code>mejor</code> con <code>BufferedReader</code> y <code>split</code>. Nivel 3.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l05-p2-5" data-grupo="l05-p2"><span><strong>TODO 5.</strong> <code>guardarBinario</code> con <code>DataOutputStream</code>. Nivel 4.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l05-p2-6" data-grupo="l05-p2"><span><strong>TODO 6.</strong> <code>leerBinario</code> con <code>DataInputStream</code>. Nivel 4.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l05-p2" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-## Consola y streams
+</div>
 
-`System.in`, `System.out` y `System.err` conectan la aplicación con la consola. `Scanner` facilita la lectura inicial; valida siempre el formato recibido.
+<div class="cla-unit-block" markdown="1">
+<span class="cla-unit-label">Paso 3 · 5 min</span>
 
-```java
-try (Scanner scanner = new Scanner(System.in)) {
-  System.out.print("Nombre: ");
-  String nombre = scanner.nextLine();
-  System.out.print("Edad: ");
-  int edad = Integer.parseInt(scanner.nextLine());
-  System.out.printf("%s tiene %d años%n", nombre, edad);
-}
-```
-
-### Ejemplos
-
-**Ejemplo 1: salida simple**
-
-```java
-System.out.println("Aplicación iniciada");
-System.err.println("Mensaje de diagnóstico");
-```
-
-**Ejemplo 2: varios valores**
-
-```java
-String producto = "teclado";
-int unidades = 2;
-System.out.printf("%s: %d unidades%n", producto, unidades);
-```
-
-**Ejemplo 3: entrada segura**
-
-```java
-String texto = scanner.nextLine();
-try {
-  int edad = Integer.parseInt(texto);
-  System.out.println("Edad: " + edad);
-} catch (NumberFormatException error) {
-  System.out.println("Introduce un número entero");
-}
-```
-
-**Ejemplo 4: argumentos del proceso**
-
-```java
-public static void main(String[] args) {
-  String nombre = args.length == 0 ? "invitado" : args[0];
-  System.out.println("Hola, " + nombre);
-}
-```
-
-### Ejercicios de práctica · Consola y streams
-
-Realiza estos ejercicios antes de pasar al siguiente concepto. En todos los casos conserva el código y anota brevemente qué has comprobado.
-
-**1. Aplicación directa.** Crea un ejemplo mínimo que te obligue a procesar entrada y salida estándar. Debes utilizar explícitamente `System.in`, `System.out`, `System.err` y transformación de líneas. Al final, muestra o documenta el resultado esperado y compáralo con el obtenido. **Entrega:** código fuente, salida obtenida y una tabla con al menos tres casos de prueba.
-
-**2. Variación controlada.** Parte del ejemplo anterior y cambia al menos dos datos, reglas o entradas. Explica qué partes del código necesitan modificarse y cuáles permanecen iguales gracias al concepto **Consola y streams**. **Entrega:** versión inicial y versión modificada, más una lista de los cambios realizados y su efecto.
-
-**3. Diagnóstico de errores.** Construye o recibe un ejemplo que falle por mezcla de lógica y E/S. Localiza el problema, copia el mensaje o comportamiento observado, corrígelo y escribe una explicación breve de la causa. **Entrega:** código que falla, mensaje o comportamiento observado, código corregido y explicación de la causa.
-
-**4. Comparación de alternativas.** Resuelve el mismo problema de dos formas posibles dentro de **Consola y streams**. Compara legibilidad, seguridad y facilidad de mantenimiento, e indica cuál elegirías para un proyecto de clase. **Entrega:** las dos soluciones funcionando y una comparación escrita de al menos tres criterios.
-
-**5. Mini integración.** Desarrolla un ejercicio pequeño basado en un filtro de consola. Debe incluir entrada o datos de prueba, procesamiento, salida verificable y al menos tres casos que demuestren que la solución funciona. **Entrega:** solución completa, datos usados, salida esperada/real y una breve conclusión.
-
-## Ficheros
-
-
-La API `java.nio.file` ofrece una forma directa de trabajar con rutas y ficheros. `try-with-resources` garantiza el cierre de recursos.
-
-```java
-Path ruta = Path.of("datos", "alumnos.txt");
-Files.createDirectories(ruta.getParent());
-Files.writeString(ruta, "Ada\nGrace\n", StandardCharsets.UTF_8);
-List<String> nombres = Files.readAllLines(ruta, StandardCharsets.UTF_8);
-```
-
-Para archivos grandes, usa `Files.lines` y procesa el stream sin cargarlo completo en memoria.
-
-### Ejemplos
-
-**Ejemplo 1: crear y leer texto**
-
-```java
-Path ruta = Path.of("saludo.txt");
-Files.writeString(ruta, "Hola Java", StandardCharsets.UTF_8);
-System.out.println(Files.readString(ruta, StandardCharsets.UTF_8));
-```
-
-**Ejemplo 2: añadir contenido**
-
-```java
-Files.writeString(ruta, "\nSegunda línea", StandardCharsets.UTF_8,
-    StandardOpenOption.CREATE, StandardOpenOption.APPEND);
-```
-
-**Ejemplo 3: recorrer un directorio**
-
-```java
-try (Stream<Path> entradas = Files.list(Path.of("datos"))) {
-  entradas.filter(Files::isRegularFile).forEach(System.out::println);
-}
-```
-
-**Ejemplo 4: filtrar líneas**
-
-```java
-try (Stream<String> líneas = Files.lines(ruta, StandardCharsets.UTF_8)) {
-  líneas.filter(línea -> línea.contains("Java")).forEach(System.out::println);
-}
-```
-
-### Ejercicios de práctica · Ficheros
-
-Realiza estos ejercicios antes de pasar al siguiente concepto. En todos los casos conserva el código y anota brevemente qué has comprobado.
-
-**1. Aplicación directa.** Crea un ejemplo mínimo que te obligue a leer y escribir datos persistentes. Debes utilizar explícitamente `Path`, `Files`, lectura, escritura y directorios. Al final, muestra o documenta el resultado esperado y compáralo con el obtenido. **Entrega:** código fuente, salida obtenida y una tabla con al menos tres casos de prueba.
-
-**2. Variación controlada.** Parte del ejemplo anterior y cambia al menos dos datos, reglas o entradas. Explica qué partes del código necesitan modificarse y cuáles permanecen iguales gracias al concepto **Ficheros**. **Entrega:** versión inicial y versión modificada, más una lista de los cambios realizados y su efecto.
-
-**3. Diagnóstico de errores.** Construye o recibe un ejemplo que falle por rutas inexistentes, contenido vacío y errores de E/S. Localiza el problema, copia el mensaje o comportamiento observado, corrígelo y escribe una explicación breve de la causa. **Entrega:** código que falla, mensaje o comportamiento observado, código corregido y explicación de la causa.
-
-**4. Comparación de alternativas.** Resuelve el mismo problema de dos formas posibles dentro de **Ficheros**. Compara legibilidad, seguridad y facilidad de mantenimiento, e indica cuál elegirías para un proyecto de clase. **Entrega:** las dos soluciones funcionando y una comparación escrita de al menos tres criterios.
-
-**5. Mini integración.** Desarrolla un ejercicio pequeño basado en un procesador de logs o informes. Debe incluir entrada o datos de prueba, procesamiento, salida verificable y al menos tres casos que demuestren que la solución funciona. **Entrega:** solución completa, datos usados, salida esperada/real y una breve conclusión.
-
-## CSV, XML y JSON
-
-CSV es sencillo y compacto, pero requiere acordar separador y escape de comillas. XML estructura los datos con etiquetas. JSON suele ser práctico para intercambiar objetos entre aplicaciones. No dividas una línea CSV con `split(",")` si el formato permite comas entrecomilladas: usa una biblioteca adecuada.
-
-### Ejemplos
-
-**Ejemplo 1: CSV sencillo**
+### Comprueba
 
 ```text
-id,nombre,activo
-1,Ada,true
+java comprobar/ComprobarRecords.java
 ```
 
-**Ejemplo 2: XML jerárquico**
+Cuando todo esté bien, verás `PRUEBAS SUPERADAS: 6 / 6`.
 
-```xml
-<alumno><nombre>Ada</nombre><curso>1DAM</curso></alumno>
+<div class="cla-note cla-note--warning"><strong>Si sale [FALLO]</strong><p>El nombre de la excepción entre paréntesis te da la pista: <code>NoSuchFileException</code> si el fichero no se ha creado, <code>EOFException</code> si lees más de lo que escribiste.</p></div>
+
+</div>
+
+<div class="cla-unit-block" markdown="1">
+<span class="cla-unit-label">Paso 4 · 5 min</span>
+
+### Ejecuta y mira los ficheros
+
+```text
+java src/Records.java
 ```
 
-**Ejemplo 3: JSON de un objeto**
+Resultado esperado:
 
-```json
-{"id":1,"nombre":"Ada","activo":true}
+```text
+Records guardados: 3
+Mejor: Nova     001430
+Leidos del binario: 3 (16 bytes)
 ```
 
-**Ejemplo 4: elegir un formato**
+Abre `records.txt` con el editor. Intenta abrir `puntos.dat`: ¿por qué no se lee?
 
-```java
-String formato = "json";
-if (formato.equals("csv")) {
-  System.out.println("Exportación tabular");
-} else if (formato.equals("json")) {
-  System.out.println("Intercambio entre aplicaciones");
-}
+**Caso de fallo.** En `leerBinario`, lee un número más de los que hay. Copia la excepción y explica por qué aparece (nivel 4).
+
+</div>
+
+### Qué entregas
+
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l05-entrega-1" data-grupo="l05-entrega"><span>Tu archivo <code>Records.java</code>.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l05-entrega-2" data-grupo="l05-entrega"><span>La salida <code>PRUEBAS SUPERADAS: 6 / 6</code> (captura o copia).</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l05-entrega-3" data-grupo="l05-entrega"><span>La salida del programa y el contenido de <code>records.txt</code>.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l05-entrega-4" data-grupo="l05-entrega"><span>La excepción del caso de fallo y tu explicación.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l05-entrega" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
+
+### Cómo se evalúa
+
+Cada criterio vale 2 puntos: 2 si está conseguido, 1 si está en proceso y 0 si todavía no.
+
+| Criterio (CE) | Conseguido (2) | En proceso (1) | Todavía no (0) |
+|---|---|---|---|
+| Formato de la información (RA5.b) | Pasa el TODO 1 | Formatea, pero sin el ancho o las cifras pedidas | No formatea |
+| Ficheros de texto (RA5.d) | Pasan los TODO 2 y 3 | Pasa uno de los dos | No pasa ninguno |
+| Acceso secuencial (RA5.e) | Pasa el TODO 4 con `BufferedReader` | Funciona, pero lee todo de golpe | No pasa |
+| Ficheros binarios (RA5.c, e) | Pasan los TODO 5 y 6 | Pasa uno de los dos | No pasa ninguno |
+| Excepciones de E/S | Explica la excepción del caso de fallo | La reproduce, pero no la explica | No la reproduce |
+
+## Misión para casa · Ventana de récords
+{: #mision-para-casa }
+
+<div class="cla-badges"><span class="cla-badge cla-badge--strong">Entregable</span><span class="cla-badge">60 min en casa</span><span class="cla-badge">Práctica guiada terminada</span></div>
+
+Crea una ventana JavaFX para apuntar récords: el piloto escribe su nombre y sus puntos y, al pulsar el botón, se añaden a `records.txt`.
+
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l05-casa-1" data-grupo="l05-casa"><span>Crea el proyecto JavaFX del nivel 7 y la clase <code>arcade.fx.VentanaRecords</code>.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l05-casa-2" data-grupo="l05-casa"><span>Coloca en un <code>VBox</code> una etiqueta, dos <code>TextField</code> (piloto y puntos), un botón y una etiqueta para los mensajes.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l05-casa-3" data-grupo="l05-casa"><span>Al pulsar el botón, valida: nombre no vacío y puntos numéricos no negativos. Cada error muestra un mensaje en la ventana.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l05-casa-4" data-grupo="l05-casa"><span>Si los datos son válidos, añade <code>nombre;puntos</code> a <code>records.txt</code> y muestra cuántos récords hay.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l05-casa-5" data-grupo="l05-casa"><span>Añade Javadoc y completa el README con capturas de un caso correcto y de dos errores.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l05-casa" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
+
+<details markdown="1">
+<summary>Plantilla del README</summary>
+
+```markdown
+# Ventana de récords · ASTRO PÍXEL
+
+## Cómo se ejecuta
+(Comandos que has usado.)
+
+## Pruebas
+| Piloto | Puntos | Qué espero | Qué sale |
+|---|---|---|---|
+| Rayo | 1250 | Guardado. Records: 1 | |
+| (vacío) | 5 | Escribe el nombre del piloto | |
+| Nova | mucho | Los puntos deben ser un numero | |
 ```
 
-### Ejercicios de práctica · CSV, XML y JSON
+</details>
 
-Realiza estos ejercicios antes de pasar al siguiente concepto. En todos los casos conserva el código y anota brevemente qué has comprobado.
-
-**1. Aplicación directa.** Crea un ejemplo mínimo que te obligue a comparar formatos estructurados. Debes utilizar explícitamente estructura tabular, jerárquica y serialización conceptual. Al final, muestra o documenta el resultado esperado y compáralo con el obtenido. **Entrega:** código fuente, salida obtenida y una tabla con al menos tres casos de prueba.
-
-**2. Variación controlada.** Parte del ejemplo anterior y cambia al menos dos datos, reglas o entradas. Explica qué partes del código necesitan modificarse y cuáles permanecen iguales gracias al concepto **CSV, XML y JSON**. **Entrega:** versión inicial y versión modificada, más una lista de los cambios realizados y su efecto.
-
-**3. Diagnóstico de errores.** Construye o recibe un ejemplo que falle por escapado, datos anidados y elección de formato. Localiza el problema, copia el mensaje o comportamiento observado, corrígelo y escribe una explicación breve de la causa. **Entrega:** código que falla, mensaje o comportamiento observado, código corregido y explicación de la causa.
-
-**4. Comparación de alternativas.** Resuelve el mismo problema de dos formas posibles dentro de **CSV, XML y JSON**. Compara legibilidad, seguridad y facilidad de mantenimiento, e indica cuál elegirías para un proyecto de clase. **Entrega:** las dos soluciones funcionando y una comparación escrita de al menos tres criterios.
-
-**5. Mini integración.** Desarrolla un ejercicio pequeño basado en representar el mismo producto en tres formatos. Debe incluir entrada o datos de prueba, procesamiento, salida verificable y al menos tres casos que demuestren que la solución funciona. **Entrega:** solución completa, datos usados, salida esperada/real y una breve conclusión.
-
-## Ejercicios
-
-1. Crea un menú de consola que repita opciones hasta elegir salir.
-2. Guarda productos en un fichero de texto y recupéralos al iniciar.
-3. Cuenta líneas, palabras y caracteres de un fichero.
-4. Diseña un lector CSV que informe de filas incompletas.
-5. Exporta una lista de objetos a JSON y documenta el formato.
-6. Gestiona correctamente rutas inexistentes y errores de codificación.
-
-## Interfaces gráficas con JavaFX
-
-Esta ampliación conecta la entrada y salida de consola con una interfaz visual. Al terminar, el alumno podrá crear una ventana, colocar controles, reaccionar a eventos y separar la vista FXML del controlador.
-
-### Ejemplo 1: ventana mínima
-
-```java
-public class App extends Application {
-  @Override public void start(Stage stage) {
-    stage.setScene(new Scene(new StackPane(new Label("Hola JavaFX")), 320, 180));
-    stage.setTitle("Primera ventana");
-    stage.show();
-  }
-  public static void main(String[] args) { launch(); }
-}
-```
-
-### Ejemplo 2: formulario y evento
-
-```java
-TextField nombre = new TextField();
-Button botón = new Button("Saludar");
-Label salida = new Label();
-botón.setOnAction(event -> salida.setText("Hola, " + nombre.getText()));
-VBox raíz = new VBox(10, nombre, botón, salida);
-```
-
-### Ejemplo 3: selección
-
-```java
-ComboBox<String> curso = new ComboBox<>();
-curso.getItems().addAll("1DAM", "2DAM");
-curso.setOnAction(event -> System.out.println(curso.getValue()));
-```
-
-### Ejemplo 4: vista FXML
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.Button?>
-<Button xmlns:fx="http://javafx.com/fxml" text="Aceptar" onAction="#aceptar" />
-```
-
-El controlador asociado concentra `aceptar`, mientras FXML describe la vista. Para Java moderno, añade JavaFX mediante Maven o Gradle.
-
-### Ejercicios JavaFX
-
-1. Crea una ventana con nombre, edad y un botón que valide los datos.
-2. Construye un conversor de euros a dólares.
-3. Muestra una lista de alumnos en `ListView` y responde a la selección.
-4. Repite el formulario usando FXML y un controlador separado.
-
-### Ejercicios de práctica · Interfaces gráficas con JavaFX
-
-Realiza estos ejercicios antes de pasar al siguiente concepto. En todos los casos conserva el código y anota brevemente qué has comprobado.
-
-**1. Aplicación directa.** Crea un ejemplo mínimo que te obligue a crear una interfaz gráfica básica. Debes utilizar explícitamente Stage, Scene, controles, eventos y FXML. Al final, muestra o documenta el resultado esperado y compáralo con el obtenido. **Entrega:** código fuente, salida obtenida y una tabla con al menos tres casos de prueba.
-
-**2. Variación controlada.** Parte del ejemplo anterior y cambia al menos dos datos, reglas o entradas. Explica qué partes del código necesitan modificarse y cuáles permanecen iguales gracias al concepto **Interfaces gráficas con JavaFX**. **Entrega:** versión inicial y versión modificada, más una lista de los cambios realizados y su efecto.
-
-**3. Diagnóstico de errores.** Construye o recibe un ejemplo que falle por campos vacíos y lógica demasiado acoplada al controlador. Localiza el problema, copia el mensaje o comportamiento observado, corrígelo y escribe una explicación breve de la causa. **Entrega:** código que falla, mensaje o comportamiento observado, código corregido y explicación de la causa.
-
-**4. Comparación de alternativas.** Resuelve el mismo problema de dos formas posibles dentro de **Interfaces gráficas con JavaFX**. Compara legibilidad, seguridad y facilidad de mantenimiento, e indica cuál elegirías para un proyecto de clase. **Entrega:** las dos soluciones funcionando y una comparación escrita de al menos tres criterios.
-
-**5. Mini integración.** Desarrolla un ejercicio pequeño basado en un formulario o calculadora gráfica. Debe incluir entrada o datos de prueba, procesamiento, salida verificable y al menos tres casos que demuestren que la solución funciona. **Entrega:** solución completa, datos usados, salida esperada/real y una breve conclusión.
-
-## Refuerzo práctico
-
-### Ejemplo guiado
-
-Lee líneas de un fichero de texto y genera un fichero resumen.
-
-### Ejercicio propuesto
-
-Construye un informe simple a partir de un fichero y justifica cuándo usarías CSV, JSON o XML.
-
-## Tarea para casa
-
-Lee un fichero de datos sencillo y genera un informe de salida. Documenta qué responsabilidades pertenecen a entrada, procesamiento y escritura.
-
-### Entrega mínima
-
-- Código fuente compilable.
-- Un `README.md` breve con instrucciones de ejecución.
-- Tres casos de prueba manuales y el resultado esperado.
+**Entrega mínima:** el proyecto, el README con las capturas y el fichero `records.txt` generado.
 
 ## Autoevaluación
+{: #autoevaluacion }
 
-Responde antes de desplegar la solución.
+Responde antes de abrir la respuesta. No hay límite de tiempo.
 
-### 1. El formulario recibe -1 al pulsar Guardar. ¿Qué debe hacer el controlador?
+### 1. ¿Qué muestra printf("%05d", 42)?
 
-- A) Guardar -1 y ocultarlo al reabrir
-- B) Mostrar el error y conservar el valor anterior en disco
-- C) Sustituir automáticamente por 0 y escribir en disco
-- D) Validar después de escribir y mostrar el error
+- A) 42
+- B) 00042
+- C) 42000
+- D)    42
 
-<details>
+<details markdown="1">
 <summary>Ver respuesta</summary>
 
-<p><strong>Respuesta correcta: B.</strong> La validación se realiza antes de modificar el fichero.</p>
+**Respuesta correcta: B.** El 0 rellena con ceros hasta 5 cifras. Sin el 0, %5d rellenaría con espacios.
 
 </details>
 
-### 2. ¿Qué API moderna simplifica operaciones con rutas y ficheros?
+### 2. Ejecutas dos veces un programa que hace Files.writeString(f, "Rayo\n"). ¿Cuántas líneas tiene f?
 
-- A) Math e Integer
-- B) Pattern y Matcher
-- C) LocalDate y Period
-- D) Path y Files
+- A) 1
+- B) 2
+- C) 0
+- D) Da un error
 
-<details>
+<details markdown="1">
 <summary>Ver respuesta</summary>
 
-<p><strong>Respuesta correcta: D.</strong> java.nio.file ofrece Path y Files.</p>
+**Respuesta correcta: A.** writeString sobrescribe el fichero. Para añadir hay que usar StandardOpenOption.APPEND.
 
 </details>
 
-### 3. ¿Qué formato es tabular y suele separar campos por delimitadores?
+### 3. ¿Por qué conviene abrir los ficheros dentro de un try-with-resources?
 
-- A) XML únicamente
-- B) Bytecode
-- C) CSV
-- D) JSON únicamente
+- A) Para que vaya más rápido
+- B) Para que se cierren aunque haya un error
+- C) Para no tener que capturar IOException
+- D) Porque si no, no compila
 
-<details>
+<details markdown="1">
 <summary>Ver respuesta</summary>
 
-<p><strong>Respuesta correcta: C.</strong> CSV representa filas y columnas mediante delimitadores.</p>
+**Respuesta correcta: B.** try-with-resources cierra el fichero al salir del bloque, pase lo que pase. Si no se cierra, lo escrito puede no llegar al disco.
 
 </details>
 
-### 4. ¿Qué formato representa datos mediante objetos/arrays y pares clave-valor?
+### 4. Cada registro de un RandomAccessFile ocupa 4 bytes. ¿Dónde empieza el registro 5?
 
-- A) JVM
-- B) Bytecode
-- C) CSV exclusivamente
-- D) JSON
+- A) Byte 5
+- B) Byte 16
+- C) Byte 20
+- D) Byte 24
 
-<details>
+<details markdown="1">
 <summary>Ver respuesta</summary>
 
-<p><strong>Respuesta correcta: D.</strong> JSON usa objetos y arrays.</p>
+**Respuesta correcta: C.** 5 × 4 = 20; el primer registro es el 0.
 
 </details>
 
-### 5. ¿Dónde debería profundizarse en CSV/JSON/XML dentro de este proyecto formativo?
+### 5. En una vista FXML, ¿qué une un botón con el método crearNave del controlador?
 
-- A) Solo en JVM
-- B) En la ruta especializada de Ficheros
-- C) En Git
-- D) En CSS
+- A) fx:id="crearNave"
+- B) onAction="#crearNave"
+- C) @FXML crearNave
+- D) setOnAction en el FXML
 
-<details>
+<details markdown="1">
 <summary>Ver respuesta</summary>
 
-<p><strong>Respuesta correcta: B.</strong> La ruta Java introduce el tema y la ruta Ficheros lo desarrolla.</p>
+**Respuesta correcta: B.** onAction indica el método que atiende el clic; fx:id conecta un control con un campo del controlador.
 
 </details>
 
-## Ejercicios propuestos
+## Qué debes recordar
+{: #que-debes-recordar }
 
-1. Lee un fichero de texto y genera otro con las líneas numeradas.
-2. Representa el mismo `Producto` en CSV, JSON y XML y compara legibilidad y estructura.
-3. Decide qué contenido debe quedarse aquí y qué estudiarías en la ruta Ficheros.
+<div class="cla-project-box" markdown="1">
 
-## Ejercicios de repaso de la lección
+1. `printf` y `String.format` usan huecos: `%d` enteros, `%.2f` decimales, `%-8s` textos alineados y `%n` salto de línea. Los decimales siguen el idioma del equipo.
+2. `Path` representa rutas y `Files` lee y escribe. Las operaciones de E/S lanzan `IOException`, que es **comprobada**.
+3. Abre los ficheros con **try-with-resources**. `BufferedReader` lee línea a línea (secuencial) y `split` parte cada línea.
+4. En **binario**, los datos se leen en el mismo orden en que se escribieron. `RandomAccessFile` y `seek` permiten el **acceso aleatorio**. Una clase `Serializable` se guarda entera con `ObjectOutputStream`.
+5. En **JavaFX**: `Stage` → `Scene` → contenedor → controles. Scene Builder crea el **FXML** y el **controlador** atiende los eventos con métodos `@FXML`.
 
-Realiza estos retos después de completar los ejercicios de práctica. Cada concepto de la lección dispone de cinco ejercicios de repaso más autónomos.
+</div>
 
-### Consola y streams
+<div class="cla-glosario">
+  <span class="cla-glosario-icono" aria-hidden="true">Aa</span>
+  <div>
+    <strong>¿Te atasca alguna palabra?</strong>
+    <p>El glosario la explica en una frase, con un ejemplo del juego. Estas son las palabras clave de la lección:</p>
+    <div class="cla-glosario-chips"><a href="{{ '/java/glosario/' | relative_url }}#flujo">flujo</a><a href="{{ '/java/glosario/' | relative_url }}#especificador-de-formato">formato</a><a href="{{ '/java/glosario/' | relative_url }}#fichero">fichero</a><a href="{{ '/java/glosario/' | relative_url }}#path">Path</a><a href="{{ '/java/glosario/' | relative_url }}#acceso-secuencial">acceso secuencial</a><a href="{{ '/java/glosario/' | relative_url }}#fichero-binario">fichero binario</a><a href="{{ '/java/glosario/' | relative_url }}#acceso-aleatorio">acceso aleatorio</a><a href="{{ '/java/glosario/' | relative_url }}#serializar">serializar</a><a href="{{ '/java/glosario/' | relative_url }}#interfaz-grafica">interfaz gráfica</a><a href="{{ '/java/glosario/' | relative_url }}#fxml">FXML</a><a href="{{ '/java/glosario/' | relative_url }}#evento">evento</a><a href="{{ '/java/glosario/' | relative_url }}#controlador-de-eventos">controlador de eventos</a></div>
+    <a class="cla-glosario-boton" href="{{ '/java/glosario/' | relative_url }}">Abrir el glosario completo →</a>
+  </div>
+</div>
 
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible procesar entrada y salida estándar. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
+**Antes de la lección 06:**
 
-**2. Cambio de dominio.** Aplica **Consola y streams** a un contexto distinto del explicado en clase, por ejemplo un filtro de consola. Usa `System.in`, `System.out`, `System.err` y transformación de líneas y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l05-final-1" data-grupo="l05-final"><span>He completado los 8 niveles.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l05-final-2" data-grupo="l05-final"><span>He terminado la práctica guiada con 6 de 6 pruebas superadas.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l05-final-3" data-grupo="l05-final"><span>He entregado la misión para casa.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l05-final-4" data-grupo="l05-final"><span>He hecho la autoevaluación.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l05-final" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-**3. Integración con contenidos anteriores.** Combina **Consola y streams** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
+<details markdown="1">
+<summary>Ampliación opcional: retos para quien termine antes</summary>
 
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con mezcla de lógica y E/S. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
+1. **Partida completa.** Guarda en un único fichero binario el nombre, las vidas, los puntos y el nivel de 3 pilotos, y recupera solo el segundo con `RandomAccessFile`.
+2. **Copia de seguridad.** Copia `records.txt` a `records.bak` con `Files.copy` antes de escribir.
+3. **Ventana completa.** Une el hangar y la ventana de récords: crea una nave y guarda su récord desde la misma ventana.
 
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Consola y streams**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
+</details>
 
-### Ficheros
+## Para el profesorado
+{: #para-el-profesorado }
 
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible leer y escribir datos persistentes. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
+<details markdown="1">
+<summary>Criterios de evaluación de la programación que cubre la lección</summary>
 
-**2. Cambio de dominio.** Aplica **Ficheros** a un contexto distinto del explicado en clase, por ejemplo un procesador de logs o informes. Usa `Path`, `Files`, lectura, escritura y directorios y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
+| Parte | Criterios | Evidencia |
+|---|---|---|
+| Nivel 1 · La consola con formato: printf | RA5.a, RA5.b | Ejercicios básicos y estándar |
+| Nivel 2 · Ficheros de texto con Path y Files | RA5.c, RA5.d | Ejercicios básicos y estándar |
+| Nivel 3 · Leer y escribir línea a línea | RA5.d, RA5.e | Ejercicios básicos y estándar |
+| Nivel 4 · Ficheros binarios | RA5.c, RA5.e | Ejercicios básicos y estándar |
+| Nivel 5 · Acceso aleatorio con RandomAccessFile | RA5.e | Ejercicios básicos y estándar |
+| Nivel 6 · Guardar objetos: serialización | RA5.c, RA5.e | Ejercicios básicos y estándar |
+| Nivel 7 · Crear una ventana con JavaFX y Scene Builder | RA5.f, RA5.h | Ejercicios básicos y estándar |
+| Nivel 8 · Controladores de eventos | RA5.g, RA5.h | Ejercicios básicos y estándar |
+| Práctica guiada · Tabla de récords | RA5.b, c, d, e | Comprobador 6/6, salida, fichero y caso de fallo explicado |
+| Misión para casa · Ventana de récords | RA5.d, f, g, h | Proyecto JavaFX, README con capturas y fichero generado |
 
-**3. Integración con contenidos anteriores.** Combina **Ficheros** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
+La lección cubre los 8 CE del RA5 (2.ª evaluación). La consola (RA5.a) se introdujo con `Scanner` en la lección 02. CSV, JSON y XML pasan a la lección 06 (RA6.h, i).
+El código JavaFX no se ha podido ejecutar al preparar el material, porque no había conexión para descargar JavaFX. Se ha compilado con un sustituto mínimo de la API de JavaFX 21, y la lógica de los controladores se ha probado con él. Pruébalo en el aula con el proyecto Maven del nivel 7 (`mvn javafx:run`).
+Las soluciones de la práctica y de la misión están en la carpeta `docente/`, que no debe publicarse.
 
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con rutas inexistentes, contenido vacío y errores de E/S. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
+</details>
 
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Ficheros**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
-
-### CSV, XML y JSON
-
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible comparar formatos estructurados. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
-
-**2. Cambio de dominio.** Aplica **CSV, XML y JSON** a un contexto distinto del explicado en clase, por ejemplo representar el mismo producto en tres formatos. Usa estructura tabular, jerárquica y serialización conceptual y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
-
-**3. Integración con contenidos anteriores.** Combina **CSV, XML y JSON** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
-
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con escapado, datos anidados y elección de formato. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
-
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **CSV, XML y JSON**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
-
-### Interfaces gráficas con JavaFX
-
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible crear una interfaz gráfica básica. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
-
-**2. Cambio de dominio.** Aplica **Interfaces gráficas con JavaFX** a un contexto distinto del explicado en clase, por ejemplo un formulario o calculadora gráfica. Usa Stage, Scene, controles, eventos y FXML y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
-
-**3. Integración con contenidos anteriores.** Combina **Interfaces gráficas con JavaFX** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
-
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con campos vacíos y lógica demasiado acoplada al controlador. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
-
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Interfaces gráficas con JavaFX**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
-
-## Actividades principales de la lección
-
-### Actividad 1 · Procesar un fichero de texto
-
-**Modalidad:** clase · **Tiempo orientativo:** 30–40 minutos
-
-**Objetivo:** leer información desde un fichero y procesarla en Java.
-
-Crea `alumnos.txt` con un nombre por línea. Lee el fichero, muestra cada alumno numerado y cuenta cuántas líneas válidas contiene.
-
-**Comprobación:** añade líneas vacías y decide explícitamente si deben contarse o ignorarse.
-
-### Actividad 2 · Generar un informe
-
-**Modalidad:** clase · **Tiempo orientativo:** 40–50 minutos
-
-**Objetivo:** combinar lectura, procesamiento y escritura.
-
-Lee un fichero de notas, calcula número de notas, media, máxima y mínima y escribe los resultados en `informe.txt`.
-
-**Comprobación:** compara el fichero generado con los cálculos obtenidos manualmente para un conjunto pequeño de datos.
-
-### Actividad 3 · Transformador de datos
-
-**Modalidad:** casa · **Tiempo orientativo:** 60–75 minutos
-
-**Objetivo:** construir un pequeño proceso de transformación de ficheros.
-
-Lee registros de productos o alumnos desde un fichero de texto, valida los datos y genera un segundo fichero normalizado. Registra las líneas descartadas y el motivo.
-
-**Ampliación:** continúa el problema en la ruta especializada de Ficheros utilizando CSV, JSON o XML.
-
-<div class="cla-lesson-nav"><a href="/java/leccion04/">← 04 · Organización de clases</a><a href="/java/leccion06/">06 · Colecciones y tipos avanzados →</a></div>
+<div class="cla-lesson-nav"><a href="{{ '/java/leccion04/' | relative_url }}">← 04 · Organización de clases</a><a href="{{ '/java/leccion06/' | relative_url }}">06 · Colecciones y tipos avanzados →</a></div>

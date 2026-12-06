@@ -1,3 +1,4 @@
 {% assign asset_version = site.data.build.commit %}
 {% if asset_version == nil or asset_version == 'local' %}{% assign asset_version = site.time | date: '%s' %}{% endif %}
 <script src="{{ '/assets/js/search.js' | relative_url }}?v={{ asset_version }}" defer></script>
+<script src="{{ '/assets/js/progreso.js' | relative_url }}?v={{ asset_version }}" defer></script>

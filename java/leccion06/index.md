@@ -3,349 +3,409 @@ layout: lesson
 route: java
 lesson_id: leccion06
 lesson_number: "06"
-title: Colecciones y tipos avanzados
-search_title: Lección 06 - Colecciones y tipos avanzados
-search_description: Usarás colecciones y tipos avanzados para modelar datos de forma flexible.
-description: Utilizarás arrays, colecciones, genéricos, regex y documentos de datos.
-lessons:
-  - id: sublecciones
-    title: Sublecciones
-  - id: practica-guiada
-    title: Práctica guiada
-  - id: arrays
-    title: Arrays y colecciones
-  - id: genericos
-    title: Genéricos e iteradores
-  - id: operaciones
-    title: Operaciones y expresiones regulares
-  - id: ejercicios
-    title: Ejercicios
+title: "Colecciones y tipos avanzados"
+search_title: "Lección 06 - Colecciones y tipos avanzados"
+search_description: "Matrices, Arrays, ArrayList, Iterator, Set, Map, Deque, colecciones secuenciadas, genéricos, enum, lambdas, Comparator, streams, Optional, regex, XML y JSON con ASTRO PÍXEL."
+description: "Matrices, colecciones, genéricos, lambdas, streams, expresiones regulares, XML y JSON con ASTRO PÍXEL."
 permalink: /java/leccion06/
+lessons:
+  - id: que-vas-a-conseguir
+    title: "Qué vas a conseguir"
+  - id: mapa-visual
+    title: "Mapa visual"
+  - id: niveles
+    title: "Niveles"
+  - id: practica-guiada
+    title: "Práctica guiada"
+  - id: mision-para-casa
+    title: "Misión para casa"
+  - id: autoevaluacion
+    title: "Autoevaluación"
+  - id: que-debes-recordar
+    title: "Qué debes recordar"
+  - id: para-el-profesorado
+    title: "Para el profesorado"
 ---
 
-## Objetivo
+<section class="cla-lesson-overview" markdown="0">
+  <div class="cla-lesson-kicker">Lección 06 · Misión ASTRO PÍXEL</div>
+  <h1 id="colecciones-y-tipos-avanzados">Colecciones y tipos avanzados</h1>
+  <p class="cla-lesson-intro">Organiza los datos de ASTRO PÍXEL: el mapa, el escuadrón, los récords y el inventario del hangar. Aprenderás a usar matrices y colecciones, a escribir código genérico, a procesar datos con lambdas y streams, a validar textos con patrones y a intercambiar datos en XML y JSON.</p>
+  <div class="cla-lesson-stats">
+    <div class="cla-lesson-stat"><strong>5 sesiones</strong><span>de 55 minutos</span></div>
+    <div class="cla-lesson-stat"><strong>8 niveles</strong><span>25–30 min cada uno</span></div>
+    <div class="cla-lesson-stat"><strong>35 min</strong><span>práctica guiada</span></div>
+    <div class="cla-lesson-stat"><strong>60 min</strong><span>misión para casa</span></div>
+  </div>
+</section>
 
-Utilizarás arrays, colecciones, genéricos, regex y documentos de datos.
+## Qué vas a conseguir
+{: #que-vas-a-conseguir }
 
-## Sublecciones
-{: #sublecciones }
+1. Usar matrices y colecciones (`List`, `Set`, `Map`, `Deque`) y elegir la adecuada en cada caso.
+2. Crear clases y métodos genéricos, y procesar colecciones con lambdas, `Comparator` y streams.
+3. Buscar patrones con expresiones regulares y manipular documentos XML y JSON.
+
+<div class="cla-note"><strong>Punto de partida y entregas</strong><p>Necesitas haber terminado la <a href="{{ '/java/leccion05/' | relative_url }}">lección 05</a>: ficheros de texto y <code>BufferedReader</code>. Entregas la práctica guiada <em>Inventario del hangar</em> (obligatoria, en clase) y la misión para casa <em>Exportar el hangar a XML</em>.</p></div>
+
+## Mapa visual
+{: #mapa-visual }
+
+<figure class="cla-diagram cla-diagram--ayuda">
+  <a href="{{ '/assets/images/java/06-mapa-mision.svg' | relative_url }}" aria-label="Ampliar la infografía"><img src="{{ '/assets/images/java/06-mapa-mision.svg' | relative_url }}" alt="Mapa de la lección 06: un camino con ocho niveles en orden, desde las matrices hasta XML y JSON, y al final la práctica Inventario del hangar." loading="lazy" decoding="async" style="max-width:100%;height:auto"></a>
+  <details class="cla-img-ayuda">
+    <summary>¿Qué muestra la imagen?</summary>
+    <p>Mapa de la lección 06: un camino con ocho niveles en orden, desde las matrices hasta XML y JSON, y al final la práctica Inventario del hangar.</p>
+  </details>
+</figure>
+
+<details class="cla-comprender">
+<summary>Te ayudo a comprenderlo</summary>
+<ol class="cla-comprender-pasos">
+  <li class="cla-comprender-paso cla-comprender-paso--1"><span aria-hidden="true">1</span><div><strong>Los niveles</strong><p>Ocho niveles en orden, de 25 a 30 minutos: matrices, colecciones, genéricos, lambdas, streams, regex y XML o JSON.</p></div></li>
+  <li class="cla-comprender-paso cla-comprender-paso--2"><span aria-hidden="true">2</span><div><strong>La práctica final</strong><p>Al acabar llega la práctica Inventario del hangar: 40 minutos, obligatoria.</p></div></li>
+  <li class="cla-comprender-paso cla-comprender-paso--3"><span aria-hidden="true">3</span><div><strong>Cómo avanzar</strong><p>En cada nivel: un ejemplo, 3 ejercicios básicos, 2 estándar y un reto opcional. Marca las casillas para ver tu avance.</p></div></li>
+</ol>
+<p class="cla-comprender-resumen"><strong>En resumen:</strong> Avanza nivel a nivel; la práctica final junta todo lo aprendido.</p>
+</details>
+
+### Hoja de ruta
+
+<p class="cla-plan-intro">Así se reparte la misión en clase, en partidas de 55 minutos. Si un día no da tiempo, sigue en la siguiente partida.</p>
+<ol class="cla-plan">
+  <li class="cla-plan-partida"><span class="cla-plan-num">Partida 1</span><strong>Matrices y listas</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion06/44-matrices-y-arrays/' | relative_url }}">Nivel 1</a><a class="cla-plan-chip" href="{{ '/java/leccion06/45-listas-e-iteradores/' | relative_url }}">Nivel 2</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:45.5%"></span><span style="--w:54.5%"></span></div><small>25 + 30 = 55 de 55 min</small></li>
+  <li class="cla-plan-partida"><span class="cla-plan-num">Partida 2</span><strong>Colecciones y genéricos</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion06/46-elegir-entre-list-set-y-map/' | relative_url }}">Nivel 3</a><a class="cla-plan-chip" href="{{ '/java/leccion06/47-clases-y-metodos-genericos/' | relative_url }}">Nivel 4</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:54.5%"></span><span style="--w:45.5%"></span></div><small>30 + 25 = 55 de 55 min</small></li>
+  <li class="cla-plan-partida"><span class="cla-plan-num">Partida 3</span><strong>Lambdas y streams</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion06/48-enum-lambdas-y-comparator/' | relative_url }}">Nivel 5</a><a class="cla-plan-chip" href="{{ '/java/leccion06/49-streams-y-operaciones-agregadas/' | relative_url }}">Nivel 6 · inicio</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:54.5%"></span><span style="--w:45.5%"></span></div><small>30 + 25 = 55 de 55 min</small></li>
+  <li class="cla-plan-partida"><span class="cla-plan-num">Partida 4</span><strong>Patrones y documentos</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion06/49-streams-y-operaciones-agregadas/' | relative_url }}">Nivel 6 · fin</a><a class="cla-plan-chip" href="{{ '/java/leccion06/50-expresiones-regulares/' | relative_url }}">Nivel 7</a><a class="cla-plan-chip" href="{{ '/java/leccion06/51-leer-y-modificar-xml-y-json/' | relative_url }}">Nivel 8 · inicio</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:9.1%"></span><span style="--w:45.5%"></span><span style="--w:45.5%"></span></div><small>5 + 25 + 25 = 55 de 55 min</small></li>
+  <li class="cla-plan-partida cla-plan-partida--final"><span class="cla-plan-num">Partida 5</span><strong>Jefe final</strong><div class="cla-plan-chips"><a class="cla-plan-chip" href="{{ '/java/leccion06/51-leer-y-modificar-xml-y-json/' | relative_url }}">Nivel 8 · fin</a><a class="cla-plan-chip" href="#practica-guiada">Práctica guiada</a><a class="cla-plan-chip" href="#autoevaluacion">Autoevaluación</a></div><div class="cla-plan-tiempo" aria-hidden="true"><span style="--w:9.1%"></span><span style="--w:63.6%"></span><span style="--w:27.3%"></span></div><small>5 + 35 + 15 = 55 de 55 min</small></li>
+</ol>
+
+**Cómo trabajar cada nivel:** lee la idea en una frase y la infografía, ejecuta el ejemplo, haz los 3 ejercicios básicos y al menos 1 estándar, y marca las casillas de *Qué debes recordar*.
+
+## Niveles
+{: #niveles }
 
 <div class="cla-content-map">
-  <a href="{{ '/java/leccion06/42-arrays-y-matrices/' | relative_url }}"><span aria-hidden="true">01</span><strong>Arrays y matrices</strong></a>
-  <a href="{{ '/java/leccion06/43-de-un-array-a-una-list/' | relative_url }}"><span aria-hidden="true">02</span><strong>De un array a una List</strong></a>
-  <a href="{{ '/java/leccion06/44-recorrer-listas-con-iterator/' | relative_url }}"><span aria-hidden="true">03</span><strong>Recorrer listas con Iterator</strong></a>
-  <a href="{{ '/java/leccion06/45-elegir-entre-list-set-y-map/' | relative_url }}"><span aria-hidden="true">04</span><strong>Elegir entre List, Set y Map</strong></a>
-  <a href="{{ '/java/leccion06/46-clases-y-metodos-genericos/' | relative_url }}"><span aria-hidden="true">05</span><strong>Clases y métodos genéricos</strong></a>
-  <a href="{{ '/java/leccion06/47-validar-codigos-con-pattern/' | relative_url }}"><span aria-hidden="true">06</span><strong>Validar códigos con Pattern</strong></a>
-  <a href="{{ '/java/leccion06/48-leer-y-modificar-json-y-xml/' | relative_url }}"><span aria-hidden="true">07</span><strong>Leer y modificar JSON y XML</strong></a>
-  <a href="{{ '/java/leccion06/49-agrupar-y-sumar-con-streams/' | relative_url }}"><span aria-hidden="true">08</span><strong>Agrupar y sumar con streams</strong></a>
-  <a href="#practica-guiada"><span aria-hidden="true">→</span><strong>Práctica guiada</strong></a>
+  <a href="{{ '/java/leccion06/44-matrices-y-arrays/' | relative_url }}"><span aria-hidden="true">01</span><strong>Matrices y la clase Arrays</strong><em>25 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion06/45-listas-e-iteradores/' | relative_url }}"><span aria-hidden="true">02</span><strong>Listas: ArrayList e Iterator</strong><em>30 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion06/46-elegir-entre-list-set-y-map/' | relative_url }}"><span aria-hidden="true">03</span><strong>Set, Map y Deque: elegir la colección</strong><em>30 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion06/47-clases-y-metodos-genericos/' | relative_url }}"><span aria-hidden="true">04</span><strong>Clases y métodos genéricos</strong><em>25 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion06/48-enum-lambdas-y-comparator/' | relative_url }}"><span aria-hidden="true">05</span><strong>enum, lambdas y Comparator</strong><em>30 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion06/49-streams-y-operaciones-agregadas/' | relative_url }}"><span aria-hidden="true">06</span><strong>Streams: operaciones agregadas</strong><em>30 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion06/50-expresiones-regulares/' | relative_url }}"><span aria-hidden="true">07</span><strong>Expresiones regulares</strong><em>25 min · imprescindible</em></a>
+  <a href="{{ '/java/leccion06/51-leer-y-modificar-xml-y-json/' | relative_url }}"><span aria-hidden="true">08</span><strong>Leer y modificar XML y JSON</strong><em>30 min · imprescindible</em></a>
+  <a href="#practica-guiada"><span aria-hidden="true">→</span><strong>Práctica guiada · Inventario del hangar</strong><em>35 min · obligatoria</em></a>
 </div>
 
-## Práctica guiada · Importación y resumen
+## Práctica guiada · Inventario del hangar
 {: #practica-guiada }
 
-**Práctica obligatoria.** Utiliza los demás ejercicios como refuerzo o ampliación.
+<div class="cla-badges"><span class="cla-badge cla-badge--strong">Obligatoria</span><span class="cla-badge">35 min en clase</span><span class="cla-badge">Niveles 1 a 8</span></div>
 
-<div class="cla-lesson-nav"><a href="{{ '/assets/proyectos/java/06-documentos.zip' | relative_url }}">Descargar Importador JSON y XML</a></div>
+Haz el inventario del hangar: mapa, pilotos, puntos por zona, limpieza de registros, el top 3 y la validación de códigos. Un comprobador prueba cada método.
 
+<figure class="cla-diagram cla-diagram--ayuda">
+  <a href="{{ '/assets/images/java/06-practica.svg' | relative_url }}" aria-label="Ampliar la infografía"><img src="{{ '/assets/images/java/06-practica.svg' | relative_url }}" alt="Esquema de la práctica Inventario del hangar: completas los 6 TODO de Hangar.java, el comprobador los prueba con listas de registros y, con 6 de 6, ejecutas el resumen." loading="lazy" decoding="async" style="max-width:100%;height:auto"></a>
+  <details class="cla-img-ayuda">
+    <summary>¿Qué muestra la imagen?</summary>
+    <p>Esquema de la práctica Inventario del hangar: completas los 6 TODO de Hangar.java, el comprobador los prueba con listas de registros y, con 6 de 6, ejecutas el resumen.</p>
+  </details>
+</figure>
 
+<details class="cla-comprender">
+<summary>Te ayudo a comprenderlo</summary>
+<ol class="cla-comprender-pasos">
+  <li class="cla-comprender-paso cla-comprender-paso--1"><span aria-hidden="true">1</span><div><strong>Tu programa</strong><p>Completas los 6 métodos de <code>src/Hangar.java</code>: matriz, <code>Set</code>, <code>Map</code>, <code>Iterator</code>, stream y regex.</p></div></li>
+  <li class="cla-comprender-paso cla-comprender-paso--2"><span aria-hidden="true">2</span><div><strong>El comprobador</strong><p><code>java comprobar/ComprobarInventario.java</code> prueba cada método con listas de registros.</p></div></li>
+  <li class="cla-comprender-paso cla-comprender-paso--3"><span aria-hidden="true">3</span><div><strong>Tu inventario</strong><p>Con 6 / 6, ejecutas el programa y ves el resumen del hangar.</p></div></li>
+</ol>
+<p class="cla-comprender-resumen"><strong>En resumen:</strong> Completa un TODO, comprueba y repite hasta llegar a 6 / 6.</p>
+</details>
 
+<div class="cla-lesson-nav"><a href="{{ '/assets/proyectos/java/06-inventario.zip' | relative_url }}">Descargar el proyecto (06-inventario.zip)</a></div>
 
-1. **Punto de partida.** Prepara JSON con MAT-01: 3 y MAT-02: 2, ambos de categoría aula. Prepara un XML equivalente.
-2. **Pasos.** Importa JSON con ObjectMapper de Jackson y XML con DocumentBuilder de Java para ficheros controlados de la práctica. Valida códigos con Pattern y Matcher. Usa List e Iterator, detecta duplicados con Set, agrupa con Map y suma por categoría con streams. Crea una clase Caja<T>, un método genérico y una tabla int[][] de cantidades por categoría y día. Exporta el documento actualizado.
-3. **Resultado esperado.** La categoría aula suma 5. Tras cambiar MAT-02 a 4, el total pasa a 7 y se refleja al releer el documento.
-4. **Caso de fallo.** Un código inválido o duplicado se señala y no se incorpora.
+<div class="cla-unit-block" markdown="1">
+<span class="cla-unit-label">Paso 1 · 3 min</span>
 
-**Evidencia de entrega.** Documentos de entrada y salida, código y justificación de las colecciones.
+### Prepara el proyecto
 
-### Rúbrica de la práctica
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l06-p1-1" data-grupo="l06-p1"><span>Descomprime <code>06-inventario.zip</code>.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l06-p1-2" data-grupo="l06-p1"><span>Abre la carpeta <code>06-inventario</code> en tu IDE y abre <code>src/Hangar.java</code>.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l06-p1-3" data-grupo="l06-p1"><span>Mira el <code>record Registro</code>: ya está hecho.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l06-p1" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-| Indicador | Puntos |
-|---|---:|
-| Justifica la colección elegida y muestra el procesamiento. | 1 |
-| Modifica y vuelve a leer un documento con el total esperado. | 1 |
-| Demuestra el rechazo de duplicados o códigos inválidos. | 1 |
+</div>
 
-Cada indicador vale 1 si la evidencia es suficiente, 0,5 si es parcial y 0 si falta.
+<div class="cla-unit-block" markdown="1">
+<span class="cla-unit-label">Paso 2 · 22 min</span>
 
+### Completa los TODO
 
-## Arrays y colecciones
+Hazlos **de uno en uno** y comprueba después de cada uno.
 
-Un array tiene tamaño fijo. `List` representa una secuencia, `Set` evita duplicados y `Map` asocia claves con valores.
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l06-p2-1" data-grupo="l06-p2"><span><strong>TODO 1.</strong> <code>totalMatriz</code> con dos bucles. Nivel 1.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l06-p2-2" data-grupo="l06-p2"><span><strong>TODO 2.</strong> <code>sinRepetidos</code> con un <code>TreeSet</code>. Nivel 3.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l06-p2-3" data-grupo="l06-p2"><span><strong>TODO 3.</strong> <code>puntosPorZona</code> con un <code>TreeMap</code>. Nivel 3.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l06-p2-4" data-grupo="l06-p2"><span><strong>TODO 4.</strong> <code>eliminarBajos</code> con un <code>Iterator</code>. Nivel 2.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l06-p2-5" data-grupo="l06-p2"><span><strong>TODO 5.</strong> <code>top3</code> con un stream. Niveles 5 y 6.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l06-p2-6" data-grupo="l06-p2"><span><strong>TODO 6.</strong> <code>codigoValido</code> con una expresión regular. Nivel 7.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l06-p2" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-```java
-List<String> nombres = new ArrayList<>(List.of("Ada", "Linus", "Ada"));
-Set<String> únicos = new LinkedHashSet<>(nombres);
-Map<String, Integer> visitas = new HashMap<>();
-visitas.merge("inicio", 1, Integer::sum);
-System.out.println(únicos + " " + visitas);
+</div>
+
+<div class="cla-unit-block" markdown="1">
+<span class="cla-unit-label">Paso 3 · 5 min</span>
+
+### Comprueba
+
+```text
+java comprobar/ComprobarInventario.java
 ```
 
-Elige la colección por el comportamiento que necesitas, no por costumbre. Si importa conservar orden, documenta esa decisión.
+Cuando todo esté bien, verás `PRUEBAS SUPERADAS: 6 / 6`.
 
-### Ejercicios de práctica · Arrays y colecciones
+<div class="cla-note cla-note--warning"><strong>Si sale [FALLO]</strong><p>Fíjate en el tipo que se pide: el TODO 3 debe devolver un <code>TreeMap</code> y el TODO 2, una lista ordenada. Con <code>ConcurrentModificationException</code>, repasa el nivel 2.</p></div>
 
-Realiza estos ejercicios antes de pasar al siguiente concepto. En todos los casos conserva el código y anota brevemente qué has comprobado.
+</div>
 
-**1. Aplicación directa.** Crea un ejemplo mínimo que te obligue a elegir estructuras para almacenar datos. Debes utilizar explícitamente array, `List`, `Set`, `Map` y operaciones básicas. Al final, muestra o documenta el resultado esperado y compáralo con el obtenido. **Entrega:** código fuente, salida obtenida y una tabla con al menos tres casos de prueba.
+<div class="cla-unit-block" markdown="1">
+<span class="cla-unit-label">Paso 4 · 5 min</span>
 
-**2. Variación controlada.** Parte del ejemplo anterior y cambia al menos dos datos, reglas o entradas. Explica qué partes del código necesitan modificarse y cuáles permanecen iguales gracias al concepto **Arrays y colecciones**. **Entrega:** versión inicial y versión modificada, más una lista de los cambios realizados y su efecto.
+### Ejecuta el inventario
 
-**3. Diagnóstico de errores.** Construye o recibe un ejemplo que falle por duplicados, orden, claves ausentes e índices. Localiza el problema, copia el mensaje o comportamiento observado, corrígelo y escribe una explicación breve de la causa. **Entrega:** código que falla, mensaje o comportamiento observado, código corregido y explicación de la causa.
-
-**4. Comparación de alternativas.** Resuelve el mismo problema de dos formas posibles dentro de **Arrays y colecciones**. Compara legibilidad, seguridad y facilidad de mantenimiento, e indica cuál elegirías para un proyecto de clase. **Entrega:** las dos soluciones funcionando y una comparación escrita de al menos tres criterios.
-
-**5. Mini integración.** Desarrolla un ejercicio pequeño basado en inventario, ranking o contador. Debe incluir entrada o datos de prueba, procesamiento, salida verificable y al menos tres casos que demuestren que la solución funciona. **Entrega:** solución completa, datos usados, salida esperada/real y una breve conclusión.
-
-## Genéricos e iteradores
-
-
-Los genéricos expresan el tipo de los elementos y evitan conversiones inseguras.
-
-```java
-public static <T> T primero(List<T> elementos) {
-  if (elementos.isEmpty()) throw new NoSuchElementException();
-  return elementos.get(0);
-}
-
-for (String nombre : nombres) {
-  System.out.println(nombre.toUpperCase());
-}
+```text
+java src/Hangar.java
 ```
 
-### Ejercicios de práctica · Genéricos e iteradores
+Resultado esperado:
 
-Realiza estos ejercicios antes de pasar al siguiente concepto. En todos los casos conserva el código y anota brevemente qué has comprobado.
-
-**1. Aplicación directa.** Crea un ejemplo mínimo que te obligue a trabajar con tipos parametrizados y recorridos seguros. Debes utilizar explícitamente `<T>`, `Iterator`, for-each y restricciones de tipo. Al final, muestra o documenta el resultado esperado y compáralo con el obtenido. **Entrega:** código fuente, salida obtenida y una tabla con al menos tres casos de prueba.
-
-**2. Variación controlada.** Parte del ejemplo anterior y cambia al menos dos datos, reglas o entradas. Explica qué partes del código necesitan modificarse y cuáles permanecen iguales gracias al concepto **Genéricos e iteradores**. **Entrega:** versión inicial y versión modificada, más una lista de los cambios realizados y su efecto.
-
-**3. Diagnóstico de errores.** Construye o recibe un ejemplo que falle por casts inseguros y modificación durante iteración. Localiza el problema, copia el mensaje o comportamiento observado, corrígelo y escribe una explicación breve de la causa. **Entrega:** código que falla, mensaje o comportamiento observado, código corregido y explicación de la causa.
-
-**4. Comparación de alternativas.** Resuelve el mismo problema de dos formas posibles dentro de **Genéricos e iteradores**. Compara legibilidad, seguridad y facilidad de mantenimiento, e indica cuál elegirías para un proyecto de clase. **Entrega:** las dos soluciones funcionando y una comparación escrita de al menos tres criterios.
-
-**5. Mini integración.** Desarrolla un ejercicio pequeño basado en una caja o repositorio genérico. Debe incluir entrada o datos de prueba, procesamiento, salida verificable y al menos tres casos que demuestren que la solución funciona. **Entrega:** solución completa, datos usados, salida esperada/real y una breve conclusión.
-
-## Operaciones y expresiones regulares
-
-
-Los streams permiten encadenar operaciones sin modificar la colección original:
-
-```java
-List<String> largos = nombres.stream()
-    .filter(nombre -> nombre.length() >= 4)
-    .map(String::toUpperCase)
-    .sorted()
-    .toList();
+```text
+Enemigos en el mapa: 6
+Pilotos: [Astra, Nova, Rayo]
+Por zona: {Luna=1980, Marte=2680}
+Top 3: [Nova, Rayo, Cometa]
+Quitados (menos de 500): 1 | quedan 4
+AP-2027: true | ap-27: false
 ```
 
-Para validar un código sencillo puedes usar `Pattern` y `Matcher`:
+**Caso de fallo.** En `eliminarBajos`, cambia el `Iterator` por un `for-each` con `registros.remove(r)` y ejecuta con un mínimo de 1000. Copia la excepción y explícala (nivel 2).
 
-```java
-boolean válido = Pattern.matches("[A-Z]{2}-\\d{4}", "AB-2026");
+</div>
+
+### Qué entregas
+
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l06-entrega-1" data-grupo="l06-entrega"><span>Tu archivo <code>Hangar.java</code>.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l06-entrega-2" data-grupo="l06-entrega"><span>La salida <code>PRUEBAS SUPERADAS: 6 / 6</code> (captura o copia).</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l06-entrega-3" data-grupo="l06-entrega"><span>La salida del programa.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l06-entrega-4" data-grupo="l06-entrega"><span>La excepción del caso de fallo y tu explicación.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l06-entrega" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
+
+### Cómo se evalúa
+
+Cada criterio vale 2 puntos: 2 si está conseguido, 1 si está en proceso y 0 si todavía no.
+
+| Criterio (CE) | Conseguido (2) | En proceso (1) | Todavía no (0) |
+|---|---|---|---|
+| Matrices (RA6.a) | Pasa el TODO 1 | Funciona solo con filas del mismo tamaño | No pasa |
+| Colecciones (RA6.b, c, e) | Pasan los TODO 2 y 3 | Pasa uno de los dos | No pasa ninguno |
+| Iteradores (RA6.d) | Pasa el TODO 4 con `Iterator` | Funciona, pero sin `Iterator` | No pasa |
+| Operaciones agregadas (RA6.j) | Pasa el TODO 5 con un stream | Funciona, pero con bucles | No pasa |
+| Expresiones regulares (RA6.g) | Pasa el TODO 6 | Valida, pero acepta casos incorrectos | No pasa |
+
+## Misión para casa · Exportar el hangar a XML
+{: #mision-para-casa }
+
+<div class="cla-badges"><span class="cla-badge cla-badge--strong">Entregable</span><span class="cla-badge">60 min en casa</span><span class="cla-badge">Práctica guiada terminada</span></div>
+
+Convierte el fichero `partidas.csv` en un documento XML y comprueba los datos leyendo el XML.
+
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l06-casa-1" data-grupo="l06-casa"><span>Crea <code>partidas.csv</code> con la cabecera <code>piloto;zona;puntos</code> y tres partidas.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l06-casa-2" data-grupo="l06-casa"><span>Crea <code>Exportar.java</code> con un <code>record Partida</code> y un método que lea el CSV, saltando la cabecera, y devuelva una <code>List&lt;Partida&gt;</code>.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l06-casa-3" data-grupo="l06-casa"><span>Crea <code>partidas.xml</code> con DOM: un elemento <code>partida</code> por línea, con los atributos <code>piloto</code> y <code>zona</code> y los puntos como texto.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l06-casa-4" data-grupo="l06-casa"><span>Lee el XML que has creado y suma los puntos de Marte. Con un stream sobre la lista, muestra el mejor piloto.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l06-casa-5" data-grupo="l06-casa"><span>Añade Javadoc y completa el README.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l06-casa" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
+
+Resultado esperado:
+
+```text
+Exportadas: 3
+Puntos en Marte segun el XML: 2680
+Mejor piloto: Nova
 ```
 
-### Ejercicios de práctica · Operaciones y expresiones regulares
+<details markdown="1">
+<summary>Plantilla del README</summary>
 
-Realiza estos ejercicios antes de pasar al siguiente concepto. En todos los casos conserva el código y anota brevemente qué has comprobado.
+```markdown
+# Exportar el hangar a XML · ASTRO PÍXEL
 
-**1. Aplicación directa.** Crea un ejemplo mínimo que te obligue a procesar colecciones con streams y validar texto. Debes utilizar explícitamente `filter`, `map`, `sorted`, collectors, `Pattern` y `Matcher`. Al final, muestra o documenta el resultado esperado y compáralo con el obtenido. **Entrega:** código fuente, salida obtenida y una tabla con al menos tres casos de prueba.
+## Cómo se ejecuta
+(Comandos que has usado.)
 
-**2. Variación controlada.** Parte del ejemplo anterior y cambia al menos dos datos, reglas o entradas. Explica qué partes del código necesitan modificarse y cuáles permanecen iguales gracias al concepto **Operaciones y expresiones regulares**. **Entrega:** versión inicial y versión modificada, más una lista de los cambios realizados y su efecto.
+## Ficheros
+- partidas.csv: (qué contiene)
+- partidas.xml: (pega aquí el XML generado)
 
-**3. Diagnóstico de errores.** Construye o recibe un ejemplo que falle por pipelines mal ordenados y regex demasiado amplias. Localiza el problema, copia el mensaje o comportamiento observado, corrígelo y escribe una explicación breve de la causa. **Entrega:** código que falla, mensaje o comportamiento observado, código corregido y explicación de la causa.
+## Pruebas
+| Cambio en el CSV | Qué espero | Qué sale |
+|---|---|---|
+| El de ejemplo | 2680 en Marte | |
+| Añado una partida en Marte con 100 | 2780 | |
+```
 
-**4. Comparación de alternativas.** Resuelve el mismo problema de dos formas posibles dentro de **Operaciones y expresiones regulares**. Compara legibilidad, seguridad y facilidad de mantenimiento, e indica cuál elegirías para un proyecto de clase. **Entrega:** las dos soluciones funcionando y una comparación escrita de al menos tres criterios.
+</details>
 
-**5. Mini integración.** Desarrolla un ejercicio pequeño basado en estadísticas o validación masiva. Debe incluir entrada o datos de prueba, procesamiento, salida verificable y al menos tres casos que demuestren que la solución funciona. **Entrega:** solución completa, datos usados, salida esperada/real y una breve conclusión.
-
-## Ejercicios
-
-1. Calcula máximos, mínimos y medias de un array.
-2. Elimina duplicados conservando el orden de entrada.
-3. Cuenta palabras con un `Map`.
-4. Agrupa alumnos por curso usando streams.
-5. Valida códigos postales y matrículas con regex.
-6. Lee un JSON o XML de prueba y transforma sus datos en objetos.
-
-## Refuerzo práctico
-
-### Ejemplo guiado
-
-Parte de una lista de notas: calcula media, filtra aprobados y genera otra lista transformada con Stream.
-
-### Ejercicio propuesto
-
-Crea un contador de palabras con `Map` y unas estadísticas de notas con List/Set/Stream.
-
-## Tarea para casa
-
-Crea estadísticas de notas utilizando `List`, `Map` y Stream: media, máximo, mínimo, aprobados y distribución por calificación.
-
-### Entrega mínima
-
-- Código fuente compilable.
-- Un `README.md` breve con instrucciones de ejecución.
-- Tres casos de prueba manuales y el resultado esperado.
+**Entrega mínima:** `Exportar.java`, `partidas.csv`, `partidas.xml` generado y el README.
 
 ## Autoevaluación
+{: #autoevaluacion }
 
-Responde antes de desplegar la solución.
+Responde antes de abrir la respuesta. No hay límite de tiempo.
 
-### 1. ¿Qué estructura expresa mejor la consulta de existencias por código único?
+### 1. ¿Qué colección usarías para guardar el récord de cada piloto y buscarlo por su nombre?
 
-- A) Map<String, Integer>
-- B) Set<Integer>
-- C) List<Integer> sin códigos
-- D) Map<Integer, String> con cantidades como clave
-
-<details>
-<summary>Ver respuesta</summary>
-
-<p><strong>Respuesta correcta: A.</strong> Un mapa de código a cantidad permite localizar el valor por su clave única.</p>
-
-</details>
-
-### 2. ¿Qué colección se usa cuando quieres unicidad de elementos?
-
-- A) Scanner
-- B) List obligatoriamente
-- C) Set
-- D) String
-
-<details>
-<summary>Ver respuesta</summary>
-
-<p><strong>Respuesta correcta: C.</strong> Set no admite duplicados según igualdad.</p>
-
-</details>
-
-### 3. ¿Qué estructura representa pares clave-valor?
-
-- A) Map
+- A) List
 - B) Set
-- C) Array primitivo
-- D) List
+- C) Map
+- D) Deque
 
-<details>
+<details markdown="1">
 <summary>Ver respuesta</summary>
 
-<p><strong>Respuesta correcta: A.</strong> Map asocia claves con valores.</p>
+**Respuesta correcta: C.** Un Map asocia cada clave (el nombre) con su valor (el récord) y busca por la clave.
 
 </details>
 
-### 4. ¿Qué hace filter en un Stream?
+### 2. ¿Qué pasa si borras elementos de una ArrayList dentro de un for-each que la recorre?
 
-- A) Cierra la JVM
-- B) Conserva elementos que cumplen un predicado
-- C) Ordena siempre
-- D) Transforma cada elemento
+- A) Funciona siempre
+- B) Puede lanzar ConcurrentModificationException
+- C) No compila
+- D) Borra todos los elementos
 
-<details>
+<details markdown="1">
 <summary>Ver respuesta</summary>
 
-<p><strong>Respuesta correcta: B.</strong> filter selecciona elementos.</p>
+**Respuesta correcta: B.** La lista detecta que ha cambiado mientras se recorría. Usa un Iterator con remove() o removeIf.
 
 </details>
 
-### 5. ¿Qué hace map en un Stream?
+### 3. ¿Qué indica &lt;T extends Comparable&lt;T&gt;&gt; en un método genérico?
 
-- A) Abre un fichero
-- B) Crea una interfaz
-- C) Elimina duplicados siempre
-- D) Transforma elementos
+- A) Que T debe ser un número
+- B) Que T debe poder compararse con compareTo
+- C) Que T hereda de List
+- D) Que el método devuelve un Comparable
 
-<details>
+<details markdown="1">
 <summary>Ver respuesta</summary>
 
-<p><strong>Respuesta correcta: D.</strong> map aplica una función y produce otro flujo de valores.</p>
+**Respuesta correcta: B.** Es un límite: el método solo acepta tipos comparables porque necesita compareTo.
 
 </details>
 
-## Ejercicios propuestos
+### 4. ¿Qué devuelve partidas.stream().filter(p -&gt; p.puntos() &gt; 5000).findFirst() si ninguna partida llega a 5000?
 
-1. Implementa un contador de palabras con `Map<String,Integer>`.
-2. Elimina duplicados de una lista usando un `Set` y analiza qué información se pierde.
-3. A partir de una lista de notas, usa streams para filtrar aprobados, ordenar y obtener estadísticas.
+- A) null
+- B) Un Optional vacío
+- C) Lanza una excepción
+- D) La primera partida
 
-## Ejercicios de repaso de la lección
+<details markdown="1">
+<summary>Ver respuesta</summary>
 
-Realiza estos retos después de completar los ejercicios de práctica. Cada concepto de la lección dispone de cinco ejercicios de repaso más autónomos.
+**Respuesta correcta: B.** findFirst devuelve un Optional, que puede estar vacío. Se trata con orElse o isPresent.
 
-### Arrays y colecciones
+</details>
 
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible elegir estructuras para almacenar datos. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
+### 5. ¿Qué textos encajan con matches("[A-Z]{2}-\\d{4}")?
 
-**2. Cambio de dominio.** Aplica **Arrays y colecciones** a un contexto distinto del explicado en clase, por ejemplo inventario, ranking o contador. Usa array, `List`, `Set`, `Map` y operaciones básicas y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
+- A) AP-2027
+- B) ap-2027
+- C) AP-27
+- D) AP-2027X
 
-**3. Integración con contenidos anteriores.** Combina **Arrays y colecciones** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
+<details markdown="1">
+<summary>Ver respuesta</summary>
 
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con duplicados, orden, claves ausentes e índices. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
+**Respuesta correcta: A.** Hacen falta exactamente dos mayúsculas, un guion y cuatro cifras, y matches exige que encaje el texto entero.
 
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Arrays y colecciones**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
+</details>
 
-### Genéricos e iteradores
+## Qué debes recordar
+{: #que-debes-recordar }
 
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible trabajar con tipos parametrizados y recorridos seguros. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
+<div class="cla-project-box" markdown="1">
 
-**2. Cambio de dominio.** Aplica **Genéricos e iteradores** a un contexto distinto del explicado en clase, por ejemplo una caja o repositorio genérico. Usa `<T>`, `Iterator`, for-each y restricciones de tipo y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
+1. Una **matriz** es un array de arrays (`mapa[fila][col]`); la clase **`Arrays`** muestra, ordena, busca y rellena.
+2. `List` (orden, repetidos), `Set` (sin repetidos), `Map` (clave → valor) y `Deque` (cola o pila). Para borrar mientras recorres, **`Iterator`**.
+3. Con **genéricos** (`Caja<T>`, `<T> T ultimo(...)`) el código sirve para cualquier tipo y el compilador comprueba los tipos.
+4. Las **lambdas** (`p -> ...`) y referencias a métodos (`Piloto::puntos`) alimentan a `Comparator` y a los **streams**: `filter`, `map`, `sorted`, `toList`, `sum`, `groupingBy`. Un `Optional` puede estar vacío.
+5. Las **expresiones regulares** validan y buscan texto. **XML** se trata con DOM, en el JDK; **JSON**, con librerías como Jackson.
 
-**3. Integración con contenidos anteriores.** Combina **Genéricos e iteradores** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
+</div>
 
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con casts inseguros y modificación durante iteración. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
+<div class="cla-glosario">
+  <span class="cla-glosario-icono" aria-hidden="true">Aa</span>
+  <div>
+    <strong>¿Te atasca alguna palabra?</strong>
+    <p>El glosario la explica en una frase, con un ejemplo del juego. Estas son las palabras clave de la lección:</p>
+    <div class="cla-glosario-chips"><a href="{{ '/java/glosario/' | relative_url }}#matriz">matriz</a><a href="{{ '/java/glosario/' | relative_url }}#arrays">Arrays</a><a href="{{ '/java/glosario/' | relative_url }}#lista">lista</a><a href="{{ '/java/glosario/' | relative_url }}#iterador">iterador</a><a href="{{ '/java/glosario/' | relative_url }}#coleccion">colección</a><a href="{{ '/java/glosario/' | relative_url }}#map">Map</a><a href="{{ '/java/glosario/' | relative_url }}#generico">genérico</a><a href="{{ '/java/glosario/' | relative_url }}#enum">enum</a><a href="{{ '/java/glosario/' | relative_url }}#lambda">lambda</a><a href="{{ '/java/glosario/' | relative_url }}#stream">stream</a><a href="{{ '/java/glosario/' | relative_url }}#operacion-agregada">operación agregada</a><a href="{{ '/java/glosario/' | relative_url }}#expresion-regular">expresión regular</a><a href="{{ '/java/glosario/' | relative_url }}#formato-de-intercambio">formato de intercambio</a><a href="{{ '/java/glosario/' | relative_url }}#dom">DOM</a></div>
+    <a class="cla-glosario-boton" href="{{ '/java/glosario/' | relative_url }}">Abrir el glosario completo →</a>
+  </div>
+</div>
 
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Genéricos e iteradores**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
+**Antes de la lección 07:**
 
-### Operaciones y expresiones regulares
+<ul class="cla-checklist">
+  <li><label><input type="checkbox" data-progreso="l06-final-1" data-grupo="l06-final"><span>He completado los 8 niveles.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l06-final-2" data-grupo="l06-final"><span>He terminado la práctica guiada con 6 de 6 pruebas superadas.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l06-final-3" data-grupo="l06-final"><span>He entregado la misión para casa.</span></label></li>
+  <li><label><input type="checkbox" data-progreso="l06-final-4" data-grupo="l06-final"><span>He hecho la autoevaluación.</span></label></li>
+</ul>
+<p class="cla-progress" data-progreso-para="l06-final" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-**1. Desde cero.** Sin copiar el ejemplo de los apuntes, crea una solución nueva donde sea imprescindible procesar colecciones con streams y validar texto. Antes de programar, escribe en 3–5 líneas el plan y después verificalo con al menos cuatro casos. **Entrega:** planteamiento previo, solución completa y cuatro pruebas con resultado esperado y real.
+<details markdown="1">
+<summary>Ampliación opcional: retos para quien termine antes</summary>
 
-**2. Cambio de dominio.** Aplica **Operaciones y expresiones regulares** a un contexto distinto del explicado en clase, por ejemplo estadísticas o validación masiva. Usa `filter`, `map`, `sorted`, collectors, `Pattern` y `Matcher` y documenta qué decisiones has tenido que adaptar. **Entrega:** código, descripción del nuevo dominio y explicación de cómo adaptaste el concepto.
+1. **Mapa del radar.** Coloca 5 enemigos al azar en una matriz de 8 × 8 con `Random` y muéstrala.
+2. **Récords por piloto.** Lee `records.txt` de la lección 05 en un `Map<String, List<Integer>>` y muestra la mejor marca de cada piloto con streams.
+3. **JSON de verdad.** Crea un proyecto Maven con Jackson y guarda el inventario del hangar en `hangar.json`.
 
-**3. Integración con contenidos anteriores.** Combina **Operaciones y expresiones regulares** con al menos dos conceptos estudiados previamente. La solución debe tener varias operaciones o pasos, no un único `println`, y debe mostrar claramente dónde interviene cada concepto. **Entrega:** solución integrada y un esquema o comentario que identifique claramente los conceptos combinados.
+</details>
 
-**4. Casos límite y robustez.** Diseña cinco casos de prueba que incluyan situaciones normales y problemas relacionados con pipelines mal ordenados y regex demasiado amplias. Ejecuta todos, anota resultado esperado/real y corrige la implementación si alguno falla. **Entrega:** tabla de cinco casos límite con resultado esperado/real y las correcciones realizadas.
+## Para el profesorado
+{: #para-el-profesorado }
 
-**5. Refactorización y explicación.** Parte de una solución funcional pero poco clara para **Operaciones y expresiones regulares**, reorganízala para mejorar nombres, responsabilidades y legibilidad. Entrega versión antes/después y justifica al menos tres cambios. **Entrega:** versión antes/después y justificación de al menos tres decisiones de refactorización.
+<details markdown="1">
+<summary>Criterios de evaluación de la programación que cubre la lección</summary>
 
-## Actividades principales de la lección
+| Parte | Criterios | Evidencia |
+|---|---|---|
+| Nivel 1 · Matrices y la clase Arrays | RA6.a, RA6.b | Ejercicios básicos y estándar |
+| Nivel 2 · Listas: ArrayList e Iterator | RA6.c, RA6.d | Ejercicios básicos y estándar |
+| Nivel 3 · Set, Map y Deque: elegir la colección | RA6.b, RA6.e | Ejercicios básicos y estándar |
+| Nivel 4 · Clases y métodos genéricos | RA6.f | Ejercicios básicos y estándar |
+| Nivel 5 · enum, lambdas y Comparator | RA6.b, RA6.e, RA6.j | Ejercicios básicos y estándar |
+| Nivel 6 · Streams: operaciones agregadas | RA6.j | Ejercicios básicos y estándar |
+| Nivel 7 · Expresiones regulares | RA6.g | Ejercicios básicos y estándar |
+| Nivel 8 · Leer y modificar XML y JSON | RA6.h, RA6.i | Ejercicios básicos y estándar |
+| Práctica guiada · Inventario del hangar | RA6.a, b, c, d, e, g, j | Comprobador 6/6, salida y caso de fallo explicado |
+| Misión para casa · Exportar el hangar a XML | RA6.c, h, i, j | Código, CSV, XML generado y README |
 
-### Actividad 1 · Lista de tareas
+La lección cubre los 10 CE del RA6 (3.ª evaluación, aunque puede empezarse en la 2.ª). Las clases genéricas (RA6.f) se practican en los ejercicios del nivel 4.
+El ejemplo de JSON con Jackson no se ha podido ejecutar al preparar el material, porque no había conexión para descargar la librería. Se ha compilado con un sustituto mínimo de la API de Jackson. El ejemplo de XML usa solo clases del JDK y sí está ejecutado.
+Las soluciones de la práctica y de la misión están en la carpeta `docente/`, que no debe publicarse.
 
-**Modalidad:** clase · **Tiempo orientativo:** 35–45 minutos
+</details>
 
-**Objetivo:** practicar las operaciones básicas de `List`.
-
-Implementa una lista de tareas con opciones para añadir, listar, buscar y eliminar. Evita posiciones inválidas y muestra siempre el estado actualizado de la colección.
-
-**Comprobación:** prueba tareas duplicadas y explica si la colección elegida las permite.
-
-### Actividad 2 · Contador de palabras
-
-**Modalidad:** clase · **Tiempo orientativo:** 45–55 minutos
-
-**Objetivo:** entender la diferencia entre `Set` y `Map`.
-
-Dado un texto, crea un `Set<String>` con sus palabras únicas y un `Map<String,Integer>` con el número de apariciones de cada palabra. Normaliza mayúsculas/minúsculas antes de contar.
-
-**Comprobación:** explica qué información proporciona el `Map` que no puede proporcionar el `Set` por sí solo.
-
-### Actividad 3 · Estadísticas de alumnos con Streams
-
-**Modalidad:** casa · **Tiempo orientativo:** 75–90 minutos
-
-**Objetivo:** usar colecciones y streams en un problema completo.
-
-A partir de una lista de alumnos con nombre y nota, obtiene:
-
-- alumnos aprobados;
-- nombres en mayúsculas;
-- alumnos ordenados por nota;
-- media de la clase;
-- mejor nota.
-
-**Entrega:** una versión funcional y una explicación breve de qué hace cada etapa del pipeline de streams.
-
-<div class="cla-lesson-nav"><a href="/java/leccion05/">← 05 · Entrada y salida</a><a href="/java/leccion07/">07 · Herencia e interfaces →</a></div>
+<div class="cla-lesson-nav"><a href="{{ '/java/leccion05/' | relative_url }}">← 05 · Entrada y salida</a><a href="{{ '/java/leccion07/' | relative_url }}">07 · Herencia e interfaces →</a></div>
