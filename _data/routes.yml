@@ -19,38 +19,339 @@ java:
     number: '01'
     title: Introducción a Java
     url: /java/leccion01/
+    sublessons:
+    - id: 01-java-jdk-y-jvm
+      number: '01'
+      title: "Java, el JDK y la JVM"
+      url: /java/leccion01/01-java-jdk-y-jvm/
+    - id: 02-instalar-y-comprobar-el-jdk
+      number: '02'
+      title: "Instalar y comprobar el JDK"
+      url: /java/leccion01/02-instalar-y-comprobar-el-jdk/
+    - id: 03-anatomia-de-misionmarte-java
+      number: '03'
+      title: "Anatomía de MisionMarte.java"
+      url: /java/leccion01/03-anatomia-de-misionmarte-java/
+    - id: 04-compilar-y-ejecutar
+      number: '04'
+      title: "Compilar y ejecutar"
+      url: /java/leccion01/04-compilar-y-ejecutar/
+    - id: 05-bytecode-y-portabilidad
+      number: '05'
+      title: "Bytecode y portabilidad"
+      url: /java/leccion01/05-bytecode-y-portabilidad/
+    - id: 06-comentarios-y-javadoc
+      number: '06'
+      title: "Comentarios y Javadoc"
+      url: /java/leccion01/06-comentarios-y-javadoc/
+    - id: 07-diagnosticar-errores
+      number: '07'
+      title: "Diagnosticar errores"
+      url: /java/leccion01/07-diagnosticar-errores/
+    - id: 08-proyectos-en-el-ide-y-maven
+      number: '08'
+      title: "Proyectos en el IDE y con Maven"
+      url: /java/leccion01/08-proyectos-en-el-ide-y-maven/
   - id: leccion02
     number: '02'
     title: Fundamentos de Java
     url: /java/leccion02/
+    sublessons:
+    - id: 09-variables-y-tipos-primitivos
+      number: '01'
+      title: "Variables y tipos primitivos"
+      url: /java/leccion02/09-variables-y-tipos-primitivos/
+    - id: 10-literales-constantes-y-var
+      number: '02'
+      title: "Literales, constantes y var"
+      url: /java/leccion02/10-literales-constantes-y-var/
+    - id: 11-operadores-y-expresiones
+      number: '03'
+      title: "Operadores y expresiones"
+      url: /java/leccion02/11-operadores-y-expresiones/
+    - id: 12-conversiones-de-tipo
+      number: '04'
+      title: "Conversiones de tipo"
+      url: /java/leccion02/12-conversiones-de-tipo/
+    - id: 13-leer-datos-con-scanner
+      number: '05'
+      title: "Leer datos con Scanner"
+      url: /java/leccion02/13-leer-datos-con-scanner/
+    - id: 14-textos-string-y-stringbuilder
+      number: '06'
+      title: "Textos: String y StringBuilder"
+      url: /java/leccion02/14-textos-string-y-stringbuilder/
+    - id: 15-clases-de-la-biblioteca
+      number: '07'
+      title: "Clases de la biblioteca: Math, Random y LocalDate"
+      url: /java/leccion02/15-clases-de-la-biblioteca/
+    - id: 16-metodos-parametros-y-retorno
+      number: '08'
+      title: "Métodos: parámetros y retorno"
+      url: /java/leccion02/16-metodos-parametros-y-retorno/
   - id: leccion03
     number: '03'
     title: Estructuras de control
     url: /java/leccion03/
+    sublessons:
+    - id: 17-decidir-con-if
+      number: '01'
+      title: "Decidir con if, else if y else"
+      url: /java/leccion03/17-decidir-con-if/
+    - id: 18-elegir-con-switch
+      number: '02'
+      title: "Elegir con switch"
+      url: /java/leccion03/18-elegir-con-switch/
+    - id: 19-repetir-con-while-y-do-while
+      number: '03'
+      title: "Repetir con while y do-while"
+      url: /java/leccion03/19-repetir-con-while-y-do-while/
+    - id: 20-arrays-for-y-for-each
+      number: '04'
+      title: "Arrays, for y for-each"
+      url: /java/leccion03/20-arrays-for-y-for-each/
+    - id: 21-break-continue-y-bucles-anidados
+      number: '05'
+      title: "break, continue y bucles anidados"
+      url: /java/leccion03/21-break-continue-y-bucles-anidados/
+    - id: 22-capturar-excepciones
+      number: '06'
+      title: "Capturar excepciones: try, catch y finally"
+      url: /java/leccion03/22-capturar-excepciones/
+    - id: 23-lanzar-y-crear-excepciones
+      number: '07'
+      title: "Lanzar y crear excepciones"
+      url: /java/leccion03/23-lanzar-y-crear-excepciones/
+    - id: 24-probar-y-depurar
+      number: '08'
+      title: "Probar y depurar: assert, depurador y JUnit"
+      url: /java/leccion03/24-probar-y-depurar/
   - id: leccion04
     number: '04'
     title: Organización de clases
     url: /java/leccion04/
+    sublessons:
+    - id: 29-clases-objetos-y-estado
+      number: '01'
+      title: "Clases, objetos y estado"
+      url: /java/leccion04/29-clases-objetos-y-estado/
+    - id: 30-constructores-y-metodos
+      number: '02'
+      title: "Constructores y métodos"
+      url: /java/leccion04/30-constructores-y-metodos/
+    - id: 31-encapsulacion-y-validacion
+      number: '03'
+      title: "Getters, setters y validación"
+      url: /java/leccion04/31-encapsulacion-y-validacion/
+    - id: tostring-equals-y-hashcode
+      number: '04'
+      title: "toString, equals y hashCode"
+      url: /java/leccion04/tostring-equals-y-hashcode/
+    - id: 32-paquetes-visibilidad-e-importaciones
+      number: '05'
+      title: "Paquetes, visibilidad e importaciones"
+      url: /java/leccion04/32-paquetes-visibilidad-e-importaciones/
+    - id: 33-metodos-estaticos-y-de-instancia
+      number: '06'
+      title: "Métodos estáticos y de instancia"
+      url: /java/leccion04/33-metodos-estaticos-y-de-instancia/
+    - id: 34-composicion-entre-objetos
+      number: '07'
+      title: "Composición entre objetos"
+      url: /java/leccion04/34-composicion-entre-objetos/
+    - id: herencia-simple
+      number: '08'
+      title: "Herencia simple"
+      url: /java/leccion04/herencia-simple/
+    - id: 35-crear-y-consumir-un-jar
+      number: '09'
+      title: "Crear y consumir un JAR"
+      url: /java/leccion04/35-crear-y-consumir-un-jar/
   - id: leccion05
     number: '05'
     title: Entrada y salida
     url: /java/leccion05/
+    sublessons:
+    - id: 36-consola-con-formato
+      number: '01'
+      title: "La consola con formato: printf"
+      url: /java/leccion05/36-consola-con-formato/
+    - id: 37-ficheros-con-path-y-files
+      number: '02'
+      title: "Ficheros de texto con Path y Files"
+      url: /java/leccion05/37-ficheros-con-path-y-files/
+    - id: 38-leer-y-escribir-linea-a-linea
+      number: '03'
+      title: "Leer y escribir línea a línea"
+      url: /java/leccion05/38-leer-y-escribir-linea-a-linea/
+    - id: 39-ficheros-binarios
+      number: '04'
+      title: "Ficheros binarios"
+      url: /java/leccion05/39-ficheros-binarios/
+    - id: 40-acceso-aleatorio
+      number: '05'
+      title: "Acceso aleatorio con RandomAccessFile"
+      url: /java/leccion05/40-acceso-aleatorio/
+    - id: 41-serializar-objetos
+      number: '06'
+      title: "Guardar objetos: serialización"
+      url: /java/leccion05/41-serializar-objetos/
+    - id: 42-crear-una-ventana-javafx
+      number: '07'
+      title: "Crear una ventana con JavaFX y Scene Builder"
+      url: /java/leccion05/42-crear-una-ventana-javafx/
+    - id: 43-controladores-de-eventos
+      number: '08'
+      title: "Controladores de eventos"
+      url: /java/leccion05/43-controladores-de-eventos/
   - id: leccion06
     number: '06'
     title: Colecciones y tipos avanzados
     url: /java/leccion06/
+    sublessons:
+    - id: 44-matrices-y-arrays
+      number: '01'
+      title: "Matrices y la clase Arrays"
+      url: /java/leccion06/44-matrices-y-arrays/
+    - id: 45-listas-e-iteradores
+      number: '02'
+      title: "Listas: ArrayList e Iterator"
+      url: /java/leccion06/45-listas-e-iteradores/
+    - id: 46-elegir-entre-list-set-y-map
+      number: '03'
+      title: "Set, Map y Deque: elegir la colección"
+      url: /java/leccion06/46-elegir-entre-list-set-y-map/
+    - id: 47-clases-y-metodos-genericos
+      number: '04'
+      title: "Clases y métodos genéricos"
+      url: /java/leccion06/47-clases-y-metodos-genericos/
+    - id: 48-enum-lambdas-y-comparator
+      number: '05'
+      title: "enum, lambdas y Comparator"
+      url: /java/leccion06/48-enum-lambdas-y-comparator/
+    - id: 49-streams-y-operaciones-agregadas
+      number: '06'
+      title: "Streams: operaciones agregadas"
+      url: /java/leccion06/49-streams-y-operaciones-agregadas/
+    - id: 50-expresiones-regulares
+      number: '07'
+      title: "Expresiones regulares"
+      url: /java/leccion06/50-expresiones-regulares/
+    - id: 51-leer-y-modificar-xml-y-json
+      number: '08'
+      title: "Leer y modificar XML y JSON"
+      url: /java/leccion06/51-leer-y-modificar-xml-y-json/
   - id: leccion07
     number: '07'
     title: Herencia e interfaces
     url: /java/leccion07/
+    sublessons:
+    - id: 52-superclase-y-subclases
+      number: '01'
+      title: "Jerarquías: superclase y subclases"
+      url: /java/leccion07/52-superclase-y-subclases/
+    - id: 53-constructores-y-super
+      number: '02'
+      title: "Constructores en la herencia"
+      url: /java/leccion07/53-constructores-y-super/
+    - id: 54-sobrescritura-y-polimorfismo
+      number: '03'
+      title: "Sobrescritura y polimorfismo"
+      url: /java/leccion07/54-sobrescritura-y-polimorfismo/
+    - id: 55-abstract-final-y-sealed
+      number: '04'
+      title: "abstract, final y sealed"
+      url: /java/leccion07/55-abstract-final-y-sealed/
+    - id: 56-interfaces-como-contratos
+      number: '05'
+      title: "Interfaces como contratos"
+      url: /java/leccion07/56-interfaces-como-contratos/
+    - id: 57-patrones-con-switch-e-instanceof
+      number: '06'
+      title: "Patrones con switch e instanceof"
+      url: /java/leccion07/57-patrones-con-switch-e-instanceof/
+    - id: 58-herencia-o-composicion
+      number: '07'
+      title: "Herencia o composición"
+      url: /java/leccion07/58-herencia-o-composicion/
+    - id: 59-probar-y-documentar-una-jerarquia
+      number: '08'
+      title: "Probar y documentar una jerarquía"
+      url: /java/leccion07/59-probar-y-documentar-una-jerarquia/
   - id: leccion08
     number: '08'
     title: Persistencia en Base de Datos
     url: /java/leccion08/
+    sublessons:
+    - id: 60-tablas-claves-y-sql
+      number: '01'
+      title: "Tablas, claves y SQL"
+      url: /java/leccion08/60-tablas-claves-y-sql/
+    - id: 61-conectar-java-con-sqlite
+      number: '02'
+      title: "Conectar Java con SQLite"
+      url: /java/leccion08/61-conectar-java-con-sqlite/
+    - id: 62-insertar-con-preparedstatement
+      number: '03'
+      title: "Guardar datos con PreparedStatement"
+      url: /java/leccion08/62-insertar-con-preparedstatement/
+    - id: 63-consultar-con-resultset
+      number: '04'
+      title: "Consultar y mostrar datos: ResultSet"
+      url: /java/leccion08/63-consultar-con-resultset/
+    - id: 64-modificar-y-borrar
+      number: '05'
+      title: "Modificar y borrar datos"
+      url: /java/leccion08/64-modificar-y-borrar/
+    - id: 65-inyeccion-sql-y-restricciones
+      number: '06'
+      title: "Inyección SQL e integridad"
+      url: /java/leccion08/65-inyeccion-sql-y-restricciones/
+    - id: 66-encapsular-el-acceso-en-un-dao
+      number: '07'
+      title: "Encapsular el acceso en un DAO"
+      url: /java/leccion08/66-encapsular-el-acceso-en-un-dao/
+    - id: 67-confirmar-y-revertir-transacciones
+      number: '08'
+      title: "Transacciones: commit y rollback"
+      url: /java/leccion08/67-confirmar-y-revertir-transacciones/
   - id: leccion09
     number: '09'
     title: Persistencia y consultas avanzadas
     url: /java/leccion09/
+    sublessons:
+    - id: 68-bases-de-datos-orientadas-a-objetos
+      number: '01'
+      title: "Bases de datos orientadas a objetos"
+      url: /java/leccion09/68-bases-de-datos-orientadas-a-objetos/
+    - id: 69-instalar-objectdb-y-crear-la-base
+      number: '02'
+      title: "Instalar ObjectDB y crear la base de datos"
+      url: /java/leccion09/69-instalar-objectdb-y-crear-la-base/
+    - id: 70-guardar-objetos-con-persist
+      number: '03'
+      title: "Guardar objetos: @Entity y persist"
+      url: /java/leccion09/70-guardar-objetos-con-persist/
+    - id: 71-buscar-por-identidad-y-consulta
+      number: '04'
+      title: "Recuperar objetos: find y JPQL"
+      url: /java/leccion09/71-buscar-por-identidad-y-consulta/
+    - id: 72-actualizar-revertir-y-borrar
+      number: '05'
+      title: "Actualizar, borrar y revertir"
+      url: /java/leccion09/72-actualizar-revertir-y-borrar/
+    - id: 73-tipos-estructurados-y-compuestos
+      number: '06'
+      title: "Tipos estructurados: @Embeddable y enum"
+      url: /java/leccion09/73-tipos-estructurados-y-compuestos/
+    - id: 74-guardar-objetos-relacionados
+      number: '07'
+      title: "Objetos relacionados: @OneToMany y @ManyToOne"
+      url: /java/leccion09/74-guardar-objetos-relacionados/
+    - id: 75-cerrar-y-reabrir-para-verificar
+      number: '08'
+      title: "Cerrar, reabrir y verificar"
+      url: /java/leccion09/75-cerrar-y-reabrir-para-verificar/
 spring:
   group: backend-datos
   title: Spring y Spring Boot
