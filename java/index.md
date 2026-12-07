@@ -49,7 +49,7 @@ permalink: /java/
 
 ## Lecciones
 
-### 1.ª evaluación
+### 1.ª Parte
 
 <div class="cla-content-map">
   <a href="{{ '/java/leccion01/' | relative_url }}"><span aria-hidden="true">01</span><strong>Introducción a Java</strong><em>8 niveles · 5 sesiones · práctica: Pantalla de arranque</em></a>
@@ -57,7 +57,7 @@ permalink: /java/
   <a href="{{ '/java/leccion03/' | relative_url }}"><span aria-hidden="true">03</span><strong>Estructuras de control</strong><em>8 niveles · 5 sesiones · práctica: Clasificación de la recreativa</em></a>
 </div>
 
-### 2.ª evaluación
+### 2.ª Parte
 
 <div class="cla-content-map">
   <a href="{{ '/java/leccion04/' | relative_url }}"><span aria-hidden="true">04</span><strong>Organización de clases</strong><em>9 niveles · 6 sesiones · práctica: Hangar de naves</em></a>
@@ -65,12 +65,12 @@ permalink: /java/
   <a href="{{ '/java/leccion06/' | relative_url }}"><span aria-hidden="true">06</span><strong>Colecciones y tipos avanzados</strong><em>8 niveles · 5 sesiones · práctica: Inventario del hangar</em></a>
 </div>
 
-### 3.ª evaluación
+### 3.ª Parte
 
 <div class="cla-content-map">
   <a href="{{ '/java/leccion07/' | relative_url }}"><span aria-hidden="true">07</span><strong>Herencia e interfaces</strong><em>8 niveles · 5 sesiones · práctica: Flota de enemigos</em></a>
-  <a href="{{ '/java/leccion08/' | relative_url }}"><span aria-hidden="true">08</span><strong>Persistencia en Base de Datos</strong><em>8 niveles · 5 sesiones · práctica: Base de datos del hangar · pendiente de probar en el aula</em></a>
-  <a href="{{ '/java/leccion09/' | relative_url }}"><span aria-hidden="true">09</span><strong>Persistencia y consultas avanzadas</strong><em>8 niveles · 5 sesiones · práctica: Hangar de objetos · pendiente de probar en el aula</em></a>
+  <a href="{{ '/java/leccion08/' | relative_url }}"><span aria-hidden="true">08</span><strong>Persistencia en Base de Datos</strong><em>8 niveles · 5 sesiones · práctica: Base de datos del hangar · Desarrollo paso a paso</em></a>
+  <a href="{{ '/java/leccion09/' | relative_url }}"><span aria-hidden="true">09</span><strong>Persistencia y consultas avanzadas</strong><em>8 niveles · 5 sesiones · práctica: Hangar de objetos · Desarrollo paso a paso</em></a>
 </div>
 
 {% if route and route.technologies and site.data.technologies %}
@@ -111,22 +111,6 @@ permalink: /java/
 4. Haz los **3 ejercicios básicos** antes de abrir las soluciones y, al menos, **1 estándar**.
 5. Marca las casillas de **Qué debes recordar** y pasa al siguiente nivel.
 
-## Lo que necesitas
-
-| Lección | Herramientas |
-|---|---|
-| 01 · Introducción a Java | JDK 21 y un IDE |
-| 02 · Fundamentos de Java | JDK 21 |
-| 03 · Estructuras de control | JDK 21 (JUnit en el nivel 8) |
-| 04 · Organización de clases | JDK 21 |
-| 05 · Entrada y salida | JDK 21 (JavaFX en los niveles 7 y 8) |
-| 06 · Colecciones y tipos avanzados | JDK 21 (Jackson en el nivel 8) |
-| 07 · Herencia e interfaces | JDK 21 (JUnit en el nivel 8) |
-| 08 · Persistencia en Base de Datos | Maven y sqlite-jdbc |
-| 09 · Persistencia y consultas avanzadas | Maven y ObjectDB |
-
-Todo el código usa **Java 21** (LTS). Las librerías externas se añaden con Maven y se descargan la primera vez que se compila el proyecto.
-
 <div class="cla-glosario">
   <span class="cla-glosario-icono" aria-hidden="true">Aa</span>
   <div>
@@ -136,25 +120,3 @@ Todo el código usa **Java 21** (LTS). Las librerías externas se añaden con Ma
   </div>
 </div>
 
-## Para el profesorado
-
-<details markdown="1">
-<summary>Resultados de aprendizaje, lecciones y evaluaciones</summary>
-
-| RA | Lección | Evaluación | Peso en la nota final |
-|---|---|---|---|
-| RA1 · Estructura de un programa | 01 y 02 | 1.ª | 3,33 % |
-| RA2 · Fundamentos de la POO | 01 y 02 (se amplía en la 04) | 1.ª | 3,33 % |
-| RA3 · Estructuras de control | 03 | 1.ª | 3,33 % |
-| RA4 · Clases | 04 | 2.ª | 15 % |
-| RA5 · Entrada y salida | 05 | 2.ª | 15 % |
-| RA6 · Tipos avanzados | 06 | 3.ª (puede empezar en la 2.ª) | 15 % |
-| RA7 · Herencia e interfaces | 07 | 3.ª (puede empezar en la 2.ª) | 15 % |
-| RA8 · Bases de datos orientadas a objetos | 09 | 3.ª | 15 % |
-| RA9 · Bases de datos relacionales | 08 | 3.ª | 15 % |
-
-Cada lección incluye, en su apartado *Para el profesorado*, la tabla de criterios de evaluación por nivel, práctica y misión. Entre todas cubren los 79 CE de la programación.
-Las soluciones de las prácticas y las misiones están en la carpeta `docente/`, que no se publica.
-Las lecciones 08 y 09, los niveles con JavaFX, JUnit y Jackson y los comandos de Maven llevan un aviso «Pendiente de probar en el aula»: su código está compilado, pero no se pudo ejecutar con las librerías al preparar el material.
-
-</details>

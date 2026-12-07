@@ -23,8 +23,6 @@ lessons:
     title: "Autoevaluación"
   - id: que-debes-recordar
     title: "Qué debes recordar"
-  - id: para-el-profesorado
-    title: "Para el profesorado"
 ---
 
 <section class="cla-lesson-overview" markdown="0">
@@ -217,18 +215,6 @@ Abre `doc/index.html` y comprueba que aparecen tu descripción y tu nombre.
 </ul>
 <p class="cla-progress" data-progreso-para="l01-entrega" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-### Cómo se evalúa
-
-Cada criterio vale 2 puntos: 2 si está conseguido, 1 si está en proceso y 0 si todavía no.
-
-| Criterio (CE) | Conseguido (2) | En proceso (1) | Todavía no (0) |
-|---|---|---|---|
-| Entorno configurado (RA1.c) | Pasan los TODO 4 y 5 con Java 21 | Funciona, pero con otra versión de Java | El programa no se ejecuta |
-| Estructura del programa (RA1.a, RA2.b) | Pasan los TODO 2, 3 y 6 | Pasan uno o dos | No pasa ninguno |
-| Comentarios y Javadoc (RA1.i, RA3.g) | Pasa el TODO 1 y la documentación está generada | Hay Javadoc, pero no se ha generado la documentación | No hay Javadoc |
-| Compilar y ejecutar con el JDK (RA2.i) | Compila con `javac -d out` y ejecuta con `java -cp out` | Solo lo ejecuta desde el IDE | No compila |
-| Diagnóstico de errores (RA3.f) | Reproduce el caso de fallo y explica el mensaje | Lo reproduce, pero no lo explica | No lo hace |
-
 ## Misión para casa · Pantalla de instrucciones
 {: #mision-para-casa }
 
@@ -396,31 +382,6 @@ Responde antes de abrir la respuesta. No hay límite de tiempo.
 1. **Pantalla de puntuaciones.** Crea `Records.java`, que muestre una tabla con tres pilotos y sus puntos alineados en columnas.
 2. **Dos versiones.** Compila la práctica con `javac --release 17 -d out17 src/MisionMarte.java` y compara el `major version` de los dos `.class` con `javap -v`.
 3. **Atajos del IDE.** Busca en tu IDE el atajo para ejecutar, el de dar formato al código y el de comentar una línea. Apúntalos en tu README.
-
-</details>
-
-## Para el profesorado
-{: #para-el-profesorado }
-
-<details markdown="1">
-<summary>Criterios de evaluación de la programación que cubre la lección</summary>
-
-| Parte | Criterios | Evidencia |
-|---|---|---|
-| Nivel 1 · Java, el JDK y la JVM | RA1.a | Ejercicios básicos y estándar |
-| Nivel 2 · Instalar y comprobar el JDK | RA1.c, RA2.i | Ejercicios básicos y estándar |
-| Nivel 3 · Anatomía de MisionMarte.java | RA1.a, RA2.b | Ejercicios básicos y estándar |
-| Nivel 4 · Compilar y ejecutar | RA2.b, RA2.i | Ejercicios básicos y estándar |
-| Nivel 5 · Bytecode y portabilidad | RA1.a | Ejercicios básicos y estándar |
-| Nivel 6 · Comentarios y Javadoc | RA1.i, RA3.g | Ejercicios básicos y estándar |
-| Nivel 7 · Diagnosticar errores | RA2.b, RA3.f | Ejercicios básicos y estándar |
-| Nivel 8 · Proyectos en el IDE y con Maven | RA1.b, RA1.c, RA2.i | Ejercicios básicos y estándar |
-| Práctica guiada · Pantalla de arranque | RA1.a, c, i · RA2.b, i · RA3.f, g | Comprobador 6/6, Javadoc generado y caso de fallo explicado |
-| Misión para casa · Pantalla de instrucciones | RA1.a, i · RA2.b, i · RA3.g | Código, README y salida |
-
-La lección cubre RA1.a, b, c, i y RA2.b, i (1.ª evaluación), e introduce RA3.f (depuración) y RA3.g (documentación), que se amplían en la lección 03. Las variables, constantes, operadores y conversiones (RA1.d–h) y los objetos de clases predefinidas (RA2.a, c–h) se trabajan en la lección 02.
-Los comandos de Maven del nivel 8 necesitan conexión la primera vez: conviene que el aula tenga los complementos descargados o acceso a internet. El `pom.xml` y los comandos `mvn` no se han podido probar sin conexión al preparar el material; el código Java del proyecto sí está compilado y probado con JDK 21.
-Las soluciones de la práctica y de la misión están en la carpeta `docente/`, que no debe publicarse.
 
 </details>
 

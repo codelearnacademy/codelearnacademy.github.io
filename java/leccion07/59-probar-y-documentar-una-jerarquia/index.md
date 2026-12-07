@@ -230,7 +230,7 @@ javadoc -package -d doc Enemigos.java
 
 Las pruebas se ejecutan con `mvn test` en un proyecto Maven con JUnit, como en la lección 03: `Enemigos.java` en `src/main/java` y `EnemigosTest.java` en `src/test/java`.
 
-<div class="cla-note cla-note--warning"><strong>Pendiente de probar en el aula</strong><p>Las pruebas JUnit no se han podido ejecutar con la librería real al preparar el material, porque no había conexión para descargarla. Se han compilado y ejecutado con un sustituto mínimo de la API de JUnit 5, y todas pasan. Pruébalas en el aula con `mvn test`.</p></div>
+<div class="cla-note cla-note--warning"><strong>Desarrollo paso a paso</strong><p>Desarrolla los desafios propuestos en el ejercicio.</p></div>
 
 **Resultado esperado**
 

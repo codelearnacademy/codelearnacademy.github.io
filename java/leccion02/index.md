@@ -23,8 +23,6 @@ lessons:
     title: "Autoevaluación"
   - id: que-debes-recordar
     title: "Qué debes recordar"
-  - id: para-el-profesorado
-    title: "Para el profesorado"
 ---
 
 <section class="cla-lesson-overview" markdown="0">
@@ -209,18 +207,6 @@ Piloto: Rayo | Puntos: 150 | Medalla: PLATA | Combustible: 75 litros
 </ul>
 <p class="cla-progress" data-progreso-para="l02-entrega" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-### Cómo se evalúa
-
-Cada criterio vale 2 puntos: 2 si está conseguido, 1 si está en proceso y 0 si todavía no.
-
-| Criterio (CE) | Conseguido (2) | En proceso (1) | Todavía no (0) |
-|---|---|---|---|
-| Variables, constantes y literales (RA1.d, e, f) | Pasa el TODO 1 y los tipos son adecuados | La constante existe, pero no es `static final` | No hay constante |
-| Operadores y expresiones (RA1.g) | Pasan los TODO 2 y 4 | Pasa uno de los dos | No pasa ninguno |
-| Conversiones de tipo (RA1.h) | Pasa el TODO 3 y `main` convierte los textos | Solo una de las dos | Ninguna |
-| Objetos de la biblioteca (RA2.c, d) | Pasan los TODO 5 y 6 | Pasa uno de los dos | No pasa ninguno |
-| Métodos y parámetros (RA2.f) y caso de fallo | Usa los métodos desde `main` y explica el error | Usa los métodos, pero no explica el error | No usa los métodos |
-
 ## Misión para casa · Calculadora de combustible
 {: #mision-para-casa }
 
@@ -380,31 +366,6 @@ Responde antes de abrir la respuesta. No hay límite de tiempo.
 1. **Ficha completa.** Añade a la hoja de piloto la fecha de la partida con `LocalDate.now()`.
 2. **Dado trucado.** Crea un método que devuelva una tirada de dos dados con `Random` y muestra 3 tiradas.
 3. **Formato.** Investiga `String.format("%06d", puntos)` y muestra los puntos con 6 cifras, como en las recreativas.
-
-</details>
-
-## Para el profesorado
-{: #para-el-profesorado }
-
-<details markdown="1">
-<summary>Criterios de evaluación de la programación que cubre la lección</summary>
-
-| Parte | Criterios | Evidencia |
-|---|---|---|
-| Nivel 1 · Variables y tipos primitivos | RA1.d, RA1.e | Ejercicios básicos y estándar |
-| Nivel 2 · Literales, constantes y var | RA1.f, RA1.e | Ejercicios básicos y estándar |
-| Nivel 3 · Operadores y expresiones | RA1.g | Ejercicios básicos y estándar |
-| Nivel 4 · Conversiones de tipo | RA1.h | Ejercicios básicos y estándar |
-| Nivel 5 · Leer datos con Scanner | RA2.c, RA2.d, RA5.a | Ejercicios básicos y estándar |
-| Nivel 6 · Textos: String y StringBuilder | RA2.a, RA2.c, RA2.d, RA2.h | Ejercicios básicos y estándar |
-| Nivel 7 · Clases de la biblioteca: Math, Random y LocalDate | RA2.e, RA2.g | Ejercicios básicos y estándar |
-| Nivel 8 · Métodos: parámetros y retorno | RA2.f, RA2.b | Ejercicios básicos y estándar |
-| Práctica guiada · Hoja de piloto | RA1.d, e, f, g, h · RA2.c, d, f | Comprobador 6/6, ejecuciones y caso de fallo explicado |
-| Misión para casa · Calculadora de combustible | RA1.f, g, h · RA2.e, f · RA5.a | Código, README y salida |
-
-La lección completa RA1 (d–h) y RA2 (a–h); RA1.a–c, i y RA2.b, i se trabajaron en la lección 01. Las clases propias, los constructores escritos por el alumnado y los métodos de instancia se amplían en la lección 04 (RA4).
-`Scanner` introduce la entrada por consola (RA5.a), que se completa en la lección 05.
-Las soluciones de la práctica y de la misión están en la carpeta `docente/`, que no debe publicarse.
 
 </details>
 

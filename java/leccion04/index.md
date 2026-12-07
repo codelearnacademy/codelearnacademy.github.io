@@ -23,8 +23,6 @@ lessons:
     title: "Autoevaluación"
   - id: que-debes-recordar
     title: "Qué debes recordar"
-  - id: para-el-profesorado
-    title: "Para el profesorado"
 ---
 
 <section class="cla-lesson-overview" markdown="0">
@@ -213,18 +211,6 @@ Rayo dispara: MISIL (25 de impacto)
 </ul>
 <p class="cla-progress" data-progreso-para="l04-entrega" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-### Cómo se evalúa
-
-Cada criterio vale 2 puntos: 2 si está conseguido, 1 si está en proceso y 0 si todavía no.
-
-| Criterio (CE) | Conseguido (2) | En proceso (1) | Todavía no (0) |
-|---|---|---|---|
-| Constructores que validan (RA4.d) | Pasa el TODO 1 | El constructor valida, pero con otro mensaje o excepción | No valida |
-| Métodos de la clase (RA4.c) | Pasan los TODO 3 y 4 | Pasa uno de los dos | No pasa ninguno |
-| Método estático (RA4.h) | Pasa el TODO 2 | Funciona, pero no usa `MAX_VIDAS` | No pasa |
-| Composición y toString (RA4.e) | Pasan los TODO 5 y 6 | Pasa uno de los dos | No pasa ninguno |
-| Biblioteca, JAR y documentación (RA4.i, RA3.g) | El cliente funciona con el JAR y hay Javadoc | Funciona, pero falta Javadoc | No se crea el JAR |
-
 ## Misión para casa · Escuadrón
 {: #mision-para-casa }
 
@@ -389,31 +375,6 @@ Responde antes de abrir la respuesta. No hay límite de tiempo.
 1. **Enemigos en la biblioteca.** Añade a `arcade.modelo` la jerarquía `Enemigo` y `EnemigoBlindado` del nivel 8, con Javadoc.
 2. **Combate por turnos.** En el cliente, haz que la nave dispare a un enemigo hasta derrotarlo y muestra cada turno.
 3. **Records.** Convierte `Arma` en un `record` y comprueba que la práctica sigue pasando el comprobador. ¿Qué tienes que añadir para que `toString` siga igual?
-
-</details>
-
-## Para el profesorado
-{: #para-el-profesorado }
-
-<details markdown="1">
-<summary>Criterios de evaluación de la programación que cubre la lección</summary>
-
-| Parte | Criterios | Evidencia |
-|---|---|---|
-| Nivel 1 · Clases, objetos y estado | RA4.a, RA4.b, RA4.e | Ejercicios básicos y estándar |
-| Nivel 2 · Constructores y métodos | RA4.c, RA4.d, RA2.h | Ejercicios básicos y estándar |
-| Nivel 3 · Getters, setters y validación | RA4.c, RA4.f | Ejercicios básicos y estándar |
-| Nivel 4 · toString, equals y hashCode | RA4.c | Ejercicios básicos y estándar |
-| Nivel 5 · Paquetes, visibilidad e importaciones | RA4.f, RA4.i, RA2.g | Ejercicios básicos y estándar |
-| Nivel 6 · Métodos estáticos y de instancia | RA4.h, RA2.e | Ejercicios básicos y estándar |
-| Nivel 7 · Composición entre objetos | RA4.e, RA4.c | Ejercicios básicos y estándar |
-| Nivel 8 · Herencia simple | RA4.g | Ejercicios básicos y estándar |
-| Nivel 9 · Crear y consumir un JAR | RA4.i, RA2.g | Ejercicios básicos y estándar |
-| Práctica guiada · Hangar | RA4.b, c, d, e, f, h, i · RA3.g | Comprobador 6/6, salida del cliente y Javadoc |
-| Misión para casa · Escuadrón | RA4.b, c, e, h, i | Código, README y salida |
-
-La lección cubre todos los CE del RA4 (2.ª evaluación). La herencia avanzada (`abstract`, `final`, interfaces, polimorfismo) queda para la lección 07 y el RA7.
-Las soluciones de la práctica, la misión y los ejercicios estándar están en la carpeta `docente/`, que no debe publicarse.
 
 </details>
 

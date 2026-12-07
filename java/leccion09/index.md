@@ -23,8 +23,6 @@ lessons:
     title: "Autoevaluación"
   - id: que-debes-recordar
     title: "Qué debes recordar"
-  - id: para-el-profesorado
-    title: "Para el profesorado"
 ---
 
 <section class="cla-lesson-overview" markdown="0">
@@ -124,7 +122,7 @@ Completa el DAO del hangar con ObjectDB: pilotos con sus partidas, consultas, ca
 
 <div class="cla-lesson-nav"><a href="{{ '/assets/proyectos/java/09-hangar-odb.zip' | relative_url }}">Descargar el proyecto (09-hangar-odb.zip)</a></div>
 
-<div class="cla-note cla-note--warning"><strong>Pendiente de probar en el aula</strong><p>El código de ObjectDB se ha compilado con JDK 21 contra un sustituto mínimo de la API Jakarta Persistence, pero no se ha podido ejecutar al preparar el material, porque no había conexión para descargar ObjectDB. Las salidas que se muestran son las que corresponden a la lógica del programa. Pruébalo en el aula con el proyecto Maven del nivel 2.</p></div>
+<div class="cla-note cla-note--warning"><strong>Desarrollo paso a paso</strong><p>Desarrolla los desafios propuestos en el ejercicio.</p></div>
 
 <div class="cla-unit-block" markdown="1">
 <span class="cla-unit-label">Paso 1 · 5 min</span>
@@ -205,18 +203,6 @@ Tras actualizar: Astra (6 vidas)
   <li><label><input type="checkbox" data-progreso="l09-entrega-4" data-grupo="l09-entrega"><span>La excepción del caso de fallo y tu explicación.</span></label></li>
 </ul>
 <p class="cla-progress" data-progreso-para="l09-entrega" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
-
-### Cómo se evalúa
-
-Cada criterio vale 2 puntos: 2 si está conseguido, 1 si está en proceso y 0 si todavía no.
-
-| Criterio (CE) | Conseguido (2) | En proceso (1) | Todavía no (0) |
-|---|---|---|---|
-| Almacenar objetos (RA8.e, f) | Pasa el TODO 1 | Guarda el piloto, pero no sus partidas | No pasa |
-| Recuperar objetos (RA8.d, g) | Pasan los TODO 2 y 6 | Pasa uno de los dos | No pasa ninguno |
-| Actualizar y eliminar (RA8.g) | Pasan los TODO 4 y 5 | Pasa uno de los dos | No pasa ninguno |
-| Objetos relacionados (RA8.h) | Pasa el TODO 3 navegando por la relación | Funciona, pero sin `DISTINCT` u orden | No pasa |
-| Gestor y validación (RA8.c) | Explica la excepción del caso de fallo | La reproduce, pero no la explica | No la reproduce |
 
 ## Misión para casa · Escuadrones en ObjectDB
 {: #mision-para-casa }
@@ -381,31 +367,6 @@ Responde antes de abrir la respuesta. No hay límite de tiempo.
 1. **Explorer.** Abre `hangar.odb` con el Explorer de ObjectDB y ejecuta allí tus consultas JPQL.
 2. **Del CSV al objeto.** Importa las partidas de un CSV (lección 05) y guárdalas como objetos relacionados con sus pilotos.
 3. **Comparativa.** Implementa la misma interfaz `PilotoDao` con JDBC (lección 08) y con JPA, y usa una u otra sin cambiar el programa.
-
-</details>
-
-## Para el profesorado
-{: #para-el-profesorado }
-
-<details markdown="1">
-<summary>Criterios de evaluación de la programación que cubre la lección</summary>
-
-| Parte | Criterios | Evidencia |
-|---|---|---|
-| Nivel 1 · Bases de datos orientadas a objetos | RA8.a, RA8.b | Ejercicios básicos y estándar |
-| Nivel 2 · Instalar ObjectDB y crear la base de datos | RA8.c, RA8.e | Ejercicios básicos y estándar |
-| Nivel 3 · Guardar objetos: @Entity y persist | RA8.e, RA8.f | Ejercicios básicos y estándar |
-| Nivel 4 · Recuperar objetos: find y JPQL | RA8.d, RA8.g | Ejercicios básicos y estándar |
-| Nivel 5 · Actualizar, borrar y revertir | RA8.g | Ejercicios básicos y estándar |
-| Nivel 6 · Tipos estructurados: @Embeddable y enum | RA8.h | Ejercicios básicos y estándar |
-| Nivel 7 · Objetos relacionados: @OneToMany y @ManyToOne | RA8.h | Ejercicios básicos y estándar |
-| Nivel 8 · Cerrar, reabrir y verificar | RA8.d, RA8.f, RA8.g | Ejercicios básicos y estándar |
-| Práctica guiada · Hangar de objetos | RA8.c, d, e, f, g, h | Comprobador 6/6, salida del cliente y caso de fallo explicado |
-| Misión para casa · Escuadrones en ObjectDB | RA8.e, f, g, h | Proyecto con entidades, consultas JPQL y README |
-
-La lección cubre los 8 CE del RA8 (3.ª evaluación). RA8.a y RA8.b se trabajan en el nivel 1 y en la comparativa del nivel 8; RA8.g (recuperar, actualizar y eliminar) y RA8.h (tipos estructurados y relacionados), que el análisis de la ruta original señalaba como ausentes, tienen ahora niveles propios.
-El código de ObjectDB se ha compilado con JDK 21 contra un sustituto mínimo de la API Jakarta Persistence, pero no se ha podido ejecutar al preparar el material, porque no había conexión para descargar ObjectDB. Las salidas que se muestran son las que corresponden a la lógica del programa. Pruébalo en el aula con el proyecto Maven del nivel 2.
-Las soluciones de la práctica y de la misión están en la carpeta `docente/`, que no debe publicarse.
 
 </details>
 

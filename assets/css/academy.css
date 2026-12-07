@@ -1856,13 +1856,14 @@ body:has(.cla-catalogo-pagina) {
    Ayudas de las infografías
    1) Sobre la imagen: «¿Qué muestra la imagen?» (mismo texto que el alt)
    2) Debajo: «Te ayudo a comprenderlo» (explicación en pasos)
+   Valen en las lecciones (.cla-lesson-content) y en la portada de cada ruta (.cla-section).
    --------------------------------------------------------- */
 
 .cla-diagram--ayuda {
   position: relative;
 }
 
-.cla-lesson-content details.cla-img-ayuda {
+:is(.cla-lesson-content, .cla-section) details.cla-img-ayuda {
   position: absolute;
   top: 18px;
   right: 18px;
@@ -1874,7 +1875,7 @@ body:has(.cla-catalogo-pagina) {
   text-align: left;
 }
 
-.cla-lesson-content details.cla-img-ayuda > summary {
+:is(.cla-lesson-content, .cla-section) details.cla-img-ayuda > summary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -1890,11 +1891,11 @@ body:has(.cla-catalogo-pagina) {
   box-shadow: 0 4px 14px rgba(15, 23, 42, .28);
 }
 
-.cla-lesson-content details.cla-img-ayuda > summary::-webkit-details-marker {
+:is(.cla-lesson-content, .cla-section) details.cla-img-ayuda > summary::-webkit-details-marker {
   display: none;
 }
 
-.cla-lesson-content details.cla-img-ayuda > summary::before {
+:is(.cla-lesson-content, .cla-section) details.cla-img-ayuda > summary::before {
   content: "i";
   display: grid;
   place-items: center;
@@ -1909,12 +1910,12 @@ body:has(.cla-catalogo-pagina) {
   font-size: 13px;
 }
 
-.cla-lesson-content details.cla-img-ayuda[open] > summary {
+:is(.cla-lesson-content, .cla-section) details.cla-img-ayuda[open] > summary {
   border-bottom: 2px solid #fff;
   background: var(--cla-primary-strong);
 }
 
-.cla-lesson-content details.cla-img-ayuda > p {
+:is(.cla-lesson-content, .cla-section) details.cla-img-ayuda > p {
   clear: both;
   margin: 46px 0 0;
   padding: 14px 16px;
@@ -1928,7 +1929,7 @@ body:has(.cla-catalogo-pagina) {
   box-shadow: 0 10px 30px rgba(15, 23, 42, .25);
 }
 
-.cla-lesson-content details.cla-comprender {
+:is(.cla-lesson-content, .cla-section) details.cla-comprender {
   max-width: 720px;
   margin: -10px auto 26px;
   border: 1px solid #bfdbfe;
@@ -1936,7 +1937,7 @@ body:has(.cla-catalogo-pagina) {
   background: var(--cla-primary-soft);
 }
 
-.cla-lesson-content details.cla-comprender > summary {
+:is(.cla-lesson-content, .cla-section) details.cla-comprender > summary {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1947,11 +1948,11 @@ body:has(.cla-catalogo-pagina) {
   list-style: none;
 }
 
-.cla-lesson-content details.cla-comprender > summary::-webkit-details-marker {
+:is(.cla-lesson-content, .cla-section) details.cla-comprender > summary::-webkit-details-marker {
   display: none;
 }
 
-.cla-lesson-content details.cla-comprender > summary::before {
+:is(.cla-lesson-content, .cla-section) details.cla-comprender > summary::before {
   content: "?";
   display: grid;
   place-items: center;
@@ -1965,7 +1966,7 @@ body:has(.cla-catalogo-pagina) {
   font-weight: 800;
 }
 
-.cla-lesson-content details.cla-comprender > summary::after {
+:is(.cla-lesson-content, .cla-section) details.cla-comprender > summary::after {
   content: "Pulsa para abrir";
   margin-left: auto;
   color: var(--cla-muted);
@@ -1973,15 +1974,15 @@ body:has(.cla-catalogo-pagina) {
   font-weight: 600;
 }
 
-.cla-lesson-content details.cla-comprender[open] > summary::after {
+:is(.cla-lesson-content, .cla-section) details.cla-comprender[open] > summary::after {
   content: "Pulsa para cerrar";
 }
 
-.cla-lesson-content details.cla-comprender[open] > summary {
+:is(.cla-lesson-content, .cla-section) details.cla-comprender[open] > summary {
   border-bottom: 1px solid #bfdbfe;
 }
 
-.cla-lesson-content details.cla-comprender > :not(summary) {
+:is(.cla-lesson-content, .cla-section) details.cla-comprender > :not(summary) {
   margin-left: 16px;
   margin-right: 16px;
 }
@@ -2042,13 +2043,13 @@ body:has(.cla-catalogo-pagina) {
 }
 
 @media (max-width: 700px) {
-  .cla-lesson-content details.cla-img-ayuda {
+  :is(.cla-lesson-content, .cla-section) details.cla-img-ayuda {
     top: 12px;
     right: 12px;
     max-width: calc(100% - 24px);
   }
 
-  .cla-lesson-content details.cla-comprender > summary::after {
+  :is(.cla-lesson-content, .cla-section) details.cla-comprender > summary::after {
     display: none;
   }
 }

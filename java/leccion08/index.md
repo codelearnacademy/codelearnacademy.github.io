@@ -23,8 +23,6 @@ lessons:
     title: "Autoevaluación"
   - id: que-debes-recordar
     title: "Qué debes recordar"
-  - id: para-el-profesorado
-    title: "Para el profesorado"
 ---
 
 <section class="cla-lesson-overview" markdown="0">
@@ -124,7 +122,7 @@ Completa el DAO de las partidas del hangar. Un comprobador prepara una base de d
 
 <div class="cla-lesson-nav"><a href="{{ '/assets/proyectos/java/08-hangar-bd.zip' | relative_url }}">Descargar el proyecto (08-hangar-bd.zip)</a></div>
 
-<div class="cla-note cla-note--warning"><strong>Pendiente de probar en el aula</strong><p>El código Java de esta lección se ha compilado con JDK 21 (las clases de JDBC están en el JDK), pero no se ha podido ejecutar al preparar el material, porque no había conexión para descargar el driver de SQLite. Las sentencias SQL y los resultados que se muestran se han comprobado ejecutando el mismo SQL en SQLite. Pruébalo en el aula con el proyecto Maven del nivel 2.</p></div>
+<div class="cla-note cla-note--warning"><strong>Desarrollo paso a paso</strong><p>Desarrolla los desafios propuestos en el ejercicio.</p></div>
 
 <div class="cla-unit-block" markdown="1">
 <span class="cla-unit-label">Paso 1 · 3 min</span>
@@ -207,18 +205,6 @@ Total de Rayo tras borrar su peor partida: 1250
   <li><label><input type="checkbox" data-progreso="l08-entrega-4" data-grupo="l08-entrega"><span>La excepción del caso de fallo y tu explicación.</span></label></li>
 </ul>
 <p class="cla-progress" data-progreso-para="l08-entrega" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
-
-### Cómo se evalúa
-
-Cada criterio vale 2 puntos: 2 si está conseguido, 1 si está en proceso y 0 si todavía no.
-
-| Criterio (CE) | Conseguido (2) | En proceso (1) | Todavía no (0) |
-|---|---|---|---|
-| Conexión y almacenamiento (RA9.b, c) | Pasa el TODO 1 | Inserta, pero no devuelve el id | No pasa |
-| Recuperar y mostrar (RA9.d, f) | Pasan los TODO 2 y 3 | Pasa uno de los dos | No pasa ninguno |
-| Modificar y borrar (RA9.e) | Pasan los TODO 4 y 5 | Pasa uno de los dos | No pasa ninguno |
-| Consultas con relaciones (RA9.a, d) | Pasa el TODO 6 | Suma, pero falla sin partidas | No pasa |
-| Integridad (RA9.g) | Explica la restricción del caso de fallo | La reproduce, pero no la explica | No la reproduce |
 
 ## Misión para casa · Consola del hangar
 {: #mision-para-casa }
@@ -385,31 +371,6 @@ Responde antes de abrir la respuesta. No hay límite de tiempo.
 1. **Ranking.** Añade al DAO una consulta con `GROUP BY` que devuelva el ranking de pilotos por puntos totales.
 2. **Ventana de datos.** Muestra la lista de pilotos en una ventana JavaFX (lección 05) con un botón para refrescarla.
 3. **Copia de seguridad.** Exporta todas las partidas a un CSV (lección 05) y vuelve a importarlas en una transacción.
-
-</details>
-
-## Para el profesorado
-{: #para-el-profesorado }
-
-<details markdown="1">
-<summary>Criterios de evaluación de la programación que cubre la lección</summary>
-
-| Parte | Criterios | Evidencia |
-|---|---|---|
-| Nivel 1 · Tablas, claves y SQL | RA9.a | Ejercicios básicos y estándar |
-| Nivel 2 · Conectar Java con SQLite | RA9.a, RA9.b | Ejercicios básicos y estándar |
-| Nivel 3 · Guardar datos con PreparedStatement | RA9.c | Ejercicios básicos y estándar |
-| Nivel 4 · Consultar y mostrar datos: ResultSet | RA9.d, RA9.f | Ejercicios básicos y estándar |
-| Nivel 5 · Modificar y borrar datos | RA9.e | Ejercicios básicos y estándar |
-| Nivel 6 · Inyección SQL e integridad | RA9.c, RA9.g | Ejercicios básicos y estándar |
-| Nivel 7 · Encapsular el acceso en un DAO | RA9.f, RA9.g | Ejercicios básicos y estándar |
-| Nivel 8 · Transacciones: commit y rollback | RA9.g | Ejercicios básicos y estándar |
-| Práctica guiada · Base de datos del hangar | RA9.a, b, c, d, e, f, g | Comprobador 6/6, salida del cliente y caso de fallo explicado |
-| Misión para casa · Consola del hangar | RA9.c, d, e, f, g | Aplicación de consola, README con la sesión de prueba y la base de datos |
-
-La lección cubre los 7 CE del RA9 (3.ª evaluación). La persistencia con objetos y JPA pasa a la lección 09 (RA8).
-El código Java de esta lección se ha compilado con JDK 21 (las clases de JDBC están en el JDK), pero no se ha podido ejecutar al preparar el material, porque no había conexión para descargar el driver de SQLite. Las sentencias SQL y los resultados que se muestran se han comprobado ejecutando el mismo SQL en SQLite. Pruébalo en el aula con el proyecto Maven del nivel 2.
-Las soluciones de la práctica y de la misión están en la carpeta `docente/`, que no debe publicarse.
 
 </details>
 

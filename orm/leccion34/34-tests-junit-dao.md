@@ -117,7 +117,7 @@ El método `sql(...)` pertenece a una base de tests preparada para el curso (`Ba
 | Integridad | `rollback` sin efectos parciales |
 | JPQL | Resultados, ausencia de coincidencias y estructura exigida |
 
-**Una comprobación del SQL generado por Hibernate no demuestra por sí sola el JPQL original**: Hibernate puede optimizar joins. Para una corrección estructural, no basta buscar `join` en todo el archivo DAO. Aísla la consulta del método o reserva tests técnicos para el profesorado.
+**Una comprobación del SQL generado por Hibernate no demuestra por sí sola el JPQL original**: Hibernate puede optimizar joins. Para una corrección estructural, no basta buscar `join` en todo el archivo DAO. Aísla la consulta del método o reserva tests técnicos para verificar su correcto funcionamientos.
 
 ## Actividad
 

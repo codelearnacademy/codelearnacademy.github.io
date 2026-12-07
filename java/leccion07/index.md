@@ -23,8 +23,6 @@ lessons:
     title: "Autoevaluación"
   - id: que-debes-recordar
     title: "Qué debes recordar"
-  - id: para-el-profesorado
-    title: "Para el profesorado"
 ---
 
 <section class="cla-lesson-overview" markdown="0">
@@ -207,18 +205,6 @@ Puntos ganados: 50
 </ul>
 <p class="cla-progress" data-progreso-para="l07-entrega" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-### Cómo se evalúa
-
-Cada criterio vale 2 puntos: 2 si está conseguido, 1 si está en proceso y 0 si todavía no.
-
-| Criterio (CE) | Conseguido (2) | En proceso (1) | Todavía no (0) |
-|---|---|---|---|
-| Herencia y constructores (RA7.a, c) | Pasan los TODO 1 y 2 | Pasa uno de los dos | No pasa ninguno |
-| Sobrescritura (RA7.d) | Pasa el TODO 3 usando `super` | Funciona, pero sin `super` | No pasa |
-| Interfaces (RA7.i) | Pasa el TODO 4 | Da los puntos, pero no la potencia | No pasa |
-| Polimorfismo y jerarquías (RA7.e, g) | Pasan los TODO 5 y 6 | Pasa uno de los dos | No pasa ninguno |
-| Modificadores de herencia (RA7.b) | Explica el error de `sealed` | Lo reproduce, pero no lo explica | No lo reproduce |
-
 ## Misión para casa · Arsenal con pruebas
 {: #mision-para-casa }
 
@@ -380,31 +366,6 @@ Responde antes de abrir la respuesta. No hay límite de tiempo.
 1. **Oleadas.** Crea una clase `Oleada` que tenga una `List<Enemigo>` y genere enemigos al azar con un `switch` sobre un número aleatorio.
 2. **Premios en la flota.** Al derrotar a un enemigo, devuelve un `Premio` (nivel 6) distinto según su tipo.
 3. **Diagrama.** Dibuja el diagrama de clases UML de la flota con herramientas como PlantUML o el diagrama de tu IDE.
-
-</details>
-
-## Para el profesorado
-{: #para-el-profesorado }
-
-<details markdown="1">
-<summary>Criterios de evaluación de la programación que cubre la lección</summary>
-
-| Parte | Criterios | Evidencia |
-|---|---|---|
-| Nivel 1 · Jerarquías: superclase y subclases | RA7.a, RA7.e | Ejercicios básicos y estándar |
-| Nivel 2 · Constructores en la herencia | RA7.c | Ejercicios básicos y estándar |
-| Nivel 3 · Sobrescritura y polimorfismo | RA7.d, RA7.g | Ejercicios básicos y estándar |
-| Nivel 4 · abstract, final y sealed | RA7.b | Ejercicios básicos y estándar |
-| Nivel 5 · Interfaces como contratos | RA7.i | Ejercicios básicos y estándar |
-| Nivel 6 · Patrones con switch e instanceof | RA7.e, RA7.g | Ejercicios básicos y estándar |
-| Nivel 7 · Herencia o composición | RA7.j | Ejercicios básicos y estándar |
-| Nivel 8 · Probar y documentar una jerarquía | RA7.f, RA7.h | Ejercicios básicos y estándar |
-| Práctica guiada · Flota de enemigos | RA7.a, b, c, d, e, g, i | Comprobador 6/6, salida y caso de fallo explicado |
-| Misión para casa · Arsenal con pruebas | RA7.f, h, i, j | Código, pruebas JUnit y README con el diseño |
-
-La lección cubre los 10 CE del RA7 (3.ª evaluación, aunque puede empezarse en la 2.ª). Retoma la herencia simple de la lección 04 (RA4.g) y la composición (RA4.e).
-Las pruebas JUnit no se han podido ejecutar con la librería real al preparar el material, porque no había conexión para descargarla. Se han compilado y ejecutado con un sustituto mínimo de la API de JUnit 5, y todas pasan. Pruébalas en el aula con `mvn test`.
-Las soluciones de la práctica y de la misión están en la carpeta `docente/`, que no debe publicarse.
 
 </details>
 

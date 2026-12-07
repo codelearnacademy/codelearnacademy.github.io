@@ -23,8 +23,6 @@ lessons:
     title: "Autoevaluación"
   - id: que-debes-recordar
     title: "Qué debes recordar"
-  - id: para-el-profesorado
-    title: "Para el profesorado"
 ---
 
 <section class="cla-lesson-overview" markdown="0">
@@ -205,18 +203,6 @@ Abre `records.txt` con el editor. Intenta abrir `puntos.dat`: ¿por qué no se l
 </ul>
 <p class="cla-progress" data-progreso-para="l05-entrega" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-### Cómo se evalúa
-
-Cada criterio vale 2 puntos: 2 si está conseguido, 1 si está en proceso y 0 si todavía no.
-
-| Criterio (CE) | Conseguido (2) | En proceso (1) | Todavía no (0) |
-|---|---|---|---|
-| Formato de la información (RA5.b) | Pasa el TODO 1 | Formatea, pero sin el ancho o las cifras pedidas | No formatea |
-| Ficheros de texto (RA5.d) | Pasan los TODO 2 y 3 | Pasa uno de los dos | No pasa ninguno |
-| Acceso secuencial (RA5.e) | Pasa el TODO 4 con `BufferedReader` | Funciona, pero lee todo de golpe | No pasa |
-| Ficheros binarios (RA5.c, e) | Pasan los TODO 5 y 6 | Pasa uno de los dos | No pasa ninguno |
-| Excepciones de E/S | Explica la excepción del caso de fallo | La reproduce, pero no la explica | No la reproduce |
-
 ## Misión para casa · Ventana de récords
 {: #mision-para-casa }
 
@@ -368,31 +354,6 @@ Responde antes de abrir la respuesta. No hay límite de tiempo.
 1. **Partida completa.** Guarda en un único fichero binario el nombre, las vidas, los puntos y el nivel de 3 pilotos, y recupera solo el segundo con `RandomAccessFile`.
 2. **Copia de seguridad.** Copia `records.txt` a `records.bak` con `Files.copy` antes de escribir.
 3. **Ventana completa.** Une el hangar y la ventana de récords: crea una nave y guarda su récord desde la misma ventana.
-
-</details>
-
-## Para el profesorado
-{: #para-el-profesorado }
-
-<details markdown="1">
-<summary>Criterios de evaluación de la programación que cubre la lección</summary>
-
-| Parte | Criterios | Evidencia |
-|---|---|---|
-| Nivel 1 · La consola con formato: printf | RA5.a, RA5.b | Ejercicios básicos y estándar |
-| Nivel 2 · Ficheros de texto con Path y Files | RA5.c, RA5.d | Ejercicios básicos y estándar |
-| Nivel 3 · Leer y escribir línea a línea | RA5.d, RA5.e | Ejercicios básicos y estándar |
-| Nivel 4 · Ficheros binarios | RA5.c, RA5.e | Ejercicios básicos y estándar |
-| Nivel 5 · Acceso aleatorio con RandomAccessFile | RA5.e | Ejercicios básicos y estándar |
-| Nivel 6 · Guardar objetos: serialización | RA5.c, RA5.e | Ejercicios básicos y estándar |
-| Nivel 7 · Crear una ventana con JavaFX y Scene Builder | RA5.f, RA5.h | Ejercicios básicos y estándar |
-| Nivel 8 · Controladores de eventos | RA5.g, RA5.h | Ejercicios básicos y estándar |
-| Práctica guiada · Tabla de récords | RA5.b, c, d, e | Comprobador 6/6, salida, fichero y caso de fallo explicado |
-| Misión para casa · Ventana de récords | RA5.d, f, g, h | Proyecto JavaFX, README con capturas y fichero generado |
-
-La lección cubre los 8 CE del RA5 (2.ª evaluación). La consola (RA5.a) se introdujo con `Scanner` en la lección 02. CSV, JSON y XML pasan a la lección 06 (RA6.h, i).
-El código JavaFX no se ha podido ejecutar al preparar el material, porque no había conexión para descargar JavaFX. Se ha compilado con un sustituto mínimo de la API de JavaFX 21, y la lógica de los controladores se ha probado con él. Pruébalo en el aula con el proyecto Maven del nivel 7 (`mvn javafx:run`).
-Las soluciones de la práctica y de la misión están en la carpeta `docente/`, que no debe publicarse.
 
 </details>
 

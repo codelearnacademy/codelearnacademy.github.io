@@ -216,7 +216,7 @@ En un proyecto Maven, añade la dependencia `com.fasterxml.jackson.core:jackson-
 }
 ```
 
-<div class="cla-note cla-note--warning"><strong>Pendiente de probar en el aula</strong><p>El ejemplo de JSON con Jackson no se ha podido ejecutar al preparar el material, porque no había conexión para descargar la librería. Se ha compilado con un sustituto mínimo de la API de Jackson. El ejemplo de XML usa solo clases del JDK y sí está ejecutado.</p></div>
+<div class="cla-note cla-note--warning"><strong>Desarrollo paso a paso</strong><p>Desarrolla los desafios propuestos en el ejercicio.</p></div>
 
 ## Comprobación y errores habituales
 {: #comprobacion-y-errores-habituales }

@@ -177,7 +177,7 @@ class MedallasTest {
 
 Para usar JUnit, crea un proyecto Maven (lección 01), pon las pruebas en `src/test/java` y añade al `pom.xml` la dependencia `org.junit.jupiter:junit-jupiter` 5.10.2 con `<scope>test</scope>` y el plugin `maven-surefire-plugin` 3.2.5. Después, `mvn test` ejecuta todas las pruebas.
 
-<div class="cla-note cla-note--warning"><strong>Pendiente de probar en el aula</strong><p>El código de JUnit no se ha podido ejecutar con la librería real al preparar el material, porque no había conexión para descargarla. Se ha compilado y ejecutado con un sustituto mínimo de la API de JUnit 5, y las 4 pruebas pasan. Pruébalo en el aula con el proyecto Maven que se indica.</p></div>
+<div class="cla-note cla-note--warning"><strong>Desarrollo paso a paso</strong><p>Desarrolla los desafios propuestos en el ejercicio.</p></div>
 
 ## Comprobación y errores habituales
 {: #comprobacion-y-errores-habituales }

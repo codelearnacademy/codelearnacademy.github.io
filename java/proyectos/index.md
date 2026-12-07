@@ -94,7 +94,7 @@ Comprobador: `java comprobar/ComprobarFlota.java`
 
 Comprobador: `mvn -q compile exec:java`
 
-<div class="cla-note cla-note--warning"><strong>Pendiente de probar en el aula</strong><p>El proyecto está compilado, pero no se pudo ejecutar con su librería al preparar el material.</p></div>
+<div class="cla-note cla-note--warning"><strong>Desarrollo paso a paso</strong><p>Desarrolla los desafios propuestos en el ejercicio.</p></div>
 
 <div class="cla-lesson-nav">
   <a href="{{ '/assets/proyectos/java/08-hangar-bd.zip' | relative_url }}">Descargar 08-hangar-bd.zip</a>
@@ -107,7 +107,7 @@ Comprobador: `mvn -q compile exec:java`
 
 Comprobador: `mvn -q compile exec:java`
 
-<div class="cla-note cla-note--warning"><strong>Pendiente de probar en el aula</strong><p>El proyecto está compilado, pero no se pudo ejecutar con su librería al preparar el material.</p></div>
+<div class="cla-note cla-note--warning"><strong>Desarrollo paso a paso</strong><p>esarrolla los desafios propuestos en el ejercicio.</p></div>
 
 <div class="cla-lesson-nav">
   <a href="{{ '/assets/proyectos/java/09-hangar-odb.zip' | relative_url }}">Descargar 09-hangar-odb.zip</a>

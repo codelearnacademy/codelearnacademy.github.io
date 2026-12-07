@@ -23,8 +23,6 @@ lessons:
     title: "Autoevaluación"
   - id: que-debes-recordar
     title: "Qué debes recordar"
-  - id: para-el-profesorado
-    title: "Para el profesorado"
 ---
 
 <section class="cla-lesson-overview" markdown="0">
@@ -208,18 +206,6 @@ Puntos leidos: 250 y 0
 </ul>
 <p class="cla-progress" data-progreso-para="l03-entrega" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-### Cómo se evalúa
-
-Cada criterio vale 2 puntos: 2 si está conseguido, 1 si está en proceso y 0 si todavía no.
-
-| Criterio (CE) | Conseguido (2) | En proceso (1) | Todavía no (0) |
-|---|---|---|---|
-| Selección (RA3.a) | Pasan los TODO 1 y 2 | Pasa uno de los dos | No pasa ninguno |
-| Repetición y arrays (RA3.b, e) | Pasan los TODO 3 y 4 | Pasa uno de los dos | No pasa ninguno |
-| Sentencias de salto (RA3.c) | Pasa el TODO 5 usando `break` | Funciona, pero sin `break` | No pasa |
-| Excepciones (RA3.d, h) | Pasa el TODO 6 y el `default` lanza la excepción del TODO 2 | Solo una de las dos | Ninguna |
-| Prueba y depuración (RA3.f) | Explica la excepción del caso de fallo | La reproduce, pero no la explica | No la reproduce |
-
 ## Misión para casa · El portal secreto
 {: #mision-para-casa }
 
@@ -387,29 +373,5 @@ Responde antes de abrir la respuesta. No hay límite de tiempo.
 
 </details>
 
-## Para el profesorado
-{: #para-el-profesorado }
-
-<details markdown="1">
-<summary>Criterios de evaluación de la programación que cubre la lección</summary>
-
-| Parte | Criterios | Evidencia |
-|---|---|---|
-| Nivel 1 · Decidir con if, else if y else | RA3.a | Ejercicios básicos y estándar |
-| Nivel 2 · Elegir con switch | RA3.a | Ejercicios básicos y estándar |
-| Nivel 3 · Repetir con while y do-while | RA3.b | Ejercicios básicos y estándar |
-| Nivel 4 · Arrays, for y for-each | RA3.b, RA3.e | Ejercicios básicos y estándar |
-| Nivel 5 · break, continue y bucles anidados | RA3.c, RA3.e | Ejercicios básicos y estándar |
-| Nivel 6 · Capturar excepciones: try, catch y finally | RA3.d | Ejercicios básicos y estándar |
-| Nivel 7 · Lanzar y crear excepciones | RA3.d, RA3.h | Ejercicios básicos y estándar |
-| Nivel 8 · Probar y depurar: assert, depurador y JUnit | RA3.f, RA3.g, RA3.i | Ejercicios básicos y estándar |
-| Práctica guiada · Clasificación de la recreativa | RA3.a, b, c, d, e, f, h | Comprobador 6/6, salida y caso de fallo explicado |
-| Misión para casa · El portal secreto | RA3.a, b, c, d, e, g | Código, README y salida |
-
-La lección cubre los 9 CE del RA3 (1.ª evaluación). Los arrays se introducen aquí como apoyo a los bucles; las matrices y las colecciones se trabajan en la lección 06 (RA6).
-El código de JUnit no se ha podido ejecutar con la librería real al preparar el material, porque no había conexión para descargarla. Se ha compilado y ejecutado con un sustituto mínimo de la API de JUnit 5, y las 4 pruebas pasan. Pruébalo en el aula con el proyecto Maven que se indica.
-Las soluciones de la práctica y de la misión están en la carpeta `docente/`, que no debe publicarse.
-
-</details>
 
 <div class="cla-lesson-nav"><a href="{{ '/java/leccion02/' | relative_url }}">← 02 · Fundamentos de Java</a><a href="{{ '/java/leccion04/' | relative_url }}">04 · Organización de clases →</a></div>

@@ -23,8 +23,6 @@ lessons:
     title: "Autoevaluación"
   - id: que-debes-recordar
     title: "Qué debes recordar"
-  - id: para-el-profesorado
-    title: "Para el profesorado"
 ---
 
 <section class="cla-lesson-overview" markdown="0">
@@ -206,18 +204,6 @@ AP-2027: true | ap-27: false
 </ul>
 <p class="cla-progress" data-progreso-para="l06-entrega" aria-live="polite" hidden><span class="cla-progress-text"></span><span class="cla-progress-bar" aria-hidden="true"><span class="cla-progress-fill"></span></span></p>
 
-### Cómo se evalúa
-
-Cada criterio vale 2 puntos: 2 si está conseguido, 1 si está en proceso y 0 si todavía no.
-
-| Criterio (CE) | Conseguido (2) | En proceso (1) | Todavía no (0) |
-|---|---|---|---|
-| Matrices (RA6.a) | Pasa el TODO 1 | Funciona solo con filas del mismo tamaño | No pasa |
-| Colecciones (RA6.b, c, e) | Pasan los TODO 2 y 3 | Pasa uno de los dos | No pasa ninguno |
-| Iteradores (RA6.d) | Pasa el TODO 4 con `Iterator` | Funciona, pero sin `Iterator` | No pasa |
-| Operaciones agregadas (RA6.j) | Pasa el TODO 5 con un stream | Funciona, pero con bucles | No pasa |
-| Expresiones regulares (RA6.g) | Pasa el TODO 6 | Valida, pero acepta casos incorrectos | No pasa |
-
 ## Misión para casa · Exportar el hangar a XML
 {: #mision-para-casa }
 
@@ -380,31 +366,6 @@ Responde antes de abrir la respuesta. No hay límite de tiempo.
 1. **Mapa del radar.** Coloca 5 enemigos al azar en una matriz de 8 × 8 con `Random` y muéstrala.
 2. **Récords por piloto.** Lee `records.txt` de la lección 05 en un `Map<String, List<Integer>>` y muestra la mejor marca de cada piloto con streams.
 3. **JSON de verdad.** Crea un proyecto Maven con Jackson y guarda el inventario del hangar en `hangar.json`.
-
-</details>
-
-## Para el profesorado
-{: #para-el-profesorado }
-
-<details markdown="1">
-<summary>Criterios de evaluación de la programación que cubre la lección</summary>
-
-| Parte | Criterios | Evidencia |
-|---|---|---|
-| Nivel 1 · Matrices y la clase Arrays | RA6.a, RA6.b | Ejercicios básicos y estándar |
-| Nivel 2 · Listas: ArrayList e Iterator | RA6.c, RA6.d | Ejercicios básicos y estándar |
-| Nivel 3 · Set, Map y Deque: elegir la colección | RA6.b, RA6.e | Ejercicios básicos y estándar |
-| Nivel 4 · Clases y métodos genéricos | RA6.f | Ejercicios básicos y estándar |
-| Nivel 5 · enum, lambdas y Comparator | RA6.b, RA6.e, RA6.j | Ejercicios básicos y estándar |
-| Nivel 6 · Streams: operaciones agregadas | RA6.j | Ejercicios básicos y estándar |
-| Nivel 7 · Expresiones regulares | RA6.g | Ejercicios básicos y estándar |
-| Nivel 8 · Leer y modificar XML y JSON | RA6.h, RA6.i | Ejercicios básicos y estándar |
-| Práctica guiada · Inventario del hangar | RA6.a, b, c, d, e, g, j | Comprobador 6/6, salida y caso de fallo explicado |
-| Misión para casa · Exportar el hangar a XML | RA6.c, h, i, j | Código, CSV, XML generado y README |
-
-La lección cubre los 10 CE del RA6 (3.ª evaluación, aunque puede empezarse en la 2.ª). Las clases genéricas (RA6.f) se practican en los ejercicios del nivel 4.
-El ejemplo de JSON con Jackson no se ha podido ejecutar al preparar el material, porque no había conexión para descargar la librería. Se ha compilado con un sustituto mínimo de la API de Jackson. El ejemplo de XML usa solo clases del JDK y sí está ejecutado.
-Las soluciones de la práctica y de la misión están en la carpeta `docente/`, que no debe publicarse.
 
 </details>
 

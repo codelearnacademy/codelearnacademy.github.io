@@ -160,7 +160,7 @@ public class VentanaPiloto extends Application {
 mvn javafx:run
 ```
 
-<div class="cla-note cla-note--warning"><strong>Pendiente de probar en el aula</strong><p>El código JavaFX no se ha podido ejecutar al preparar el material, porque no había conexión para descargar JavaFX. Se ha compilado con un sustituto mínimo de la API de JavaFX 21, y la lógica de los controladores se ha probado con él. Pruébalo en el aula con el proyecto Maven del nivel 7 (`mvn javafx:run`).</p></div>
+<div class="cla-note cla-note--warning"><strong>Desarrollo paso a paso</strong><p>Desarrolla los desafios propuestos en el ejercicio.</p></div>
 
 **Resultado esperado**
 

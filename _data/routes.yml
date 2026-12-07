@@ -360,465 +360,709 @@ spring:
   level: Ruta
   url: /spring/
   status: published
-  description: Spring Framework y Spring Boot con JDK 21, prácticas de API REST, errores HTTP, Swagger UI, acceso a datos, pruebas y despliegue.
+  description: Spring y Spring Boot construyendo la plataforma de juegos PIXEL PLAY, de la inyección de dependencias a una API REST con base de datos.
   project: Sí
   exam: Sí
+  project_description: Construirás la API REST de PIXEL PLAY con Spring Boot, validada, documentada con Swagger y con seis formas de guardar los juegos.
   technologies:
   - java
-  - spring
   - maven
   - sql
   - git
-  - docker
   lessons:
   - id: leccion01
     number: '01'
-    title: De Java tradicional a aplicaciones empresariales
+    title: "Del acoplamiento a la inyección"
     url: /spring/leccion01/
+    sublessons:
+    - id: 01-el-problema-del-acoplamiento
+      number: '01'
+      title: "El problema del acoplamiento"
+      url: /spring/leccion01/01-el-problema-del-acoplamiento/
+      levels:
+      - id: 01-una-aplicacion-que-crece
+        number: '01'
+        title: "Una aplicación que crece"
+        url: /spring/leccion01/01-el-problema-del-acoplamiento/01-una-aplicacion-que-crece/
+      - id: 02-new-dentro-de-la-clase
+        number: '02'
+        title: "new dentro de la clase"
+        url: /spring/leccion01/01-el-problema-del-acoplamiento/02-new-dentro-de-la-clase/
+      - id: 03-cambiar-el-correo-por-sms
+        number: '03'
+        title: "Cambiar el correo por SMS"
+        url: /spring/leccion01/01-el-problema-del-acoplamiento/03-cambiar-el-correo-por-sms/
+    - id: 02-interfaces-e-inyeccion-a-mano
+      number: '02'
+      title: "Interfaces e inyección a mano"
+      url: /spring/leccion01/02-interfaces-e-inyeccion-a-mano/
+      levels:
+      - id: 01-la-interfaz-notificador
+        number: '01'
+        title: "La interfaz Notificador"
+        url: /spring/leccion01/02-interfaces-e-inyeccion-a-mano/01-la-interfaz-notificador/
+      - id: 02-inyeccion-por-constructor
+        number: '02'
+        title: "Inyección por constructor"
+        url: /spring/leccion01/02-interfaces-e-inyeccion-a-mano/02-inyeccion-por-constructor/
+      - id: 03-probar-con-un-notificador-falso
+        number: '03'
+        title: "Probar con un notificador falso"
+        url: /spring/leccion01/02-interfaces-e-inyeccion-a-mano/03-probar-con-un-notificador-falso/
+    - id: 03-ioc-di-y-dip
+      number: '03'
+      title: "IoC, DI y DIP"
+      url: /spring/leccion01/03-ioc-di-y-dip/
+      levels:
+      - id: 01-quien-crea-los-objetos
+        number: '01'
+        title: "Quién crea los objetos"
+        url: /spring/leccion01/03-ioc-di-y-dip/01-quien-crea-los-objetos/
+      - id: 02-tres-ideas-distintas
+        number: '02'
+        title: "Tres ideas distintas"
+        url: /spring/leccion01/03-ioc-di-y-dip/02-tres-ideas-distintas/
   - id: leccion02
     number: '02'
-    title: Acoplamiento entre clases
+    title: "El contenedor de Spring"
     url: /spring/leccion02/
+    sublessons:
+    - id: 01-spring-con-maven
+      number: '01'
+      title: "Spring con Maven"
+      url: /spring/leccion02/01-spring-con-maven/
+      levels:
+      - id: 01-que-es-spring-y-su-ecosistema
+        number: '01'
+        title: "Qué es Spring y su ecosistema"
+        url: /spring/leccion02/01-spring-con-maven/01-que-es-spring-y-su-ecosistema/
+      - id: 02-spring-context-y-dependencias-transitivas
+        number: '02'
+        title: "spring-context y dependencias transitivas"
+        url: /spring/leccion02/01-spring-con-maven/02-spring-context-y-dependencias-transitivas/
+      - id: 03-pedir-objetos-al-applicationcontext
+        number: '03'
+        title: "Pedir objetos al ApplicationContext"
+        url: /spring/leccion02/01-spring-con-maven/03-pedir-objetos-al-applicationcontext/
+    - id: 02-declarar-beans
+      number: '02'
+      title: "Declarar beans"
+      url: /spring/leccion02/02-declarar-beans/
+      levels:
+      - id: 01-component-y-escaneo
+        number: '01'
+        title: "@Component y escaneo"
+        url: /spring/leccion02/02-declarar-beans/01-component-y-escaneo/
+      - id: 02-configuration-y-bean
+        number: '02'
+        title: "@Configuration y @Bean"
+        url: /spring/leccion02/02-declarar-beans/02-configuration-y-bean/
+      - id: 03-inyeccion-por-constructor-con-spring
+        number: '03'
+        title: "Inyección por constructor con Spring"
+        url: /spring/leccion02/02-declarar-beans/03-inyeccion-por-constructor-con-spring/
+    - id: 03-elegir-y-gestionar-beans
+      number: '03'
+      title: "Elegir y gestionar beans"
+      url: /spring/leccion02/03-elegir-y-gestionar-beans/
+      levels:
+      - id: 01-primary-y-qualifier
+        number: '01'
+        title: "Varias implementaciones: @Primary y @Qualifier"
+        url: /spring/leccion02/03-elegir-y-gestionar-beans/01-primary-y-qualifier/
+      - id: 02-ambitos-singleton-y-prototype
+        number: '02'
+        title: "Ámbitos: singleton y prototype"
+        url: /spring/leccion02/03-elegir-y-gestionar-beans/02-ambitos-singleton-y-prototype/
+      - id: 03-ciclo-de-vida
+        number: '03'
+        title: "Ciclo de vida"
+        url: /spring/leccion02/03-elegir-y-gestionar-beans/03-ciclo-de-vida/
   - id: leccion03
     number: '03'
-    title: Inversión de Control
+    title: "Spring Boot: crear y arrancar la API"
     url: /spring/leccion03/
+    sublessons:
+    - id: 01-crear-el-proyecto
+      number: '01'
+      title: "Crear el proyecto"
+      url: /spring/leccion03/01-crear-el-proyecto/
+      levels:
+      - id: 01-que-resuelve-spring-boot
+        number: '01'
+        title: "Qué resuelve Spring Boot"
+        url: /spring/leccion03/01-crear-el-proyecto/01-que-resuelve-spring-boot/
+      - id: 02-spring-initializr
+        number: '02'
+        title: "Crear el proyecto con Spring Initializr"
+        url: /spring/leccion03/01-crear-el-proyecto/02-spring-initializr/
+      - id: 03-pom-parent-bom-y-starters
+        number: '03'
+        title: "El pom.xml: parent, BOM y starters"
+        url: /spring/leccion03/01-crear-el-proyecto/03-pom-parent-bom-y-starters/
+    - id: 02-como-arranca
+      number: '02'
+      title: "Cómo arranca"
+      url: /spring/leccion03/02-como-arranca/
+      levels:
+      - id: 01-springbootapplication
+        number: '01'
+        title: "@SpringBootApplication"
+        url: /spring/leccion03/02-como-arranca/01-springbootapplication/
+      - id: 02-autoconfiguracion-y-convencion
+        number: '02'
+        title: "Autoconfiguración y convención"
+        url: /spring/leccion03/02-como-arranca/02-autoconfiguracion-y-convencion/
+      - id: 03-tomcat-embebido-y-jar
+        number: '03'
+        title: "Tomcat embebido y JAR ejecutable"
+        url: /spring/leccion03/02-como-arranca/03-tomcat-embebido-y-jar/
+    - id: 03-configuracion-y-perfiles
+      number: '03'
+      title: "Configuración y perfiles"
+      url: /spring/leccion03/03-configuracion-y-perfiles/
+      levels:
+      - id: 01-properties-yaml-y-value
+        number: '01'
+        title: "Propiedades, YAML y @Value"
+        url: /spring/leccion03/03-configuracion-y-perfiles/01-properties-yaml-y-value/
+      - id: 02-perfiles-dev-y-test
+        number: '02'
+        title: "Perfiles dev y test"
+        url: /spring/leccion03/03-configuracion-y-perfiles/02-perfiles-dev-y-test/
   - id: leccion04
     number: '04'
-    title: Inyección de dependencias
+    title: "HTTP y REST: entender una API"
     url: /spring/leccion04/
+    sublessons:
+    - id: 01-peticion-y-respuesta
+      number: '01'
+      title: "Petición y respuesta"
+      url: /spring/leccion04/01-peticion-y-respuesta/
+      levels:
+      - id: 01-cliente-y-servidor
+        number: '01'
+        title: "Cliente y servidor"
+        url: /spring/leccion04/01-peticion-y-respuesta/01-cliente-y-servidor/
+      - id: 02-partes-de-una-peticion-y-una-respuesta
+        number: '02'
+        title: "Partes de una petición y una respuesta"
+        url: /spring/leccion04/01-peticion-y-respuesta/02-partes-de-una-peticion-y-una-respuesta/
+      - id: 03-json-y-content-type
+        number: '03'
+        title: "JSON y Content-Type"
+        url: /spring/leccion04/01-peticion-y-respuesta/03-json-y-content-type/
+    - id: 02-el-contrato-rest
+      number: '02'
+      title: "El contrato REST"
+      url: /spring/leccion04/02-el-contrato-rest/
+      levels:
+      - id: 01-recurso-coleccion-y-url
+        number: '01'
+        title: "Recurso, colección y URL"
+        url: /spring/leccion04/02-el-contrato-rest/01-recurso-coleccion-y-url/
+      - id: 02-verbos-seguros-e-idempotentes
+        number: '02'
+        title: "Verbos seguros e idempotentes"
+        url: /spring/leccion04/02-el-contrato-rest/02-verbos-seguros-e-idempotentes/
+      - id: 03-codigos-de-estado
+        number: '03'
+        title: "Códigos de estado"
+        url: /spring/leccion04/02-el-contrato-rest/03-codigos-de-estado/
+    - id: 03-probar-una-api
+      number: '03'
+      title: "Probar una API"
+      url: /spring/leccion04/03-probar-una-api/
+      levels:
+      - id: 01-probar-con-curl
+        number: '01'
+        title: "Probar con curl"
+        url: /spring/leccion04/03-probar-una-api/01-probar-con-curl/
+      - id: 02-swagger-ui-como-cliente
+        number: '02'
+        title: "Swagger UI como cliente"
+        url: /spring/leccion04/03-probar-una-api/02-swagger-ui-como-cliente/
+      - id: 03-cuaderno-de-predicciones
+        number: '03'
+        title: "Cuaderno de predicciones"
+        url: /spring/leccion04/03-probar-una-api/03-cuaderno-de-predicciones/
   - id: leccion05
     number: '05'
-    title: IoC, DI y DIP no son lo mismo
+    title: "El controlador REST: consultar"
     url: /spring/leccion05/
+    sublessons:
+    - id: 01-el-controlador
+      number: '01'
+      title: "El controlador"
+      url: /spring/leccion05/01-el-controlador/
+      levels:
+      - id: 01-restcontroller-y-controller
+        number: '01'
+        title: "@RestController frente a @Controller"
+        url: /spring/leccion05/01-el-controlador/01-restcontroller-y-controller/
+      - id: 02-requestmapping
+        number: '02'
+        title: "@RequestMapping y @GetMapping"
+        url: /spring/leccion05/01-el-controlador/02-requestmapping/
+      - id: 03-el-controlador-delega-en-el-servicio
+        number: '03'
+        title: "El controlador delega en el servicio"
+        url: /spring/leccion05/01-el-controlador/03-el-controlador-delega-en-el-servicio/
+    - id: 02-consultar
+      number: '02'
+      title: "Consultar"
+      url: /spring/leccion05/02-consultar/
+      levels:
+      - id: 01-get-de-la-coleccion
+        number: '01'
+        title: "GET de la colección"
+        url: /spring/leccion05/02-consultar/01-get-de-la-coleccion/
+      - id: 02-pathvariable-y-404
+        number: '02'
+        title: "@PathVariable y el 404"
+        url: /spring/leccion05/02-consultar/02-pathvariable-y-404/
+      - id: 03-requestparam
+        number: '03'
+        title: "Filtrar con @RequestParam"
+        url: /spring/leccion05/02-consultar/03-requestparam/
+      - id: 04-peticiones-que-no-encajan
+        number: '04'
+        title: "Peticiones que no encajan"
+        url: /spring/leccion05/02-consultar/04-peticiones-que-no-encajan/
   - id: leccion06
     number: '06'
-    title: Qué es Spring Framework
+    title: "Crear juegos: DTO, 201 y validación"
     url: /spring/leccion06/
+    sublessons:
+    - id: 01-recibir-datos
+      number: '01'
+      title: "Recibir datos"
+      url: /spring/leccion06/01-recibir-datos/
+      levels:
+      - id: 01-requestbody
+        number: '01'
+        title: "@RequestBody"
+        url: /spring/leccion06/01-recibir-datos/01-requestbody/
+      - id: 02-el-dto-y-el-mapper
+        number: '02'
+        title: "El DTO y el mapper"
+        url: /spring/leccion06/01-recibir-datos/02-el-dto-y-el-mapper/
+      - id: 03-records-como-dto
+        number: '03'
+        title: "Records como DTO"
+        url: /spring/leccion06/01-recibir-datos/03-records-como-dto/
+    - id: 02-responder-bien
+      number: '02'
+      title: "Responder bien"
+      url: /spring/leccion06/02-responder-bien/
+      levels:
+      - id: 01-post-para-crear
+        number: '01'
+        title: "POST para crear"
+        url: /spring/leccion06/02-responder-bien/01-post-para-crear/
+      - id: 02-responseentity
+        number: '02'
+        title: "ResponseEntity"
+        url: /spring/leccion06/02-responder-bien/02-responseentity/
+      - id: 03-201-y-location
+        number: '03'
+        title: "201 Created y Location"
+        url: /spring/leccion06/02-responder-bien/03-201-y-location/
+    - id: 03-validar
+      number: '03'
+      title: "Validar"
+      url: /spring/leccion06/03-validar/
+      levels:
+      - id: 01-valid-y-anotaciones
+        number: '01'
+        title: "@Valid y anotaciones de validación"
+        url: /spring/leccion06/03-validar/01-valid-y-anotaciones/
+      - id: 02-expresiones-regulares-con-pattern
+        number: '02'
+        title: "Expresiones regulares con @Pattern"
+        url: /spring/leccion06/03-validar/02-expresiones-regulares-con-pattern/
+      - id: 03-validar-ruta-y-consulta
+        number: '03'
+        title: "@Positive, @Min y @Max en ruta y consulta"
+        url: /spring/leccion06/03-validar/03-validar-ruta-y-consulta/
+      - id: 04-que-devuelve-un-400
+        number: '04'
+        title: "Qué devuelve un 400"
+        url: /spring/leccion06/03-validar/04-que-devuelve-un-400/
   - id: leccion07
     number: '07'
-    title: El ecosistema Spring
+    title: "Modificar, borrar y errores coherentes"
     url: /spring/leccion07/
+    sublessons:
+    - id: 01-modificar-y-borrar
+      number: '01'
+      title: "Modificar y borrar"
+      url: /spring/leccion07/01-modificar-y-borrar/
+      levels:
+      - id: 01-put-para-sustituir
+        number: '01'
+        title: "PUT para sustituir"
+        url: /spring/leccion07/01-modificar-y-borrar/01-put-para-sustituir/
+      - id: 02-patch-con-cambiojuego
+        number: '02'
+        title: "PATCH con CambioJuego"
+        url: /spring/leccion07/01-modificar-y-borrar/02-patch-con-cambiojuego/
+      - id: 03-delete-y-204
+        number: '03'
+        title: "DELETE y 204"
+        url: /spring/leccion07/01-modificar-y-borrar/03-delete-y-204/
+    - id: 02-errores-coherentes
+      number: '02'
+      title: "Errores coherentes"
+      url: /spring/leccion07/02-errores-coherentes/
+      levels:
+      - id: 01-tres-formas-de-un-404
+        number: '01'
+        title: "Tres formas de producir un 404"
+        url: /spring/leccion07/02-errores-coherentes/01-tres-formas-de-un-404/
+      - id: 02-restcontrolleradvice-y-problemdetail
+        number: '02'
+        title: "@RestControllerAdvice y ProblemDetail"
+        url: /spring/leccion07/02-errores-coherentes/02-restcontrolleradvice-y-problemdetail/
+      - id: 03-el-campo-que-ha-fallado
+        number: '03'
+        title: "El campo que ha fallado"
+        url: /spring/leccion07/02-errores-coherentes/03-el-campo-que-ha-fallado/
+    - id: 03-errores-del-cliente-y-reglas
+      number: '03'
+      title: "Errores del cliente y reglas"
+      url: /spring/leccion07/03-errores-del-cliente-y-reglas/
+      levels:
+      - id: 01-405-y-415
+        number: '01'
+        title: "405 y 415"
+        url: /spring/leccion07/03-errores-del-cliente-y-reglas/01-405-y-415/
+      - id: 02-409-conflict
+        number: '02'
+        title: "409: una regla de la plataforma"
+        url: /spring/leccion07/03-errores-del-cliente-y-reglas/02-409-conflict/
   - id: leccion08
     number: '08'
-    title: Spring Framework frente a Spring Boot
+    title: "Documentar y probar el contrato"
     url: /spring/leccion08/
+    sublessons:
+    - id: 01-publicar-el-contrato
+      number: '01'
+      title: "Publicar el contrato"
+      url: /spring/leccion08/01-publicar-el-contrato/
+      levels:
+      - id: 01-openapi-y-swagger
+        number: '01'
+        title: "OpenAPI y Swagger UI"
+        url: /spring/leccion08/01-publicar-el-contrato/01-openapi-y-swagger/
+      - id: 02-springdoc-y-prod
+        number: '02'
+        title: "springdoc y el perfil de producción"
+        url: /spring/leccion08/01-publicar-el-contrato/02-springdoc-y-prod/
+      - id: 03-tag-y-operation
+        number: '03'
+        title: "@Tag y @Operation"
+        url: /spring/leccion08/01-publicar-el-contrato/03-tag-y-operation/
+    - id: 02-detallar-el-contrato
+      number: '02'
+      title: "Detallar el contrato"
+      url: /spring/leccion08/02-detallar-el-contrato/
+      levels:
+      - id: 01-apiresponse
+        number: '01'
+        title: "@ApiResponse para cada código"
+        url: /spring/leccion08/02-detallar-el-contrato/01-apiresponse/
+      - id: 02-schema-y-ejemplos
+        number: '02'
+        title: "@Schema y ejemplos"
+        url: /spring/leccion08/02-detallar-el-contrato/02-schema-y-ejemplos/
+      - id: 03-comparar-con-lo-real
+        number: '03'
+        title: "Comparar el contrato con lo real"
+        url: /spring/leccion08/02-detallar-el-contrato/03-comparar-con-lo-real/
+    - id: 03-probar-el-contrato
+      number: '03'
+      title: "Probar el contrato"
+      url: /spring/leccion08/03-probar-el-contrato/
+      levels:
+      - id: 01-pruebas-con-mockmvc
+        number: '01'
+        title: "Pruebas con MockMvc"
+        url: /spring/leccion08/03-probar-el-contrato/01-pruebas-con-mockmvc/
+      - id: 02-exportar-openapi-json
+        number: '02'
+        title: "Exportar openapi.json"
+        url: /spring/leccion08/03-probar-el-contrato/02-exportar-openapi-json/
   - id: leccion09
     number: '09'
-    title: Historia de Spring y Spring Boot
+    title: "Persistencia: ficheros, JDBC y JPA"
     url: /spring/leccion09/
-  - id: leccion10
-    number: '10'
-    title: Spring 6 y Spring Boot 3
-    url: /spring/leccion10/
-  - id: leccion11
-    number: '11'
-    title: Spring 7 y Spring Boot 4
-    url: /spring/leccion11/
-  - id: leccion12
-    number: '12'
-    title: Cómo interpretar las versiones
-    url: /spring/leccion12/
-  - id: leccion13
-    number: '13'
-    title: Incorporar Spring con Maven
-    url: /spring/leccion13/
-  - id: leccion14
-    number: '14'
-    title: Maven no hace Dependency Injection
-    url: /spring/leccion14/
-  - id: leccion15
-    number: '15'
-    title: Dependencias transitivas de Spring
-    url: /spring/leccion15/
-  - id: leccion16
-    number: '16'
-    title: Spring Boot Starter Parent y BOM
-    url: /spring/leccion16/
-  - id: leccion17
-    number: '17'
-    title: Starters de Spring Boot
-    url: /spring/leccion17/
-  - id: leccion18
-    number: '18'
-    title: ApplicationContext
-    url: /spring/leccion18/
-  - id: leccion19
-    number: '19'
-    title: Beans
-    url: /spring/leccion19/
-  - id: leccion20
-    number: '20'
-    title: Etiqueta Configuration y Etiqueta Bean
-    url: /spring/leccion20/
-  - id: leccion21
-    number: '21'
-    title: Component scanning
-    url: /spring/leccion21/
-  - id: leccion22
-    number: '22'
-    title: Constructor injection
-    url: /spring/leccion22/
-  - id: leccion23
-    number: '23'
-    title: Varias implementaciones, Etiqueta Qualifier y Etiqueta Primary
-    url: /spring/leccion23/
-  - id: leccion24
-    number: '24'
-    title: Scopes de los beans
-    url: /spring/leccion24/
-  - id: leccion25
-    number: '25'
-    title: Ciclo de vida del bean
-    url: /spring/leccion25/
-  - id: leccion26
-    number: '26'
-    title: Qué problema resuelve Spring Boot
-    url: /spring/leccion26/
-  - id: leccion27
-    number: '27'
-    title: Crear el primer proyecto Spring Boot
-    url: /spring/leccion27/
-  - id: leccion28
-    number: '28'
-    title: Etiqueta SpringBootApplication
-    url: /spring/leccion28/
-  - id: leccion29
-    number: '29'
-    title: Auto-configuración
-    url: /spring/leccion29/
-  - id: leccion30
-    number: '30'
-    title: Convention over configuration
-    url: /spring/leccion30/
-  - id: leccion31
-    number: '31'
-    title: application.properties y YAML
-    url: /spring/leccion31/
-  - id: leccion32
-    number: '32'
-    title: Profiles
-    url: /spring/leccion32/
-  - id: leccion33
-    number: '33'
-    title: Qué ocurre cuando llega una petición HTTP
-    url: /spring/leccion33/
-  - id: leccion34
-    number: '34'
-    title: Etiqueta Controller frente a Etiqueta RestController
-    url: /spring/leccion34/
-  - id: leccion35
-    number: '35'
-    title: Etiqueta RequestMapping
-    url: /spring/leccion35/
-  - id: leccion36
-    number: '36'
-    title: GET
-    url: /spring/leccion36/
-  - id: leccion37
-    number: '37'
-    title: POST
-    url: /spring/leccion37/
-  - id: leccion38
-    number: '38'
-    title: Path variables
-    url: /spring/leccion38/
-  - id: leccion39
-    number: '39'
-    title: PUT · Sustituir una tarea
-    url: /spring/leccion39/
-  - id: leccion40
-    number: '40'
-    title: PATCH · Modificar parte de una tarea
-    url: /spring/leccion40/
-  - id: leccion41
-    number: '41'
-    title: DELETE · Eliminar una tarea
-    url: /spring/leccion41/
-  - id: leccion42
-    number: '42'
-    title: Query parameters
-    url: /spring/leccion42/
-  - id: leccion43
-    number: '43'
-    title: Request body y JSON
-    url: /spring/leccion43/
-  - id: leccion44
-    number: '44'
-    title: DTOs
-    url: /spring/leccion44/
-  - id: leccion45
-    number: '45'
-    title: Códigos HTTP y diagnóstico de respuestas
-    url: /spring/leccion45/
-  - id: leccion46
-    number: '46'
-    title: ResponseEntity, cabeceras y cuerpo
-    url: /spring/leccion46/
-  - id: leccion47
-    number: '47'
-    title: Manejo global de errores con ProblemDetail
-    url: /spring/leccion47/
-  - id: leccion48
-    number: '48'
-    title: Validación de POST, PUT y PATCH
-    url: /spring/leccion48/
-  - id: leccion49
-    number: '49'
-    title: Qué es Tomcat
-    url: /spring/leccion49/
-  - id: leccion50
-    number: '50'
-    title: Tomcat embebido
-    url: /spring/leccion50/
-  - id: leccion51
-    number: '51'
-    title: ¿Quién arranca a quién?
-    url: /spring/leccion51/
-  - id: leccion52
-    number: '52'
-    title: Cambiar Tomcat por otro servidor
-    url: /spring/leccion52/
-  - id: leccion53
-    number: '53'
-    title: JAR ejecutable
-    url: /spring/leccion53/
-  - id: leccion54
-    number: '54'
-    title: WAR tradicional
-    url: /spring/leccion54/
-  - id: leccion55
-    number: '55'
-    title: Tomcat 10 frente a Tomcat 11
-    url: /spring/leccion55/
-  - id: leccion56
-    number: '56'
-    title: Controller, Service y Repository
-    url: /spring/leccion56/
-  - id: leccion57
-    number: '57'
-    title: Responsabilidad del Controller
-    url: /spring/leccion57/
-  - id: leccion58
-    number: '58'
-    title: Responsabilidad del Service
-    url: /spring/leccion58/
-  - id: leccion59
-    number: '59'
-    title: Responsabilidad del Repository
-    url: /spring/leccion59/
-  - id: leccion60
-    number: '60'
-    title: Dependency Injection entre capas
-    url: /spring/leccion60/
-  - id: leccion61
-    number: '61'
-    title: Interfaces y desacoplamiento
-    url: /spring/leccion61/
-  - id: leccion62
-    number: '62'
-    title: Spring JDBC, JPA y Spring Data JPA
-    url: /spring/leccion62/
-  - id: leccion63
-    number: '63'
-    title: Añadir PostgreSQL mediante Maven
-    url: /spring/leccion63/
-  - id: leccion64
-    number: '64'
-    title: Configurar DataSource
-    url: /spring/leccion64/
-  - id: leccion65
-    number: '65'
-    title: Entidades JPA
-    url: /spring/leccion65/
-  - id: leccion66
-    number: '66'
-    title: Identificadores
-    url: /spring/leccion66/
-  - id: leccion67
-    number: '67'
-    title: Repositories
-    url: /spring/leccion67/
-  - id: leccion68
-    number: '68'
-    title: Relaciones entre entidades
-    url: /spring/leccion68/
-  - id: leccion69
-    number: '69'
-    title: Transacciones
-    url: /spring/leccion69/
-  - id: leccion70
-    number: '70'
-    title: Migraciones de base de datos
-    url: /spring/leccion70/
-  - id: leccion71
-    number: '71'
-    title: Configuración externa
-    url: /spring/leccion71/
-  - id: leccion72
-    number: '72'
-    title: Profiles de desarrollo, test y producción
-    url: /spring/leccion72/
-  - id: leccion73
-    number: '73'
-    title: Variables de entorno
-    url: /spring/leccion73/
-  - id: leccion74
-    number: '74'
-    title: Secretos
-    url: /spring/leccion74/
-  - id: leccion75
-    number: '75'
-    title: Etiqueta ConfigurationProperties
-    url: /spring/leccion75/
-  - id: leccion76
-    number: '76'
-    title: Testing de servicios
-    url: /spring/leccion76/
-  - id: leccion77
-    number: '77'
-    title: Testing del contexto Spring
-    url: /spring/leccion77/
-  - id: leccion78
-    number: '78'
-    title: Pruebas de la API de tareas con MockMvc
-    url: /spring/leccion78/
-  - id: leccion79
-    number: '79'
-    title: Testing del Repository
-    url: /spring/leccion79/
-  - id: leccion80
-    number: '80'
-    title: Tests de integración
-    url: /spring/leccion80/
-  - id: leccion81
-    number: '81'
-    title: Testcontainers
-    url: /spring/leccion81/
-  - id: leccion82
-    number: '82'
-    title: Autenticación y autorización
-    url: /spring/leccion82/
-  - id: leccion83
-    number: '83'
-    title: Introducción a Spring Security
-    url: /spring/leccion83/
-  - id: leccion84
-    number: '84'
-    title: Password hashing
-    url: /spring/leccion84/
-  - id: leccion85
-    number: '85'
-    title: Autenticación para APIs
-    url: /spring/leccion85/
-  - id: leccion86
-    number: '86'
-    title: Logging
-    url: /spring/leccion86/
-  - id: leccion87
-    number: '87'
-    title: Spring Boot Actuator
-    url: /spring/leccion87/
-  - id: leccion88
-    number: '88'
-    title: Métricas con Micrometer
-    url: /spring/leccion88/
-  - id: leccion89
-    number: '89'
-    title: Healthchecks
-    url: /spring/leccion89/
-  - id: leccion90
-    number: '90'
-    title: Configuración para producción
-    url: /spring/leccion90/
-  - id: leccion91
-    number: '91'
-    title: Dockerizar un Spring Boot JAR
-    url: /spring/leccion91/
-  - id: leccion92
-    number: '92'
-    title: Dockerfile multi-stage
-    url: /spring/leccion92/
-  - id: leccion93
-    number: '93'
-    title: Spring Boot + PostgreSQL con Compose
-    url: /spring/leccion93/
-  - id: leccion94
-    number: '94'
-    title: Variables de entorno en Docker
-    url: /spring/leccion94/
-  - id: leccion95
-    number: '95'
-    title: Profiles dentro del contenedor
-    url: /spring/leccion95/
-  - id: leccion96
-    number: '96'
-    title: Healthcheck de Spring
-    url: /spring/leccion96/
-  - id: leccion97
-    number: '97'
-    title: Spring Boot y Cloud Native Buildpacks
-    url: /spring/leccion97/
-  - id: leccion98
-    number: '98'
-    title: Spring dentro del flujo Git
-    url: /spring/leccion98/
-  - id: leccion99
-    number: '99'
-    title: CI para Spring Boot
-    url: /spring/leccion99/
-  - id: leccion100
-    number: '100'
-    title: Construcción de imagen
-    url: /spring/leccion100/
-  - id: leccion101
-    number: '101'
-    title: Publicar en un registry
-    url: /spring/leccion101/
-  - id: leccion102
-    number: '102'
-    title: CD, desplegar una versión
-    url: /spring/leccion102/
-  - id: leccion103
-    number: '103'
-    title: AOP
-    url: /spring/leccion103/
-  - id: leccion104
-    number: '104'
-    title: Proxies de Spring
-    url: /spring/leccion104/
-  - id: leccion105
-    number: '105'
-    title: Eventos
-    url: /spring/leccion105/
-  - id: leccion106
-    number: '106'
-    title: Scheduling
-    url: /spring/leccion106/
-  - id: leccion107
-    number: '107'
-    title: Cache
-    url: /spring/leccion107/
-  - id: leccion108
-    number: '108'
-    title: Clientes HTTP
-    url: /spring/leccion108/
-  - id: leccion109
-    number: '109'
-    title: Spring MVC frente a WebFlux
-    url: /spring/leccion109/
-  - id: leccion110
-    number: '110'
-    title: Proyecto final · Plataforma de gestión de tareas
-    url: /spring/leccion110/
-  - id: leccion111
-    number: '111'
-    title: Diseño de servicios REST y práctica CRUD
-    url: /spring/leccion111/
-  - id: leccion112
-    number: '112'
-    title: Swagger UI y contrato OpenAPI
-    url: /spring/leccion112/
+    sublessons:
+    - id: 01-capas-perfiles-y-mappers
+      number: '01'
+      title: "Capas, perfiles y mappers"
+      url: /spring/leccion09/01-capas-perfiles-y-mappers/
+      levels:
+      - id: 01-un-contrato-seis-almacenamientos
+        number: '01'
+        title: "Un contrato, seis almacenamientos"
+        url: /spring/leccion09/01-capas-perfiles-y-mappers/01-un-contrato-seis-almacenamientos/
+      - id: 02-irepository-e-ijuegorepository
+        number: '02'
+        title: "IRepository e IJuegoRepository"
+        url: /spring/leccion09/01-capas-perfiles-y-mappers/02-irepository-e-ijuegorepository/
+      - id: 03-dto-validacion-y-mappers-static
+        number: '03'
+        title: "DTO, validación y mappers static"
+        url: /spring/leccion09/01-capas-perfiles-y-mappers/03-dto-validacion-y-mappers-static/
+    - id: 02-ficheros
+      number: '02'
+      title: "Ficheros"
+      url: /spring/leccion09/02-ficheros/
+      levels:
+      - id: 01-abstractfilerepository-dentro-de-spring
+        number: '01'
+        title: "AbstractFileRepository dentro de Spring"
+        url: /spring/leccion09/02-ficheros/01-abstractfilerepository-dentro-de-spring/
+      - id: 02-csv-con-commons-csv
+        number: '02'
+        title: "CSV con Apache Commons CSV"
+        url: /spring/leccion09/02-ficheros/02-csv-con-commons-csv/
+      - id: 03-json-con-jackson-3
+        number: '03'
+        title: "JSON con Jackson 3"
+        url: /spring/leccion09/02-ficheros/03-json-con-jackson-3/
+      - id: 04-xml-con-jackson-xml
+        number: '04'
+        title: "XML con Jackson XML"
+        url: /spring/leccion09/02-ficheros/04-xml-con-jackson-xml/
+    - id: 03-jdbc
+      number: '03'
+      title: "JDBC"
+      url: /spring/leccion09/03-jdbc/
+      levels:
+      - id: 01-la-tabla-y-los-scripts-sql
+        number: '01'
+        title: "La tabla y los scripts SQL"
+        url: /spring/leccion09/03-jdbc/01-la-tabla-y-los-scripts-sql/
+      - id: 02-consultar-con-jdbcclient
+        number: '02'
+        title: "Consultar con JdbcClient"
+        url: /spring/leccion09/03-jdbc/02-consultar-con-jdbcclient/
+      - id: 03-insertar-cambiar-y-borrar-con-returning
+        number: '03'
+        title: "Insertar, cambiar y borrar con RETURNING"
+        url: /spring/leccion09/03-jdbc/03-insertar-cambiar-y-borrar-con-returning/
+      - id: 04-ids-y-precios-en-sqlite
+        number: '04'
+        title: "Ids y precios en SQLite"
+        url: /spring/leccion09/03-jdbc/04-ids-y-precios-en-sqlite/
+    - id: 04-jpa-con-tres-tablas
+      number: '04'
+      title: "JPA con tres tablas"
+      url: /spring/leccion09/04-jpa-con-tres-tablas/
+      levels:
+      - id: 01-tres-tablas-y-sus-claves-ajenas
+        number: '01'
+        title: "Tres tablas y sus claves ajenas"
+        url: /spring/leccion09/04-jpa-con-tres-tablas/01-tres-tablas-y-sus-claves-ajenas/
+      - id: 02-entidades-y-relaciones
+        number: '02'
+        title: "Entidades y relaciones"
+        url: /spring/leccion09/04-jpa-con-tres-tablas/02-entidades-y-relaciones/
+      - id: 03-repositorios-de-spring-data
+        number: '03'
+        title: "Repositorios de Spring Data y consultas derivadas"
+        url: /spring/leccion09/04-jpa-con-tres-tablas/03-repositorios-de-spring-data/
+      - id: 04-tu-repositorio-jpa-y-las-transacciones
+        number: '04'
+        title: "Tu repositorio JPA y las transacciones"
+        url: /spring/leccion09/04-jpa-con-tres-tablas/04-tu-repositorio-jpa-y-las-transacciones/
+    - id: 05-comparar-y-elegir
+      number: '05'
+      title: "Comparar y elegir"
+      url: /spring/leccion09/05-comparar-y-elegir/
+      levels:
+      - id: 01-resenas-de-un-juego
+        number: '01'
+        title: "Reseñas de un juego"
+        url: /spring/leccion09/05-comparar-y-elegir/01-resenas-de-un-juego/
+      - id: 02-comparar-los-seis-almacenamientos
+        number: '02'
+        title: "Comparar los seis almacenamientos"
+        url: /spring/leccion09/05-comparar-y-elegir/02-comparar-los-seis-almacenamientos/
+      - id: 03-elegir-y-justificar
+        number: '03'
+        title: "Elegir y justificar"
+        url: /spring/leccion09/05-comparar-y-elegir/03-elegir-y-justificar/
+  - id: leccionA1
+    number: 'A1'
+    title: "Pruebas automáticas"
+    url: /spring/leccionA1/
+    kind: ampliacion
+    sublessons:
+    - id: 01-probar-el-servicio
+      number: '01'
+      title: "Probar el servicio"
+      url: /spring/leccionA1/01-probar-el-servicio/
+      levels:
+      - id: 01-prueba-unitaria-con-repositorio-falso
+        number: '01'
+        title: "Prueba unitaria con un repositorio falso"
+        url: /spring/leccionA1/01-probar-el-servicio/01-prueba-unitaria-con-repositorio-falso/
+      - id: 02-probar-el-404-y-el-409
+        number: '02'
+        title: "Probar el 404 y el 409"
+        url: /spring/leccionA1/01-probar-el-servicio/02-probar-el-404-y-el-409/
+    - id: 02-probar-con-spring
+      number: '02'
+      title: "Probar con Spring"
+      url: /spring/leccionA1/02-probar-con-spring/
+      levels:
+      - id: 01-el-contexto-en-las-pruebas
+        number: '01'
+        title: "El contexto de Spring en las pruebas"
+        url: /spring/leccionA1/02-probar-con-spring/01-el-contexto-en-las-pruebas/
+      - id: 02-webmvctest-y-mockitobean
+        number: '02'
+        title: "@WebMvcTest y @MockitoBean"
+        url: /spring/leccionA1/02-probar-con-spring/02-webmvctest-y-mockitobean/
+      - id: 03-datajpatest
+        number: '03'
+        title: "@DataJpaTest"
+        url: /spring/leccionA1/02-probar-con-spring/03-datajpatest/
+    - id: 03-integracion
+      number: '03'
+      title: "Integración"
+      url: /spring/leccionA1/03-integracion/
+      levels:
+      - id: 01-pruebas-de-integracion
+        number: '01'
+        title: "Pruebas de integración"
+        url: /spring/leccionA1/03-integracion/01-pruebas-de-integracion/
+      - id: 02-testcontainers
+        number: '02'
+        title: "Testcontainers (si tienes Docker)"
+        url: /spring/leccionA1/03-integracion/02-testcontainers/
+  - id: leccionA2
+    number: 'A2'
+    title: "Seguridad de la API"
+    url: /spring/leccionA2/
+    kind: ampliacion
+    sublessons:
+    - id: 01-conceptos
+      number: '01'
+      title: "Conceptos"
+      url: /spring/leccionA2/01-conceptos/
+      levels:
+      - id: 01-autenticacion-y-autorizacion
+        number: '01'
+        title: "Autenticación y autorización"
+        url: /spring/leccionA2/01-conceptos/01-autenticacion-y-autorizacion/
+      - id: 02-spring-security-por-defecto
+        number: '02'
+        title: "Spring Security por defecto"
+        url: /spring/leccionA2/01-conceptos/02-spring-security-por-defecto/
+    - id: 02-usuarios
+      number: '02'
+      title: "Usuarios"
+      url: /spring/leccionA2/02-usuarios/
+      levels:
+      - id: 01-claves-con-bcrypt
+        number: '01'
+        title: "Claves con BCrypt"
+        url: /spring/leccionA2/02-usuarios/01-claves-con-bcrypt/
+      - id: 02-usuarios-en-la-base-de-datos
+        number: '02'
+        title: "Usuarios en la base de datos"
+        url: /spring/leccionA2/02-usuarios/02-usuarios-en-la-base-de-datos/
+    - id: 03-seguridad-para-apis
+      number: '03'
+      title: "Seguridad para APIs"
+      url: /spring/leccionA2/03-seguridad-para-apis/
+      levels:
+      - id: 01-http-basic-sin-sesion
+        number: '01'
+        title: "HTTP Basic sin sesión"
+        url: /spring/leccionA2/03-seguridad-para-apis/01-http-basic-sin-sesion/
+      - id: 02-roles-solo-admin-borra
+        number: '02'
+        title: "Roles: solo ADMIN borra"
+        url: /spring/leccionA2/03-seguridad-para-apis/02-roles-solo-admin-borra/
+      - id: 03-swagger-con-autenticacion
+        number: '03'
+        title: "Swagger UI con autenticación"
+        url: /spring/leccionA2/03-seguridad-para-apis/03-swagger-con-autenticacion/
+  - id: leccionA3
+    number: 'A3'
+    title: "Configurar, observar y desplegar"
+    url: /spring/leccionA3/
+    kind: ampliacion
+    sublessons:
+    - id: 01-configuracion-externa
+      number: '01'
+      title: "Configuración externa"
+      url: /spring/leccionA3/01-configuracion-externa/
+      levels:
+      - id: 01-de-donde-sale-la-configuracion
+        number: '01'
+        title: "De dónde sale la configuración"
+        url: /spring/leccionA3/01-configuracion-externa/01-de-donde-sale-la-configuracion/
+      - id: 02-variables-de-entorno-y-secretos
+        number: '02'
+        title: "Variables de entorno y secretos"
+        url: /spring/leccionA3/01-configuracion-externa/02-variables-de-entorno-y-secretos/
+      - id: 03-configurationproperties
+        number: '03'
+        title: "@ConfigurationProperties"
+        url: /spring/leccionA3/01-configuracion-externa/03-configurationproperties/
+    - id: 02-observar
+      number: '02'
+      title: "Observar"
+      url: /spring/leccionA3/02-observar/
+      levels:
+      - id: 01-registros
+        number: '01'
+        title: "Registros con SLF4J"
+        url: /spring/leccionA3/02-observar/01-registros/
+      - id: 02-actuator-y-health
+        number: '02'
+        title: "Actuator y /actuator/health"
+        url: /spring/leccionA3/02-observar/02-actuator-y-health/
+      - id: 03-metricas-con-micrometer
+        number: '03'
+        title: "Métricas con Micrometer"
+        url: /spring/leccionA3/02-observar/03-metricas-con-micrometer/
+    - id: 03-contenedores
+      number: '03'
+      title: "Contenedores"
+      url: /spring/leccionA3/03-contenedores/
+      levels:
+      - id: 01-dockerfile-en-dos-etapas
+        number: '01'
+        title: "Dockerfile en dos etapas"
+        url: /spring/leccionA3/03-contenedores/01-dockerfile-en-dos-etapas/
+      - id: 02-compose-y-postgresql
+        number: '02'
+        title: "Docker Compose y PostgreSQL"
+        url: /spring/leccionA3/03-contenedores/02-compose-y-postgresql/
+      - id: 03-healthcheck
+        number: '03'
+        title: "Healthchecks: arrancar en orden"
+        url: /spring/leccionA3/03-contenedores/03-healthcheck/
+    - id: 04-ci-cd
+      number: '04'
+      title: "CI/CD"
+      url: /spring/leccionA3/04-ci-cd/
+      levels:
+      - id: 01-integracion-continua
+        number: '01'
+        title: "Integración continua con GitHub Actions"
+        url: /spring/leccionA3/04-ci-cd/01-integracion-continua/
+      - id: 02-publicar-la-imagen
+        number: '02'
+        title: "Publicar la imagen"
+        url: /spring/leccionA3/04-ci-cd/02-publicar-la-imagen/
 sql:
   group: backend-datos
   title: SQL
