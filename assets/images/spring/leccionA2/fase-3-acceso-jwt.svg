@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d" lang="es"><title id="t">Acceso a recursos con JWT</title><desc id="d">GET /api/juegos · Authorization: Bearer &lt;JWT&gt;. En esta implementación Bearer no vuelve a consultar el repositorio de usuarios en cada petición.. JwtConfig: JwtDecoder y validadores; SecurityConfig: Conversor y reglas HTTP; OpenApiConfig: Documenta bearerAuth; JuegoController: No verifica JWT a mano; BearerTokenAuthenticationFilter: Extrae el token; JwtAuthenticationProvider: Usa JwtDecoder: firma y claims; JwtAuthenticationConverter: Convierte roles en autoridades; AuthorizationFilter: Comprueba ruta, método y rol; Controlador si autorizado: Service → Repository; Sin JWT / inválido: 401; no llega al controlador; Rol insuficiente: 403; no llega al controlador; GET válido: 200 si recurso disponible; ADMIN elimina: 204 si recurso existe</desc>
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1a2150" stroke-width="1"/></pattern></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#0d1126"/>
+<rect x="0" y="70" width="1600" height="830" rx="0" fill="url(#grid)"/>
+<rect x="0" y="0" width="1600" height="70" rx="0" fill="#070a18"/>
+<rect x="0" y="68" width="1600" height="3" rx="0" fill="#3ee6ff"/>
+<g transform="translate(24 17)" shape-rendering="crispEdges">
+<rect x="8" y="0" width="56" height="4" rx="0" fill="#ff5fd8"/>
+<rect x="4" y="4" width="64" height="4" rx="0" fill="#ff5fd8"/>
+<rect x="0" y="8" width="72" height="24" rx="0" fill="#ff5fd8"/>
+<rect x="4" y="32" width="20" height="4" rx="0" fill="#ff5fd8"/>
+<rect x="48" y="32" width="20" height="4" rx="0" fill="#ff5fd8"/>
+<rect x="8" y="36" width="12" height="4" rx="0" fill="#ff5fd8"/>
+<rect x="52" y="36" width="12" height="4" rx="0" fill="#ff5fd8"/>
+<rect x="12" y="12" width="4" height="16" rx="0" fill="#f4f6ff"/>
+<rect x="6" y="18" width="16" height="4" rx="0" fill="#f4f6ff"/>
+<rect x="52" y="10" width="5" height="5" rx="0" fill="#3ee6ff"/>
+<rect x="60" y="18" width="5" height="5" rx="0" fill="#ffd23f"/>
+<rect x="44" y="18" width="5" height="5" rx="0" fill="#4dff88"/>
+<rect x="52" y="26" width="5" height="5" rx="0" fill="#f4f6ff"/>
+</g>
+<text x="110" y="46" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="28" font-weight="bold" fill="#ff5fd8" text-anchor="start">PIXEL PLAY</text>
+<text x="800" y="44" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="25" font-weight="bold" fill="#f4f6ff" text-anchor="middle">LECCIÓN A2 · FASE 3</text>
+<path transform="translate(1438 19)" d="M0 5H5V0H15V5H20V0H30V5H35V15H30V20H25V25H20V30H15V25H10V20H5V15H0Z" fill="#ff5a6e"/>
+<path transform="translate(1483 19)" d="M0 5H5V0H15V5H20V0H30V5H35V15H30V20H25V25H20V30H15V25H10V20H5V15H0Z" fill="#ff5a6e"/>
+<path transform="translate(1528 19)" d="M0 5H5V0H15V5H20V0H30V5H35V15H30V20H25V25H20V30H15V25H10V20H5V15H0Z" fill="#ff5a6e"/>
+<text x="800" y="136" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="45" font-weight="bold" fill="#f4f6ff" text-anchor="middle">ACCESO A RECURSOS CON JWT</text>
+<text x="800" y="178" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="normal" fill="#b8c2f0" text-anchor="middle">GET /api/juegos · Authorization: Bearer &lt;JWT&gt;</text>
+<rect x="26" y="208" width="504" height="602" rx="16" fill="#10152d" stroke="#3ee6ff" stroke-width="3"/>
+<rect x="26" y="208" width="504" height="60" rx="12" fill="#3ee6ff"/>
+<text x="278.0" y="246" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="25" font-weight="bold" fill="#0d1126" text-anchor="middle">1 · PROGRAMA / OBSERVA</text>
+<rect x="44" y="280" width="468" height="120" rx="10" fill="#080c1e" stroke="#3ee6ff" stroke-width="2"/>
+<text x="278.0" y="334.0" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22" font-weight="bold" fill="#3ee6ff" text-anchor="middle">JwtConfig</text>
+<text x="278.0" y="364.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="normal" fill="#f4f6ff" text-anchor="middle">JwtDecoder y validadores</text>
+<rect x="44" y="412" width="468" height="120" rx="10" fill="#080c1e" stroke="#3ee6ff" stroke-width="2"/>
+<text x="278.0" y="466.0" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22" font-weight="bold" fill="#3ee6ff" text-anchor="middle">SecurityConfig</text>
+<text x="278.0" y="496.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="normal" fill="#f4f6ff" text-anchor="middle">Conversor y reglas HTTP</text>
+<rect x="44" y="544" width="468" height="120" rx="10" fill="#080c1e" stroke="#3ee6ff" stroke-width="2"/>
+<text x="278.0" y="598.0" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22" font-weight="bold" fill="#3ee6ff" text-anchor="middle">OpenApiConfig</text>
+<text x="278.0" y="628.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="normal" fill="#f4f6ff" text-anchor="middle">Documenta bearerAuth</text>
+<rect x="44" y="676" width="468" height="120" rx="10" fill="#080c1e" stroke="#3ee6ff" stroke-width="2"/>
+<text x="278.0" y="730.0" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22" font-weight="bold" fill="#3ee6ff" text-anchor="middle">JuegoController</text>
+<text x="278.0" y="760.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="normal" fill="#f4f6ff" text-anchor="middle">No verifica JWT a mano</text>
+<rect x="548" y="208" width="504" height="602" rx="16" fill="#10152d" stroke="#ff5fd8" stroke-width="3"/>
+<rect x="548" y="208" width="504" height="60" rx="12" fill="#ff5fd8"/>
+<text x="800.0" y="246" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="25" font-weight="bold" fill="#0d1126" text-anchor="middle">2 · QUÉ SUCEDE</text>
+<rect x="566" y="280" width="468" height="89" rx="10" fill="#080c1e" stroke="#3ee6ff" stroke-width="2"/>
+<text x="800.0" y="318.5" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22" font-weight="bold" fill="#3ee6ff" text-anchor="middle">BearerTokenAuthenticationFilter</text>
+<text x="800.0" y="348.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="normal" fill="#f4f6ff" text-anchor="middle">Extrae el token</text>
+<path d="M800.0 370v14m-8 -7 8 8 8 -8" stroke="#ffd23f" stroke-width="4" stroke-linecap="square" fill="none"/>
+<rect x="566" y="387" width="468" height="89" rx="10" fill="#080c1e" stroke="#a78bfa" stroke-width="2"/>
+<text x="800.0" y="425.5" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22" font-weight="bold" fill="#a78bfa" text-anchor="middle">JwtAuthenticationProvider</text>
+<text x="800.0" y="455.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="normal" fill="#f4f6ff" text-anchor="middle">Usa JwtDecoder: firma y claims</text>
+<path d="M800.0 477v14m-8 -7 8 8 8 -8" stroke="#ffd23f" stroke-width="4" stroke-linecap="square" fill="none"/>
+<rect x="566" y="494" width="468" height="89" rx="10" fill="#080c1e" stroke="#ffd23f" stroke-width="2"/>
+<text x="800.0" y="532.5" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22" font-weight="bold" fill="#ffd23f" text-anchor="middle">JwtAuthenticationConverter</text>
+<text x="800.0" y="562.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="normal" fill="#f4f6ff" text-anchor="middle">Convierte roles en autoridades</text>
+<path d="M800.0 584v14m-8 -7 8 8 8 -8" stroke="#ffd23f" stroke-width="4" stroke-linecap="square" fill="none"/>
+<rect x="566" y="601" width="468" height="89" rx="10" fill="#080c1e" stroke="#4dff88" stroke-width="2"/>
+<text x="800.0" y="639.5" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22" font-weight="bold" fill="#4dff88" text-anchor="middle">AuthorizationFilter</text>
+<text x="800.0" y="669.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="normal" fill="#f4f6ff" text-anchor="middle">Comprueba ruta, método y rol</text>
+<path d="M800.0 691v14m-8 -7 8 8 8 -8" stroke="#ffd23f" stroke-width="4" stroke-linecap="square" fill="none"/>
+<rect x="566" y="708" width="468" height="89" rx="10" fill="#080c1e" stroke="#ff5fd8" stroke-width="2"/>
+<text x="800.0" y="746.5" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22" font-weight="bold" fill="#ff5fd8" text-anchor="middle">Controlador si autorizado</text>
+<text x="800.0" y="776.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="normal" fill="#f4f6ff" text-anchor="middle">Service → Repository</text>
+<rect x="1070" y="208" width="504" height="602" rx="16" fill="#10152d" stroke="#4dff88" stroke-width="3"/>
+<rect x="1070" y="208" width="504" height="60" rx="12" fill="#4dff88"/>
+<text x="1322.0" y="246" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="25" font-weight="bold" fill="#0d1126" text-anchor="middle">3 · COMPRUEBA</text>
+<rect x="1088" y="280" width="468" height="120" rx="10" fill="#080c1e" stroke="#4dff88" stroke-width="2"/>
+<text x="1322.0" y="334.0" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22" font-weight="bold" fill="#4dff88" text-anchor="middle">Sin JWT / inválido</text>
+<text x="1322.0" y="364.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="normal" fill="#f4f6ff" text-anchor="middle">401; no llega al controlador</text>
+<rect x="1088" y="412" width="468" height="120" rx="10" fill="#080c1e" stroke="#4dff88" stroke-width="2"/>
+<text x="1322.0" y="466.0" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22" font-weight="bold" fill="#4dff88" text-anchor="middle">Rol insuficiente</text>
+<text x="1322.0" y="496.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="normal" fill="#f4f6ff" text-anchor="middle">403; no llega al controlador</text>
+<rect x="1088" y="544" width="468" height="120" rx="10" fill="#080c1e" stroke="#4dff88" stroke-width="2"/>
+<text x="1322.0" y="598.0" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22" font-weight="bold" fill="#4dff88" text-anchor="middle">GET válido</text>
+<text x="1322.0" y="628.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="normal" fill="#f4f6ff" text-anchor="middle">200 si recurso disponible</text>
+<rect x="1088" y="676" width="468" height="120" rx="10" fill="#080c1e" stroke="#4dff88" stroke-width="2"/>
+<text x="1322.0" y="730.0" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="22" font-weight="bold" fill="#4dff88" text-anchor="middle">ADMIN elimina</text>
+<text x="1322.0" y="760.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="normal" fill="#f4f6ff" text-anchor="middle">204 si recurso existe</text>
+<rect x="27" y="829" width="1546" height="46" rx="11" fill="#080c1e" stroke="#ffd23f" stroke-width="2"/>
+<text x="800" y="859" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#ffd23f" text-anchor="middle">En esta implementación Bearer no vuelve a consultar el repositorio de usuarios en cada petición.</text>
+</svg>

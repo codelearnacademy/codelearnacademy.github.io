@@ -945,54 +945,110 @@ spring:
         title: "Testcontainers (si tienes Docker)"
         url: /spring/leccionA1/03-integracion/02-testcontainers/
   - id: leccionA2
-    number: 'A2'
-    title: "Seguridad de la API"
+    number: A2
+    title: 'Seguridad de la API: construcción progresiva'
     url: /spring/leccionA2/
     kind: ampliacion
     sublessons:
     - id: 01-conceptos
       number: '01'
-      title: "Conceptos"
+      title: Nuestra API no es segura
       url: /spring/leccionA2/01-conceptos/
       levels:
+      - id: 01-api-sin-seguridad
+        number: '01'
+        title: Una API que funciona, pero no es segura
+        url: /spring/leccionA2/01-conceptos/01-api-sin-seguridad/
       - id: 01-autenticacion-y-autorizacion
-        number: '01'
-        title: "Autenticación y autorización"
+        number: '02'
+        title: Autenticación, autorización y mínimo privilegio
         url: /spring/leccionA2/01-conceptos/01-autenticacion-y-autorizacion/
-      - id: 02-spring-security-por-defecto
-        number: '02'
-        title: "Spring Security por defecto"
-        url: /spring/leccionA2/01-conceptos/02-spring-security-por-defecto/
-    - id: 02-usuarios
+    - id: 02-spring-security
       number: '02'
-      title: "Usuarios"
-      url: /spring/leccionA2/02-usuarios/
+      title: Incorporamos Spring Security
+      url: /spring/leccionA2/02-spring-security/
       levels:
-      - id: 01-claves-con-bcrypt
+      - id: 01-spring-security-por-defecto
         number: '01'
-        title: "Claves con BCrypt"
-        url: /spring/leccionA2/02-usuarios/01-claves-con-bcrypt/
-      - id: 02-usuarios-en-la-base-de-datos
+        title: Spring Security por defecto
+        url: /spring/leccionA2/02-spring-security/01-spring-security-por-defecto/
+      - id: 02-http-basic-sin-sesion
         number: '02'
-        title: "Usuarios en la base de datos"
-        url: /spring/leccionA2/02-usuarios/02-usuarios-en-la-base-de-datos/
-    - id: 03-seguridad-para-apis
+        title: Configuramos HTTP Basic y Swagger
+        url: /spring/leccionA2/02-spring-security/02-http-basic-sin-sesion/
+    - id: 03-usuarios-memoria
       number: '03'
-      title: "Seguridad para APIs"
-      url: /spring/leccionA2/03-seguridad-para-apis/
+      title: Creamos nuestros usuarios
+      url: /spring/leccionA2/03-usuarios-memoria/
       levels:
-      - id: 01-http-basic-sin-sesion
+      - id: 01-modelo-y-repositorio
         number: '01'
-        title: "HTTP Basic sin sesión"
-        url: /spring/leccionA2/03-seguridad-para-apis/01-http-basic-sin-sesion/
-      - id: 02-roles-solo-admin-borra
+        title: El modelo Usuario y su repositorio en memoria
+        url: /spring/leccionA2/03-usuarios-memoria/01-modelo-y-repositorio/
+      - id: 02-claves-con-bcrypt
         number: '02'
-        title: "Roles: solo ADMIN borra"
-        url: /spring/leccionA2/03-seguridad-para-apis/02-roles-solo-admin-borra/
-      - id: 03-swagger-con-autenticacion
+        title: 'BCrypt: inicializamos usuarios sin almacenar contraseñas'
+        url: /spring/leccionA2/03-usuarios-memoria/02-claves-con-bcrypt/
+    - id: 04-autenticacion
+      number: '04'
+      title: Enseñamos a Spring a autenticar
+      url: /spring/leccionA2/04-autenticacion/
+      levels:
+      - id: 01-user-details-service
+        number: '01'
+        title: Adaptamos Usuario a UserDetails
+        url: /spring/leccionA2/04-autenticacion/01-user-details-service/
+      - id: 02-authentication-manager
+        number: '02'
+        title: AuthenticationManager y DaoAuthenticationProvider
+        url: /spring/leccionA2/04-autenticacion/02-authentication-manager/
+    - id: 05-jwt-login
+      number: '05'
+      title: Obtenemos una credencial temporal
+      url: /spring/leccionA2/05-jwt-login/
+      levels:
+      - id: 01-que-es-jwt
+        number: '01'
+        title: De enviar contraseñas a utilizar JWT
+        url: /spring/leccionA2/05-jwt-login/01-que-es-jwt/
+      - id: 02-configurar-y-emitir-jwt
+        number: '02'
+        title: Configuramos la firma y construimos JwtService
+        url: /spring/leccionA2/05-jwt-login/02-configurar-y-emitir-jwt/
+      - id: 03-emitir-token-y-login
         number: '03'
-        title: "Swagger UI con autenticación"
-        url: /spring/leccionA2/03-seguridad-para-apis/03-swagger-con-autenticacion/
+        title: Creamos el endpoint REST de login
+        url: /spring/leccionA2/05-jwt-login/03-emitir-token-y-login/
+    - id: 06-jwt-seguridad
+      number: '06'
+      title: Protegemos la API con JWT
+      url: /spring/leccionA2/06-jwt-seguridad/
+      levels:
+      - id: 01-validar-jwt
+        number: '01'
+        title: Validamos el token y recuperamos sus roles
+        url: /spring/leccionA2/06-jwt-seguridad/01-validar-jwt/
+      - id: 02-proteger-endpoints
+        number: '02'
+        title: Reglas de autorización y pruebas con Swagger
+        url: /spring/leccionA2/06-jwt-seguridad/02-proteger-endpoints/
+      - id: 03-identidad-y-resenas
+        number: '03'
+        title: La identidad autenticada es el autor de la reseña
+        url: /spring/leccionA2/06-jwt-seguridad/03-identidad-y-resenas/
+    - id: 07-verificacion
+      number: '07'
+      title: Demostramos la seguridad
+      url: /spring/leccionA2/07-verificacion/
+      levels:
+      - id: 01-pruebas-de-seguridad
+        number: '01'
+        title: Verificamos con Swagger y construimos pruebas automáticas
+        url: /spring/leccionA2/07-verificacion/01-pruebas-de-seguridad/
+      - id: 02-buenas-practicas-y-reto
+        number: '02'
+        title: 'Del laboratorio a producción: defensa de las decisiones'
+        url: /spring/leccionA2/07-verificacion/02-buenas-practicas-y-reto/
   - id: leccionA3
     number: 'A3'
     title: "Configurar, observar y desplegar"
