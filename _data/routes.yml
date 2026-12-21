@@ -1158,13 +1158,476 @@ typescript:
   technology: typescript
   level: Ruta
   url: /typescript/
-  status: draft
-  description: Tipado estático, patrones de diseño y JavaScript moderno para aplicaciones mantenibles.
+  status: published
+  description: 'Diez módulos, 19 lecciones y 73 sublecciones: fundamentos de TypeScript,
+    desarrollo web, asincronía, validación y REST con PIXEL PLAY.'
   project: Sí
-  exam: false
+  exam: Opcional
   technologies:
+  - typescript
+  - javascript
   - git
-  lessons: []
+  lessons:
+  - id: leccion00
+    number: '00'
+    title: Entorno de desarrollo
+    url: /typescript/leccion00/
+    sublessons:
+    - id: 01-node-js-npm-y-terminal
+      number: '01'
+      title: Node.js, npm y terminal
+      url: /typescript/leccion00/01-node-js-npm-y-terminal/
+      levels: []
+    - id: 02-vscodium-y-sublime-text
+      number: '02'
+      title: VSCodium y Sublime Text
+      url: /typescript/leccion00/02-vscodium-y-sublime-text/
+      levels: []
+    - id: 03-npm-dependencias-y-git
+      number: '03'
+      title: npm, dependencias y Git
+      url: /typescript/leccion00/03-npm-dependencias-y-git/
+      levels: []
+    - id: 04-crear-un-proyecto-con-npm-y-tsx
+      number: '04'
+      title: Crear un proyecto con npm y tsx
+      url: /typescript/leccion00/04-crear-un-proyecto-con-npm-y-tsx/
+      levels: []
+  - id: leccion01
+    number: '01'
+    title: JavaScript y TypeScript
+    url: /typescript/leccion01/
+    sublessons:
+    - id: 01-primer-programa-y-comentarios
+      number: '01'
+      title: Primer programa y comentarios
+      url: /typescript/leccion01/01-primer-programa-y-comentarios/
+      levels: []
+    - id: 02-compilar-typescript-a-javascript
+      number: '02'
+      title: Compilar TypeScript a JavaScript
+      url: /typescript/leccion01/02-compilar-typescript-a-javascript/
+      levels: []
+    - id: 03-configuracion-y-depuracion-inicial
+      number: '03'
+      title: Configuración y depuración inicial
+      url: /typescript/leccion01/03-configuracion-y-depuracion-inicial/
+      levels: []
+  - id: leccion02
+    number: '02'
+    title: Variables y tipos de datos
+    url: /typescript/leccion02/
+    sublessons:
+    - id: 01-declarar-variables-let-y-const
+      number: '01'
+      title: 'Declarar variables: let y const'
+      url: /typescript/leccion02/01-declarar-variables-let-y-const/
+      levels: []
+    - id: 02-tipos-primitivos-y-typeof
+      number: '02'
+      title: Tipos primitivos y typeof
+      url: /typescript/leccion02/02-tipos-primitivos-y-typeof/
+      levels: []
+    - id: 03-inferencia-any-unknown-y-conversiones
+      number: '03'
+      title: Inferencia, any, unknown y conversiones
+      url: /typescript/leccion02/03-inferencia-any-unknown-y-conversiones/
+      levels: []
+    - id: 04-ambito-de-variables
+      number: '04'
+      title: Ámbito de variables
+      url: /typescript/leccion02/04-ambito-de-variables/
+      levels: []
+  - id: leccion03
+    number: '03'
+    title: Operadores y expresiones
+    url: /typescript/leccion03/
+    sublessons:
+    - id: 01-aritmetica-asignacion-y-precedencia
+      number: '01'
+      title: Aritmética, asignación y precedencia
+      url: /typescript/leccion03/01-aritmetica-asignacion-y-precedencia/
+      levels: []
+    - id: 02-comparacion-igualdad-y-logica
+      number: '02'
+      title: Comparación, igualdad y lógica
+      url: /typescript/leccion03/02-comparacion-igualdad-y-logica/
+      levels: []
+    - id: 03-operador-ternario-ausencia-y-cadenas
+      number: '03'
+      title: Operador ternario, ausencia y cadenas
+      url: /typescript/leccion03/03-operador-ternario-ausencia-y-cadenas/
+      levels: []
+  - id: leccion04
+    number: '04'
+    title: Estructuras de control
+    url: /typescript/leccion04/
+    sublessons:
+    - id: 01-if-else-if-y-else
+      number: '01'
+      title: if, else if y else
+      url: /typescript/leccion04/01-if-else-if-y-else/
+      levels: []
+    - id: 02-switch-y-casos
+      number: '02'
+      title: switch y casos
+      url: /typescript/leccion04/02-switch-y-casos/
+      levels: []
+    - id: 03-bucles-for-while-y-do-while
+      number: '03'
+      title: Bucles for, while y do while
+      url: /typescript/leccion04/03-bucles-for-while-y-do-while/
+      levels: []
+  - id: leccion05
+    number: '05'
+    title: Funciones
+    url: /typescript/leccion05/
+    sublessons:
+    - id: 01-declaracion-parametros-y-retorno
+      number: '01'
+      title: Declaración, parámetros y retorno
+      url: /typescript/leccion05/01-declaracion-parametros-y-retorno/
+      levels: []
+    - id: 02-parametros-opcionales-y-predeterminados
+      number: '02'
+      title: Parámetros opcionales y predeterminados
+      url: /typescript/leccion05/02-parametros-opcionales-y-predeterminados/
+      levels: []
+    - id: 03-funciones-anonimas-flecha-y-callbacks
+      number: '03'
+      title: Funciones anónimas, flecha y callbacks
+      url: /typescript/leccion05/03-funciones-anonimas-flecha-y-callbacks/
+      levels: []
+  - id: leccion06
+    number: '06'
+    title: Arrays y colecciones
+    url: /typescript/leccion06/
+    sublessons:
+    - id: 01-arrays-indices-y-recorrido
+      number: '01'
+      title: Arrays, índices y recorrido
+      url: /typescript/leccion06/01-arrays-indices-y-recorrido/
+      levels: []
+    - id: 02-modificar-buscar-y-comprobar
+      number: '02'
+      title: Modificar, buscar y comprobar
+      url: /typescript/leccion06/02-modificar-buscar-y-comprobar/
+      levels: []
+    - id: 03-map-y-filter
+      number: '03'
+      title: map y filter
+      url: /typescript/leccion06/03-map-y-filter/
+      levels: []
+    - id: 04-sort-reduce-set-y-map
+      number: '04'
+      title: sort, reduce, Set y Map
+      url: /typescript/leccion06/04-sort-reduce-set-y-map/
+      levels: []
+  - id: leccion07
+    number: '07'
+    title: Objetos y contratos JSON
+    url: /typescript/leccion07/
+    sublessons:
+    - id: 01-objetos-propiedades-y-metodos
+      number: '01'
+      title: Objetos, propiedades y métodos
+      url: /typescript/leccion07/01-objetos-propiedades-y-metodos/
+      levels: []
+    - id: 02-desestructuracion-y-spread
+      number: '02'
+      title: Desestructuración y spread
+      url: /typescript/leccion07/02-desestructuracion-y-spread/
+      levels: []
+    - id: 03-identidad-mutabilidad-y-copias-profundas
+      number: '03'
+      title: Identidad, mutabilidad y copias profundas
+      url: /typescript/leccion07/03-identidad-mutabilidad-y-copias-profundas/
+      levels: []
+    - id: 04-objetos-anidados-y-contratos-de-datos
+      number: '04'
+      title: Objetos anidados y contratos de datos
+      url: /typescript/leccion07/04-objetos-anidados-y-contratos-de-datos/
+      levels: []
+  - id: leccion08
+    number: 08
+    title: Sistema de tipos de TypeScript
+    url: /typescript/leccion08/
+    sublessons:
+    - id: 01-interface-y-type
+      number: '01'
+      title: interface y type
+      url: /typescript/leccion08/01-interface-y-type/
+      levels: []
+    - id: 02-opcionales-readonly-y-compatibilidad-estructural
+      number: '02'
+      title: Opcionales, readonly y compatibilidad estructural
+      url: /typescript/leccion08/02-opcionales-readonly-y-compatibilidad-estructural/
+      levels: []
+    - id: 03-uniones-intersecciones-literales-y-tuplas
+      number: '03'
+      title: Uniones, intersecciones, literales y tuplas
+      url: /typescript/leccion08/03-uniones-intersecciones-literales-y-tuplas/
+      levels: []
+    - id: 04-narrowing-unknown-y-guardas
+      number: '04'
+      title: Narrowing, unknown y guardas
+      url: /typescript/leccion08/04-narrowing-unknown-y-guardas/
+      levels: []
+    - id: 05-afirmaciones-de-tipo-y-datos-sin-validar
+      number: '05'
+      title: Afirmaciones de tipo y datos sin validar
+      url: /typescript/leccion08/05-afirmaciones-de-tipo-y-datos-sin-validar/
+      levels: []
+    - id: 06-metodos-http-y-estados-con-tipos-literales
+      number: '06'
+      title: Métodos HTTP y estados con tipos literales
+      url: /typescript/leccion08/06-metodos-http-y-estados-con-tipos-literales/
+      levels: []
+  - id: leccion09
+    number: 09
+    title: Programación orientada a objetos
+    url: /typescript/leccion09/
+    sublessons:
+    - id: 01-clases-constructores-e-instancias
+      number: '01'
+      title: Clases, constructores e instancias
+      url: /typescript/leccion09/01-clases-constructores-e-instancias/
+      levels: []
+    - id: 02-encapsulacion-getters-y-setters
+      number: '02'
+      title: Encapsulación, getters y setters
+      url: /typescript/leccion09/02-encapsulacion-getters-y-setters/
+      levels: []
+    - id: 03-herencia-interfaces-y-composicion
+      number: '03'
+      title: Herencia, interfaces y composición
+      url: /typescript/leccion09/03-herencia-interfaces-y-composicion/
+      levels: []
+  - id: leccion10
+    number: '10'
+    title: Genéricos y transformación de tipos
+    url: /typescript/leccion10/
+    sublessons:
+    - id: 01-funciones-e-interfaces-genericas
+      number: '01'
+      title: Funciones e interfaces genéricas
+      url: /typescript/leccion10/01-funciones-e-interfaces-genericas/
+      levels: []
+    - id: 02-restricciones-keyof-y-typeof
+      number: '02'
+      title: Restricciones, keyof y typeof
+      url: /typescript/leccion10/02-restricciones-keyof-y-typeof/
+      levels: []
+    - id: 03-partial-pick-omit-y-record
+      number: '03'
+      title: Partial, Pick, Omit y Record
+      url: /typescript/leccion10/03-partial-pick-omit-y-record/
+      levels: []
+    - id: 04-genericos-paginacion-y-diccionarios
+      number: '04'
+      title: Genéricos, paginación y diccionarios
+      url: /typescript/leccion10/04-genericos-paginacion-y-diccionarios/
+      levels: []
+    - id: 05-dto-de-creacion-actualizacion-y-resumen
+      number: '05'
+      title: DTO de creación, actualización y resumen
+      url: /typescript/leccion10/05-dto-de-creacion-actualizacion-y-resumen/
+      levels: []
+  - id: leccion11
+    number: '11'
+    title: Organización y calidad del código
+    url: /typescript/leccion11/
+    sublessons:
+    - id: 01-modulos-es-import-y-export
+      number: '01'
+      title: 'Módulos ES: import y export'
+      url: /typescript/leccion11/01-modulos-es-import-y-export/
+      levels: []
+    - id: 02-excepciones-y-validacion
+      number: '02'
+      title: Excepciones y validación
+      url: /typescript/leccion11/02-excepciones-y-validacion/
+      levels: []
+    - id: 03-codigo-limpio-jsdoc-y-responsabilidades
+      number: '03'
+      title: Código limpio, JSDoc y responsabilidades
+      url: /typescript/leccion11/03-codigo-limpio-jsdoc-y-responsabilidades/
+      levels: []
+    - id: 04-pruebas-unitarias-con-vitest
+      number: '04'
+      title: Pruebas unitarias con Vitest
+      url: /typescript/leccion11/04-pruebas-unitarias-con-vitest/
+      levels: []
+  - id: leccion12
+    number: '12'
+    title: TypeScript en el navegador
+    url: /typescript/leccion12/
+    sublessons:
+    - id: 01-html-css-vite-y-documento
+      number: '01'
+      title: HTML, CSS, Vite y documento
+      url: /typescript/leccion12/01-html-css-vite-y-documento/
+      levels: []
+    - id: 02-selectores-null-y-tipos-dom
+      number: '02'
+      title: Selectores, null y tipos DOM
+      url: /typescript/leccion12/02-selectores-null-y-tipos-dom/
+      levels: []
+    - id: 03-crear-nodos-y-renderizado-seguro
+      number: '03'
+      title: Crear nodos y renderizado seguro
+      url: /typescript/leccion12/03-crear-nodos-y-renderizado-seguro/
+      levels: []
+  - id: leccion13
+    number: '13'
+    title: Eventos e interacción
+    url: /typescript/leccion13/
+    sublessons:
+    - id: 01-eventos-callbacks-y-contador
+      number: '01'
+      title: Eventos, callbacks y contador
+      url: /typescript/leccion13/01-eventos-callbacks-y-contador/
+      levels: []
+    - id: 02-propagacion-teclado-y-accesibilidad
+      number: '02'
+      title: Propagación, teclado y accesibilidad
+      url: /typescript/leccion13/02-propagacion-teclado-y-accesibilidad/
+      levels: []
+    - id: 03-estado-filtros-y-funcion-de-render
+      number: '03'
+      title: Estado, filtros y función de render
+      url: /typescript/leccion13/03-estado-filtros-y-funcion-de-render/
+      levels: []
+  - id: leccion14
+    number: '14'
+    title: Formularios y almacenamiento local
+    url: /typescript/leccion14/
+    sublessons:
+    - id: 01-formularios-y-formdata
+      number: '01'
+      title: Formularios y FormData
+      url: /typescript/leccion14/01-formularios-y-formdata/
+      levels: []
+    - id: 02-json-serializacion-y-deserializacion
+      number: '02'
+      title: JSON, serialización y deserialización
+      url: /typescript/leccion14/02-json-serializacion-y-deserializacion/
+      levels: []
+    - id: 03-localstorage-y-crud-local
+      number: '03'
+      title: localStorage y CRUD local
+      url: /typescript/leccion14/03-localstorage-y-crud-local/
+      levels: []
+  - id: leccion15
+    number: '15'
+    title: Programación asíncrona
+    url: /typescript/leccion15/
+    sublessons:
+    - id: 01-sincrono-temporizadores-y-event-loop
+      number: '01'
+      title: Síncrono, temporizadores y Event Loop
+      url: /typescript/leccion15/01-sincrono-temporizadores-y-event-loop/
+      levels: []
+    - id: 02-promesas-then-catch-y-finally
+      number: '02'
+      title: Promesas, then, catch y finally
+      url: /typescript/leccion15/02-promesas-then-catch-y-finally/
+      levels: []
+    - id: 03-async-await-y-excepciones
+      number: '03'
+      title: async, await y excepciones
+      url: /typescript/leccion15/03-async-await-y-excepciones/
+      levels: []
+    - id: 04-concurrencia-y-estado-asincrono
+      number: '04'
+      title: Concurrencia y estado asíncrono
+      url: /typescript/leccion15/04-concurrencia-y-estado-asincrono/
+      levels: []
+  - id: leccion16
+    number: '16'
+    title: HTTP, validación y arquitectura del cliente
+    url: /typescript/leccion16/
+    sublessons:
+    - id: 01-arquitectura-cliente-servidor-y-contrato
+      number: '01'
+      title: Arquitectura cliente-servidor y contrato
+      url: /typescript/leccion16/01-arquitectura-cliente-servidor-y-contrato/
+      levels: []
+    - id: 02-fetch-respuesta-json-y-validacion
+      number: '02'
+      title: Fetch, respuesta JSON y validación
+      url: /typescript/leccion16/02-fetch-respuesta-json-y-validacion/
+      levels: []
+    - id: 03-http-desde-navegador-y-cors
+      number: '03'
+      title: HTTP desde navegador y CORS
+      url: /typescript/leccion16/03-http-desde-navegador-y-cors/
+      levels: []
+    - id: 04-validar-contratos-json-con-zod
+      number: '04'
+      title: Validar contratos JSON con Zod
+      url: /typescript/leccion16/04-validar-contratos-json-con-zod/
+      levels: []
+    - id: 05-cliente-http-generico-con-validacion
+      number: '05'
+      title: Cliente HTTP genérico con validación
+      url: /typescript/leccion16/05-cliente-http-generico-con-validacion/
+      levels: []
+    - id: 06-apierror-y-pruebas-de-errores-http
+      number: '06'
+      title: ApiError y pruebas de errores HTTP
+      url: /typescript/leccion16/06-apierror-y-pruebas-de-errores-http/
+      levels: []
+  - id: leccion17
+    number: '17'
+    title: CRUD y recursos relacionados
+    url: /typescript/leccion17/
+    sublessons:
+    - id: 01-get-parametros-y-busquedas
+      number: '01'
+      title: GET, parámetros y búsquedas
+      url: /typescript/leccion17/01-get-parametros-y-busquedas/
+      levels: []
+    - id: 02-post-json-y-creacion-de-recursos
+      number: '02'
+      title: POST, JSON y creación de recursos
+      url: /typescript/leccion17/02-post-json-y-creacion-de-recursos/
+      levels: []
+    - id: 03-put-y-patch
+      number: '03'
+      title: PUT y PATCH
+      url: /typescript/leccion17/03-put-y-patch/
+      levels: []
+    - id: 04-delete-204-y-resenas-relacionadas
+      number: '04'
+      title: DELETE, 204 y reseñas relacionadas
+      url: /typescript/leccion17/04-delete-204-y-resenas-relacionadas/
+      levels: []
+    - id: 05-crud-tipado-con-un-cliente-http-y-dto
+      number: '05'
+      title: CRUD tipado con un cliente HTTP y DTO
+      url: /typescript/leccion17/05-crud-tipado-con-un-cliente-http-y-dto/
+      levels: []
+  - id: leccion18
+    number: '18'
+    title: Arquitectura y entrega de PIXEL PLAY
+    url: /typescript/leccion18/
+    sublessons:
+    - id: 01-gateway-y-separacion-de-responsabilidades
+      number: '01'
+      title: Gateway y separación de responsabilidades
+      url: /typescript/leccion18/01-gateway-y-separacion-de-responsabilidades/
+      levels: []
+    - id: 02-pruebas-de-transporte-y-regresion
+      number: '02'
+      title: Pruebas de transporte y regresión
+      url: /typescript/leccion18/02-pruebas-de-transporte-y-regresion/
+      levels: []
+    - id: 03-construccion-variables-de-entorno-y-entrega
+      number: '03'
+      title: Construcción, variables de entorno y entrega
+      url: /typescript/leccion18/03-construccion-variables-de-entorno-y-entrega/
+      levels: []
 docker:
   group: herramientas-calidad
   title: Docker y entornos reproducibles

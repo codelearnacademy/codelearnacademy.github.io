@@ -1,0 +1,1006 @@
+{
+  "00-01": {
+    "lesson": "00",
+    "title": "Node.js, npm y terminal",
+    "kind": "shell",
+    "example": "comandos.txt",
+    "solution": "solucion-comandos.txt",
+    "files": [],
+    "solution_files": [],
+    "output": "Dos versiones; Node.js debe ser 22.18 o posterior.",
+    "answer": "123 y la ruta de trabajo.",
+    "url": "/typescript/leccion00/01-node-js-npm-y-terminal/",
+    "levels": []
+  },
+  "00-02": {
+    "lesson": "00",
+    "title": "VSCodium y Sublime Text",
+    "kind": "js",
+    "example": "ejemplo.js",
+    "solution": "solucion.js",
+    "files": [],
+    "solution_files": [],
+    "output": "PIXEL PLAY",
+    "answer": "Rally",
+    "url": "/typescript/leccion00/02-vscodium-y-sublime-text/",
+    "levels": []
+  },
+  "00-03": {
+    "lesson": "00",
+    "title": "npm, dependencias y Git",
+    "kind": "shell",
+    "example": "comandos.txt",
+    "solution": "solucion-comandos.txt",
+    "files": [],
+    "solution_files": [],
+    "output": "Dependencias instaladas y versión del compilador.",
+    "answer": "README.md aparece preparado para el primer commit.",
+    "url": "/typescript/leccion00/03-npm-dependencias-y-git/",
+    "levels": []
+  },
+  "01-01": {
+    "lesson": "01",
+    "title": "Primer programa y comentarios",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "Rally Nebulosa\n19.99",
+    "answer": "Prisma\n5",
+    "url": "/typescript/leccion01/01-primer-programa-y-comentarios/",
+    "levels": []
+  },
+  "01-02": {
+    "lesson": "01",
+    "title": "Compilar TypeScript a JavaScript",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "Rally 19.99",
+    "answer": "Rally 9.99",
+    "url": "/typescript/leccion01/02-compilar-typescript-a-javascript/",
+    "levels": []
+  },
+  "01-03": {
+    "lesson": "01",
+    "title": "Configuración y depuración inicial",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "10",
+    "answer": "15",
+    "url": "/typescript/leccion01/03-configuracion-y-depuracion-inicial/",
+    "levels": []
+  },
+  "02-01": {
+    "lesson": "02",
+    "title": "Declarar variables: let y const",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "Rally 4",
+    "answer": "Prisma 8",
+    "url": "/typescript/leccion02/01-declarar-variables-let-y-const/",
+    "levels": []
+  },
+  "02-02": {
+    "lesson": "02",
+    "title": "Tipos primitivos y typeof",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "string number boolean\nnull undefined",
+    "answer": "5 number\nfalse boolean",
+    "url": "/typescript/leccion02/02-tipos-primitivos-y-typeof/",
+    "levels": []
+  },
+  "02-03": {
+    "lesson": "02",
+    "title": "Inferencia, any, unknown y conversiones",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "string\n12.5 true\nNaN",
+    "answer": "string\nfalse",
+    "url": "/typescript/leccion02/03-inferencia-any-unknown-y-conversiones/",
+    "levels": []
+  },
+  "02-04": {
+    "lesson": "02",
+    "title": "Ámbito de variables",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "Dentro 5\nFuera 10",
+    "answer": "Dentro 2\nFuera 8",
+    "url": "/typescript/leccion02/04-ambito-de-variables/",
+    "levels": []
+  },
+  "03-01": {
+    "lesson": "03",
+    "title": "Aritmética, asignación y precedencia",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "17 1 8\n0.30",
+    "answer": "27.00",
+    "url": "/typescript/leccion03/01-aritmetica-asignacion-y-precedencia/",
+    "levels": []
+  },
+  "03-02": {
+    "lesson": "03",
+    "title": "Comparación, igualdad y lógica",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "true\ntrue\ntrue",
+    "answer": "false",
+    "url": "/typescript/leccion03/02-comparacion-igualdad-y-logica/",
+    "levels": []
+  },
+  "03-03": {
+    "lesson": "03",
+    "title": "Operador ternario, ausencia y cadenas",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "Gratis 0\ntrue",
+    "answer": "0\n99",
+    "url": "/typescript/leccion03/03-operador-ternario-ausencia-y-cadenas/",
+    "levels": []
+  },
+  "04-01": {
+    "lesson": "04",
+    "title": "if, else if y else",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "Oferta",
+    "answer": "Normal",
+    "url": "/typescript/leccion04/01-if-else-if-y-else/",
+    "levels": []
+  },
+  "04-02": {
+    "lesson": "04",
+    "title": "switch y casos",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "Motor",
+    "answer": "Logica",
+    "url": "/typescript/leccion04/02-switch-y-casos/",
+    "levels": []
+  },
+  "04-03": {
+    "lesson": "04",
+    "title": "Bucles for, while y do while",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "1\n2\n3\n0\n1",
+    "answer": "12",
+    "url": "/typescript/leccion04/03-bucles-for-while-y-do-while/",
+    "levels": []
+  },
+  "05-01": {
+    "lesson": "05",
+    "title": "Declaración, parámetros y retorno",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "39.98",
+    "answer": "15",
+    "url": "/typescript/leccion05/01-declaracion-parametros-y-retorno/",
+    "levels": []
+  },
+  "05-02": {
+    "lesson": "05",
+    "title": "Parámetros opcionales y predeterminados",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "Rally - Sin genero\n5 15",
+    "answer": "10 8",
+    "url": "/typescript/leccion05/02-parametros-opcionales-y-predeterminados/",
+    "levels": []
+  },
+  "05-03": {
+    "lesson": "05",
+    "title": "Funciones anónimas, flecha y callbacks",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "10 15",
+    "answer": "9",
+    "url": "/typescript/leccion05/03-funciones-anonimas-flecha-y-callbacks/",
+    "levels": []
+  },
+  "06-01": {
+    "lesson": "06",
+    "title": "Arrays, índices y recorrido",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "5\n10\n0\n3 undefined",
+    "answer": "10\n0\n2",
+    "url": "/typescript/leccion06/01-arrays-indices-y-recorrido/",
+    "levels": []
+  },
+  "06-02": {
+    "lesson": "06",
+    "title": "Modificar, buscar y comprobar",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "10\ntrue true\ntrue\n5,10",
+    "answer": "5,7,0\ntrue true",
+    "url": "/typescript/leccion06/02-modificar-buscar-y-comprobar/",
+    "levels": []
+  },
+  "06-03": {
+    "lesson": "06",
+    "title": "map y filter",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "0,10,20\n0,10,20\n0,5",
+    "answer": "4,8",
+    "url": "/typescript/leccion06/03-map-y-filter/",
+    "levels": []
+  },
+  "06-04": {
+    "lesson": "06",
+    "title": "sort, reduce, Set y Map",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "2,2,10\n14\n2\nPrisma",
+    "answer": "24 8\n4,8,12",
+    "url": "/typescript/leccion06/04-sort-reduce-set-y-map/",
+    "levels": []
+  },
+  "07-01": {
+    "lesson": "07",
+    "title": "Objetos, propiedades y métodos",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "Rally\n5\nRally EUR 5",
+    "answer": "Prisma 0",
+    "url": "/typescript/leccion07/01-objetos-propiedades-y-metodos/",
+    "levels": []
+  },
+  "07-02": {
+    "lesson": "07",
+    "title": "Desestructuración y spread",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "Rally 10 5",
+    "answer": "Rally Prisma 10",
+    "url": "/typescript/leccion07/02-desestructuracion-y-spread/",
+    "levels": []
+  },
+  "07-03": {
+    "lesson": "07",
+    "title": "Identidad, mutabilidad y copias profundas",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "Arcade false\nArcade Otro",
+    "answer": "Pixel Arcade",
+    "url": "/typescript/leccion07/03-identidad-mutabilidad-y-copias-profundas/",
+    "levels": []
+  },
+  "08-01": {
+    "lesson": "08",
+    "title": "interface y type",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "0",
+    "answer": "5",
+    "url": "/typescript/leccion08/01-interface-y-type/",
+    "levels": []
+  },
+  "08-02": {
+    "lesson": "08",
+    "title": "Opcionales, readonly y compatibilidad estructural",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "2 Sin descripcion",
+    "answer": "8",
+    "url": "/typescript/leccion08/02-opcionales-readonly-y-compatibilidad-estructural/",
+    "levels": []
+  },
+  "08-03": {
+    "lesson": "08",
+    "title": "Uniones, intersecciones, literales y tuplas",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "exito Rally 5",
+    "answer": "3",
+    "url": "/typescript/leccion08/03-uniones-intersecciones-literales-y-tuplas/",
+    "levels": []
+  },
+  "08-04": {
+    "lesson": "08",
+    "title": "Narrowing, unknown y guardas",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "true\nfalse",
+    "answer": "true false",
+    "url": "/typescript/leccion08/04-narrowing-unknown-y-guardas/",
+    "levels": []
+  },
+  "09-01": {
+    "lesson": "09",
+    "title": "Clases, constructores e instancias",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "Rally EUR 5",
+    "answer": "Rally EUR 5\nPrisma EUR 0",
+    "url": "/typescript/leccion09/01-clases-constructores-e-instancias/",
+    "levels": []
+  },
+  "09-02": {
+    "lesson": "09",
+    "title": "Encapsulación, getters y setters",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "5",
+    "answer": "true true false 0",
+    "url": "/typescript/leccion09/02-encapsulacion-getters-y-setters/",
+    "levels": []
+  },
+  "09-03": {
+    "lesson": "09",
+    "title": "Herencia, interfaces y composición",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "Juego: Rally",
+    "answer": "Rally",
+    "url": "/typescript/leccion09/03-herencia-interfaces-y-composicion/",
+    "levels": []
+  },
+  "10-01": {
+    "lesson": "10",
+    "title": "Funciones e interfaces genéricas",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "Rally 10 5",
+    "answer": "5 undefined",
+    "url": "/typescript/leccion10/01-funciones-e-interfaces-genericas/",
+    "levels": []
+  },
+  "10-02": {
+    "lesson": "10",
+    "title": "Restricciones, keyof y typeof",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "Rally 5\nnumber",
+    "answer": "5",
+    "url": "/typescript/leccion10/02-restricciones-keyof-y-typeof/",
+    "levels": []
+  },
+  "10-03": {
+    "lesson": "10",
+    "title": "Partial, Pick, Omit y Record",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "Rally 0 Cargando",
+    "answer": "{\"titulo\":\"Rally\",\"precio\":5}",
+    "url": "/typescript/leccion10/03-partial-pick-omit-y-record/",
+    "levels": []
+  },
+  "11-01": {
+    "lesson": "11",
+    "title": "Módulos ES: import y export",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [
+      "precio.ts"
+    ],
+    "solution_files": [
+      "descuento.ts"
+    ],
+    "output": "10",
+    "answer": "15",
+    "url": "/typescript/leccion11/01-modulos-es-import-y-export/",
+    "levels": []
+  },
+  "11-02": {
+    "lesson": "11",
+    "title": "Excepciones y validación",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "Precio invalido\nFin",
+    "answer": "0\nPrecio invalido",
+    "url": "/typescript/leccion11/02-excepciones-y-validacion/",
+    "levels": []
+  },
+  "11-03": {
+    "lesson": "11",
+    "title": "Código limpio, JSDoc y responsabilidades",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "15",
+    "answer": "3 null",
+    "url": "/typescript/leccion11/03-codigo-limpio-jsdoc-y-responsabilidades/",
+    "levels": []
+  },
+  "11-04": {
+    "lesson": "11",
+    "title": "Pruebas unitarias con Vitest",
+    "kind": "test",
+    "example": "ejemplo.test.ts",
+    "solution": "solucion.test.ts",
+    "files": [
+      "filtro.ts"
+    ],
+    "solution_files": [],
+    "output": "1 prueba superada.",
+    "answer": "2 pruebas superadas.",
+    "url": "/typescript/leccion11/04-pruebas-unitarias-con-vitest/",
+    "levels": []
+  },
+  "12-01": {
+    "lesson": "12",
+    "title": "HTML, CSS, Vite y documento",
+    "kind": "browser",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [
+      "index.html"
+    ],
+    "solution_files": [
+      "solucion.html"
+    ],
+    "output": "El encabezado muestra PIXEL PLAY.",
+    "answer": "Encabezado y precio 5 EUR.",
+    "url": "/typescript/leccion12/01-html-css-vite-y-documento/",
+    "levels": []
+  },
+  "12-02": {
+    "lesson": "12",
+    "title": "Selectores, null y tipos DOM",
+    "kind": "browser",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [
+      "index.html"
+    ],
+    "solution_files": [
+      "solucion.html"
+    ],
+    "output": "Precio: 5.",
+    "answer": "No encontrado.",
+    "url": "/typescript/leccion12/02-selectores-null-y-tipos-dom/",
+    "levels": []
+  },
+  "12-03": {
+    "lesson": "12",
+    "title": "Crear nodos y renderizado seguro",
+    "kind": "browser",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [
+      "index.html"
+    ],
+    "solution_files": [
+      "solucion.html"
+    ],
+    "output": "Dos elementos: Rally y literalmente <b>Prisma</b>.",
+    "answer": "Tres elementos visibles.",
+    "url": "/typescript/leccion12/03-crear-nodos-y-renderizado-seguro/",
+    "levels": []
+  },
+  "13-01": {
+    "lesson": "13",
+    "title": "Eventos, callbacks y contador",
+    "kind": "browser",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [
+      "index.html"
+    ],
+    "solution_files": [
+      "solucion.html"
+    ],
+    "output": "Pulsa dos veces: aparece 2.",
+    "answer": "Dos clics muestran 2; Reiniciar muestra 0.",
+    "url": "/typescript/leccion13/01-eventos-callbacks-y-contador/",
+    "levels": []
+  },
+  "13-02": {
+    "lesson": "13",
+    "title": "Propagación, teclado y accesibilidad",
+    "kind": "browser",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [
+      "index.html"
+    ],
+    "solution_files": [
+      "solucion.html"
+    ],
+    "output": "Clic o Enter en el botón: Boton | Panel: true.",
+    "answer": "Boton.",
+    "url": "/typescript/leccion13/02-propagacion-teclado-y-accesibilidad/",
+    "levels": []
+  },
+  "13-03": {
+    "lesson": "13",
+    "title": "Estado, filtros y función de render",
+    "kind": "browser",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [
+      "index.html"
+    ],
+    "solution_files": [
+      "solucion.html"
+    ],
+    "output": "Al escribir pri aparece Prisma; al borrar aparecen ambos.",
+    "answer": "Escribe xyz: Sin resultados.",
+    "url": "/typescript/leccion13/03-estado-filtros-y-funcion-de-render/",
+    "levels": []
+  },
+  "14-01": {
+    "lesson": "14",
+    "title": "Formularios y FormData",
+    "kind": "browser",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [
+      "index.html"
+    ],
+    "solution_files": [
+      "solucion.html"
+    ],
+    "output": "Vacío: Precio obligatorio. 0: 0. -1: Precio invalido.",
+    "answer": "Rally y 0: Rally: 0.",
+    "url": "/typescript/leccion14/01-formularios-y-formdata/",
+    "levels": []
+  },
+  "14-02": {
+    "lesson": "14",
+    "title": "JSON, serialización y deserialización",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "string {\"titulo\":\"Rally\",\"precio\":0}\nobject\n{\"titulo\":null}",
+    "answer": "2",
+    "url": "/typescript/leccion14/02-json-serializacion-y-deserializacion/",
+    "levels": []
+  },
+  "14-03": {
+    "lesson": "14",
+    "title": "localStorage y CRUD local",
+    "kind": "browser",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [
+      "index.html"
+    ],
+    "solution_files": [
+      "solucion.html"
+    ],
+    "output": "Selecciona Carreras, recarga la página: Carreras.",
+    "answer": "Restablecer: Todos. Recargar: Todos.",
+    "url": "/typescript/leccion14/03-localstorage-y-crud-local/",
+    "levels": []
+  },
+  "15-01": {
+    "lesson": "15",
+    "title": "Síncrono, temporizadores y Event Loop",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "1. Inicio\n2. Fin sincrono\n3. Temporizador",
+    "answer": "Inicio\nSegundo",
+    "url": "/typescript/leccion15/01-sincrono-temporizadores-y-event-loop/",
+    "levels": []
+  },
+  "15-02": {
+    "lesson": "15",
+    "title": "Promesas, then, catch y finally",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "Inicio\nFin sincrono\n7\nFin promesa\nTemporizador",
+    "answer": "Fallo\nFin",
+    "url": "/typescript/leccion15/02-promesas-then-catch-y-finally/",
+    "levels": []
+  },
+  "15-03": {
+    "lesson": "15",
+    "title": "async, await y excepciones",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "1. Antes\n2. Inicio\n3. Despues\n4. Continuacion\n5. Fin",
+    "answer": "7\nFallo\nFin",
+    "url": "/typescript/leccion15/03-async-await-y-excepciones/",
+    "levels": []
+  },
+  "15-04": {
+    "lesson": "15",
+    "title": "Concurrencia y estado asíncrono",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "5\nfulfilled,rejected",
+    "answer": "Carga\nExito\nCarga\nVacio\nCarga\nError",
+    "url": "/typescript/leccion15/04-concurrencia-y-estado-asincrono/",
+    "levels": []
+  },
+  "16-01": {
+    "lesson": "16",
+    "title": "Arquitectura cliente-servidor y contrato",
+    "kind": "rest",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "200 true",
+    "answer": "404 false",
+    "url": "/typescript/leccion16/01-arquitectura-cliente-servidor-y-contrato/",
+    "levels": []
+  },
+  "16-02": {
+    "lesson": "16",
+    "title": "Fetch, respuesta JSON y validación",
+    "kind": "rest",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "1 number",
+    "answer": "HTTP 404",
+    "url": "/typescript/leccion16/02-fetch-respuesta-json-y-validacion/",
+    "levels": []
+  },
+  "16-03": {
+    "lesson": "16",
+    "title": "HTTP desde navegador y CORS",
+    "kind": "browser",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [
+      "index.html"
+    ],
+    "solution_files": [
+      "solucion.html"
+    ],
+    "output": "HTTP 200 con la API iniciada; observa cabeceras en Network.",
+    "answer": "Fallo de red si no hay servidor en 8099.",
+    "url": "/typescript/leccion16/03-http-desde-navegador-y-cors/",
+    "levels": []
+  },
+  "17-01": {
+    "lesson": "17",
+    "title": "GET, parámetros y búsquedas",
+    "kind": "rest",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "true",
+    "answer": "200 true",
+    "url": "/typescript/leccion17/01-get-parametros-y-busquedas/",
+    "levels": []
+  },
+  "17-02": {
+    "lesson": "17",
+    "title": "POST, JSON y creación de recursos",
+    "kind": "write",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "201 true",
+    "answer": "201",
+    "url": "/typescript/leccion17/02-post-json-y-creacion-de-recursos/",
+    "levels": []
+  },
+  "17-03": {
+    "lesson": "17",
+    "title": "PUT y PATCH",
+    "kind": "write",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "200 200",
+    "answer": "200",
+    "url": "/typescript/leccion17/03-put-y-patch/",
+    "levels": []
+  },
+  "17-04": {
+    "lesson": "17",
+    "title": "DELETE, 204 y reseñas relacionadas",
+    "kind": "write",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "201\n204\n404",
+    "answer": "200 true\n204",
+    "url": "/typescript/leccion17/04-delete-204-y-resenas-relacionadas/",
+    "levels": []
+  },
+  "18-01": {
+    "lesson": "18",
+    "title": "Gateway y separación de responsabilidades",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "2",
+    "answer": "0\n3",
+    "url": "/typescript/leccion18/01-gateway-y-separacion-de-responsabilidades/",
+    "levels": []
+  },
+  "18-02": {
+    "lesson": "18",
+    "title": "Pruebas de transporte y regresión",
+    "kind": "test",
+    "example": "ejemplo.test.ts",
+    "solution": "solucion.test.ts",
+    "files": [
+      "http.ts"
+    ],
+    "solution_files": [],
+    "output": "1 prueba superada.",
+    "answer": "2 pruebas superadas.",
+    "url": "/typescript/leccion18/02-pruebas-de-transporte-y-regresion/",
+    "levels": []
+  },
+  "18-03": {
+    "lesson": "18",
+    "title": "Construcción, variables de entorno y entrega",
+    "kind": "browser",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [
+      "index.html"
+    ],
+    "solution_files": [
+      "solucion.html"
+    ],
+    "output": "API: http://127.0.0.1:8000 si no se configura otra.",
+    "answer": "API: http://127.0.0.1:8001 si no se configura otra.",
+    "url": "/typescript/leccion18/03-construccion-variables-de-entorno-y-entrega/",
+    "levels": []
+  },
+  "00-04": {
+    "lesson": "00",
+    "title": "Crear un proyecto con npm y tsx",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "Rally 10",
+    "answer": "Prisma 20",
+    "url": "/typescript/leccion00/04-crear-un-proyecto-con-npm-y-tsx/",
+    "levels": []
+  },
+  "07-04": {
+    "lesson": "07",
+    "title": "Objetos anidados y contratos de datos",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "Pixel\n2\n5",
+    "answer": "Arcade\n1\n4",
+    "url": "/typescript/leccion07/04-objetos-anidados-y-contratos-de-datos/",
+    "levels": []
+  },
+  "08-05": {
+    "lesson": "08",
+    "title": "Afirmaciones de tipo y datos sin validar",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "string\nfalse",
+    "answer": "5",
+    "url": "/typescript/leccion08/05-afirmaciones-de-tipo-y-datos-sin-validar/",
+    "levels": []
+  },
+  "08-06": {
+    "lesson": "08",
+    "title": "Métodos HTTP y estados con tipos literales",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "GET Juegos: 2",
+    "answer": "POST Fallo HTTP",
+    "url": "/typescript/leccion08/06-metodos-http-y-estados-con-tipos-literales/",
+    "levels": []
+  },
+  "10-04": {
+    "lesson": "10",
+    "title": "Genéricos, paginación y diccionarios",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "Rally\n3 1\napplication/json Aventura",
+    "answer": "Prisma\n5 2\nCarreras",
+    "url": "/typescript/leccion10/04-genericos-paginacion-y-diccionarios/",
+    "levels": []
+  },
+  "10-05": {
+    "lesson": "10",
+    "title": "DTO de creación, actualización y resumen",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "{\"precio\":0}\n1 Rally",
+    "answer": "{\"genero\":\"Carreras\"}\n2 Prisma",
+    "url": "/typescript/leccion10/05-dto-de-creacion-actualizacion-y-resumen/",
+    "levels": []
+  },
+  "16-04": {
+    "lesson": "16",
+    "title": "Validar contratos JSON con Zod",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [],
+    "solution_files": [],
+    "output": "Rally 5\nfalse",
+    "answer": "true\nfalse",
+    "url": "/typescript/leccion16/04-validar-contratos-json-con-zod/",
+    "levels": []
+  },
+  "16-05": {
+    "lesson": "16",
+    "title": "Cliente HTTP genérico con validación",
+    "kind": "console",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [
+      "cliente.ts"
+    ],
+    "solution_files": [],
+    "output": "1 Rally",
+    "answer": "2",
+    "url": "/typescript/leccion16/05-cliente-http-generico-con-validacion/",
+    "levels": []
+  },
+  "16-06": {
+    "lesson": "16",
+    "title": "ApiError y pruebas de errores HTTP",
+    "kind": "test",
+    "example": "ejemplo.test.ts",
+    "solution": "solucion.test.ts",
+    "files": [
+      "cliente.ts"
+    ],
+    "solution_files": [],
+    "output": "2 pruebas superadas.",
+    "answer": "2 pruebas superadas.",
+    "url": "/typescript/leccion16/06-apierror-y-pruebas-de-errores-http/",
+    "levels": []
+  },
+  "17-05": {
+    "lesson": "17",
+    "title": "CRUD tipado con un cliente HTTP y DTO",
+    "kind": "write",
+    "example": "ejemplo.ts",
+    "solution": "solucion.ts",
+    "files": [
+      "cliente.ts",
+      "modelo.ts"
+    ],
+    "solution_files": [],
+    "output": "GET true\nPOST true\nREAD true\nPUT 10\nPATCH 0\nDELETE 204\nHTTP 404",
+    "answer": "GET true\nPOST true\nREAD true\nPUT 12\nPATCH 3\nDELETE 204\nHTTP 404",
+    "url": "/typescript/leccion17/05-crud-tipado-con-un-cliente-http-y-dto/",
+    "levels": []
+  }
+}

@@ -1,0 +1,11 @@
+if (!process.argv.includes("--escritura")) throw new Error("Usa BD de laboratorio");
+const base = "http://127.0.0.1:8000/api/juegos";
+const headers = { "Content-Type":"application/json" };
+const juego = { titulo:"Lab " + crypto.randomUUID(), genero:"Aventura", precio:5, desarrolladora:"Aula" };
+const alta = await fetch(base, { method:"POST", headers, body:JSON.stringify(juego) });
+const ruta = alta.headers.get("location");
+if (alta.status !== 201 || !ruta) throw new Error("No creado");
+const url = new URL(ruta, base);
+const put = await fetch(url, { method:"PUT", headers, body:JSON.stringify({...juego, precio:10}) });
+const patch = await fetch(url, { method:"PATCH", headers, body:JSON.stringify({precio:0}) });
+console.log(put.status, patch.status);

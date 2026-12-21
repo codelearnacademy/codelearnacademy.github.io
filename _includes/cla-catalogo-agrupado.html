@@ -14,39 +14,29 @@
 
     {% for group in site.data.catalogo.groups %}
       {% assign count = 0 %}
+
       {% capture visible %}
         {% for key in route_keys %}
           {% assign route = site.data.routes[key] %}
           {% if route.status == 'published' and route.group == group.id %}
             {% assign count = count | plus: 1 %}
             {% include cla-catalogo-tarjeta.html route=route key=key profile="catalogo" %}
-            {% if count == 3 %}{% break %}{% endif %}
           {% endif %}
         {% endfor %}
       {% endcapture %}
+
       {% if count > 0 %}
+        {% assign columns = count | at_most: 3 %}
+
         <section class="cla-catalogo-grupo" aria-labelledby="grupo-{{ group.id }}">
           <h2 id="grupo-{{ group.id }}">{{ group.title | escape }}</h2>
-          <div class="cla-route-grid cla-catalogo-grid cla-catalogo-columnas-{{ count }}">{{ visible }}</div>
-          {% assign count = 0 %}
-          {% capture additional %}
-            {% for key in route_keys %}
-              {% assign route = site.data.routes[key] %}
-              {% if route.status == 'published' and route.group == group.id %}
-                {% assign count = count | plus: 1 %}
-                {% if count > 3 %}{% include cla-catalogo-tarjeta.html route=route key=key profile="catalogo" %}{% endif %}
-              {% endif %}
-            {% endfor %}
-          {% endcapture %}
-          {% if count > 3 %}
-            <details>
-              <summary>Ver todas las rutas de {{ group.title | escape }}</summary>
-              <div class="cla-route-grid cla-catalogo-grid">{{ additional }}</div>
-            </details>
-          {% endif %}
+          <div class="cla-route-grid cla-catalogo-grid cla-catalogo-columnas-{{ columns }}">
+            {{ visible }}
+          </div>
         </section>
       {% endif %}
     {% endfor %}
+
     {% capture forthcoming %}
       {% for item in site.data.routes %}
         {% if item[1].status == 'draft' %}

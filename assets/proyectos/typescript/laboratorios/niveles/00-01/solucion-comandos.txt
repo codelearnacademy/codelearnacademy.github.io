@@ -1,0 +1,3 @@
+node -e "console.log(123)"
+# Linux/macOS: pwd
+# PowerShell: Get-Location

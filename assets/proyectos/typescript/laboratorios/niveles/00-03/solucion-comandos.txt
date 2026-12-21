@@ -1,0 +1,4 @@
+git init
+# Crea README.md con el editor antes del siguiente comando
+git add README.md
+git status
